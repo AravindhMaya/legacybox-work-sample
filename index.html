@@ -2194,6 +2194,44 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
   /* earned summary provenance row: quiet AI mark, same row as family credit */
   .avatar-ai{ font-size:12.5px; font-weight:700; letter-spacing:.04em; background:var(--surface-2); color:var(--secondary-strong); }
   .person-maureen .avatar-ai{ font-size:14px; }
+
+  /* ================================================================
+     Two voices (fix #6): family-written titles, descriptions, and
+     moment names in an elegant system serif (no webfont); AI
+     summaries, drafts, and moment titles in the plain sans, as
+     are tape labels and every provenance label. Confirming or
+     using AI words as-is does not re-voice them; renaming or
+     editing does. Type never carries provenance alone — the
+     words, avatar, and border still say who said it. Sizes,
+     contrast, and Maureen's scale are untouched.
+     ================================================================ */
+  :root{
+    --voice-serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --voice-plain:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  }
+  .voice-family{ font-family:var(--voice-serif); }
+  .voice-plain{ font-family:var(--voice-plain); }
+  /* AI and system text defaults to the plain voice, even where an
+     older skin set these in serif. */
+  .decision-text,.decision-lead,.desc-firstline,.family-desc,
+  .sugg-title,.motion-text,.noticed-line,.keyword-chip,.draft-note,
+  .badge,.channel-name,.moments-provenance,.player-moment-prov,
+  .moment-credit,.moment-provenance,.tape-label-line,.queue-btn-label{
+    font-family:var(--voice-plain);
+  }
+  /* Family titles: serif at the same sizes, a touch less tight. */
+  .label-text.voice-family,.tape-title.voice-family,
+  .reel-title.voice-family,.moment-title.voice-family,
+  .card-moment-title.voice-family,.queue-btn .voice-family,
+  .player-moment-name .voice-family{
+    font-family:var(--voice-serif); font-weight:650; letter-spacing:-.01em;
+  }
+  /* Family prose: serif at reading weight, same sizes. */
+  .family-desc.voice-family,.desc-firstline.voice-family,
+  .motion-text.voice-family,.sugg-title.voice-family,
+  .input.voice-family,.textarea.voice-family{
+    font-family:var(--voice-serif); font-weight:500; letter-spacing:0;
+  }
 </style>
 </head>
 <body>
@@ -2425,7 +2463,7 @@ var FRAME_ALT = {
   misc: "Children playing in falling snow",
   "25th": "A couple toasting at a candlelit dinner"
 };
-var frameSrc = (id) => window.__FRAMES[id]; /* frames inlined as data URIs in index.html (single-file export) */
+var frameSrc = (id) => window.__FRAMES[id];
 var THUMB_POS = ["50% 50%", "28% 32%", "72% 38%", "42% 72%", "62% 62%", "35% 55%", "78% 70%", "50% 25%"];
 var thumbPos = (sec, seed) => THUMB_POS[(Math.floor(sec / 47) + String(seed || "").length * 3) % THUMB_POS.length];
 var CARD_POS = ["50% 42%", "38% 30%", "64% 36%", "46% 62%", "58% 28%", "34% 58%"];
@@ -2634,7 +2672,9 @@ function Library({ person, filter, setFilter, open, aiOff, setAiOff, dad, family
     className: "queue-btn",
     "aria-label": `Describe ${familyTitles[t.id] || t.label}${familyTitles[t.id] ? `, tape label ${t.label}` : ""}`,
     onClick: () => open(t.id, true)
-  }, /* @__PURE__ */ React.createElement("span", null, familyTitles[t.id] || t.label), familyTitles[t.id] && /* @__PURE__ */ React.createElement("span", {
+  }, /* @__PURE__ */ React.createElement("span", {
+    className: familyTitles[t.id] ? "voice-family" : "voice-plain"
+  }, familyTitles[t.id] || t.label), familyTitles[t.id] && /* @__PURE__ */ React.createElement("span", {
     className: "queue-btn-label"
   }, "Tape label: ", t.label))))), aiOff && /* @__PURE__ */ React.createElement("p", {
     className: "quiet-line",
@@ -2685,7 +2725,7 @@ function Library({ person, filter, setFilter, open, aiOff, setAiOff, dad, family
       className: "label",
       style: { display: "block" }
     }, /* @__PURE__ */ React.createElement("span", {
-      className: "label-text"
+      className: `label-text ${familyTitles[t.id] ? "voice-family" : "voice-plain"}`
     }, familyTitles[t.id] || t.label), familyTitles[t.id] && /* @__PURE__ */ React.createElement("span", {
       className: "tape-label-line"
     }, "Tape label: ", t.label, " · named by ", familyTitleBy[t.id] || "Kate"), /* @__PURE__ */ React.createElement("span", {
@@ -2696,7 +2736,7 @@ function Library({ person, filter, setFilter, open, aiOff, setAiOff, dad, family
       key: i.key,
       className: "card-moment"
     }, /* @__PURE__ */ React.createElement("span", {
-      className: "card-moment-title"
+      className: `card-moment-title ${i.family || i.named ? "voice-family" : "voice-plain"}`
     }, i.title), /* @__PURE__ */ React.createElement("span", {
       className: "card-moment-time"
     }, fmt(i.sec)))) : /* @__PURE__ */ React.createElement("span", {
@@ -2820,10 +2860,12 @@ function Reel({ person, reel, familyTitles = {}, exit, openTape, onHide, onHideF
   }, /* @__PURE__ */ React.createElement("span", {
     style: { width: `${(idx + elapsed / item.dur) / reel.length * 100}%` }
   })), /* @__PURE__ */ React.createElement("h1", {
-    className: "serif reel-title"
+    className: `serif reel-title ${item.family || item.named ? "voice-family" : "voice-plain"}`
   }, item.title), /* @__PURE__ */ React.createElement("p", {
     className: "quiet-line reel-meta"
-  }, tapeTitle, item.yearConfirmed ? ` · ${item.yearConfirmed}` : "", ` · ${provenance}`, familyTitle && /* @__PURE__ */ React.createElement("span", {
+  }, /* @__PURE__ */ React.createElement("span", {
+    className: familyTitle ? "voice-family" : "voice-plain"
+  }, tapeTitle), item.yearConfirmed ? ` · ${item.yearConfirmed}` : "", ` · ${provenance}`, familyTitle && /* @__PURE__ */ React.createElement("span", {
     className: "tape-label-line"
   }, "Tape label: ", item.tape.label)), /* @__PURE__ */ React.createElement("div", {
     className: "actions reel-controls"
@@ -2873,7 +2915,7 @@ function Reel({ person, reel, familyTitles = {}, exit, openTape, onHide, onHideF
     onClick: exit
   }, "Exit")));
 }
-function Player({ tape, tapeTitle, player, setPlayer, onMark, markOpen, person, onHideCurrent, onWatchAgain, provenance }) {
+function Player({ tape, tapeTitle, player, setPlayer, onMark, markOpen, person, onHideCurrent, onWatchAgain, provenance, titleVoice }) {
   const total = toSec(tape.lenCode);
   const shownTitle = tapeTitle || tape.label;
   useEffect(() => {
@@ -2942,7 +2984,9 @@ function Player({ tape, tapeTitle, player, setPlayer, onMark, markOpen, person, 
     role: "status"
   }, /* @__PURE__ */ React.createElement("span", {
     className: "player-moment-name"
-  }, player.ended ? `Moment ended: “${player.title}”` : `Watching: “${player.title}”`, provenance && /* @__PURE__ */ React.createElement("span", {
+  }, player.ended ? "Moment ended: " : "Watching: ", /* @__PURE__ */ React.createElement("span", {
+    className: titleVoice === "family" ? "voice-family" : "voice-plain"
+  }, "“", player.title, "”"), provenance && /* @__PURE__ */ React.createElement("span", {
     className: "player-moment-prov"
   }, provenance)), player.ended && /* @__PURE__ */ React.createElement(Button, {
     variant: "outline",
@@ -3013,6 +3057,7 @@ function MomentRow({ tape, m, state, onAction, playMoment, current, person, defa
   const [draft, setDraft] = useState(displayTitle(tape, m, state));
   const title = displayTitle(tape, m, state);
   const confirmed = state && state.status === "confirmed";
+  const familyNamed = !!(state && state.named && state.title);
   const by = state && state.by || "Kate";
   const actor = actorOf(person);
   if (state && state.status === "hidden") {
@@ -3020,7 +3065,9 @@ function MomentRow({ tape, m, state, onAction, playMoment, current, person, defa
       className: "moment moment-hidden"
     }, /* @__PURE__ */ React.createElement("span", {
       className: "quiet-line moment-hidden-text"
-    }, "“", title, "” is hidden everywhere. Hidden by ", state && state.hiddenBy || "Kate", ". It will not play in Start watching."), /* @__PURE__ */ React.createElement("div", {
+    }, /* @__PURE__ */ React.createElement("span", {
+      className: familyNamed ? "voice-family" : "voice-plain"
+    }, "“", title, "”"), " is hidden everywhere. Hidden by ", state && state.hiddenBy || "Kate", ". It will not play in Start watching."), /* @__PURE__ */ React.createElement("div", {
       className: "moment-side"
     }, /* @__PURE__ */ React.createElement(Button, {
       variant: "outline",
@@ -3042,8 +3089,10 @@ function MomentRow({ tape, m, state, onAction, playMoment, current, person, defa
   }), /* @__PURE__ */ React.createElement("div", {
     className: "moment-main"
   }, /* @__PURE__ */ React.createElement("div", {
-    className: "moment-title"
-  }, title, current ? " · playing" : ""), /* @__PURE__ */ React.createElement("div", {
+    className: `moment-title ${familyNamed ? "voice-family" : "voice-plain"}`
+  }, title, current && /* @__PURE__ */ React.createElement("span", {
+    className: "voice-plain"
+  }, " · playing")), /* @__PURE__ */ React.createElement("div", {
     className: "moment-meta"
   }, fmt(toSec(m.at)), " · ", m.dur, " sec"), confirmed && /* @__PURE__ */ React.createElement(MomentCredit, {
     by
@@ -3150,7 +3199,7 @@ function MomentRow({ tape, m, state, onAction, playMoment, current, person, defa
     htmlFor: `fix-${tape.id}-${m.at}`
   }, "Call it…"), /* @__PURE__ */ React.createElement("input", {
     id: `fix-${tape.id}-${m.at}`,
-    className: "input",
+    className: "input voice-family",
     value: draft,
     onChange: (e) => setDraft(e.target.value)
   }), /* @__PURE__ */ React.createElement("div", {
@@ -3319,7 +3368,7 @@ function FixForm({ id, onSave, onCancel, initial, initialTitle, tapeLabel, showY
     htmlFor: `${id}-title`
   }, "Title — what this day was"), /* @__PURE__ */ React.createElement("input", {
     id: `${id}-title`,
-    className: "input",
+    className: "input voice-family",
     value: title,
     autoFocus: true,
     placeholder: "Name this day in your words",
@@ -3333,7 +3382,7 @@ function FixForm({ id, onSave, onCancel, initial, initialTitle, tapeLabel, showY
     style: { marginTop: 16 }
   }, "Description — what should family see?"), /* @__PURE__ */ React.createElement("textarea", {
     id,
-    className: "textarea",
+    className: "textarea voice-family",
     value: draft,
     onChange: (e) => setDraft(e.target.value)
   }), showYear && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("label", {
@@ -3372,7 +3421,7 @@ function FixForm({ id, onSave, onCancel, initial, initialTitle, tapeLabel, showY
     onClick: onCancel
   }, "Cancel")));
 }
-function FamilyPanel({ text, person, familyTitle, tapeLabel, sameAsTitle, onSave, onUndo, children }) {
+function FamilyPanel({ text, person, familyTitle, tapeLabel, sameAsTitle, voice, onSave, onUndo, children }) {
   const [editing, setEditing] = useState(false);
   if (editing) {
     return /* @__PURE__ */ React.createElement(FixForm, {
@@ -3391,7 +3440,7 @@ function FamilyPanel({ text, person, familyTitle, tapeLabel, sameAsTitle, onSave
     className: "note",
     style: { margin: "2px 0 0" }
   }, "The description is the title above. Change it here if family should read more.") : /* @__PURE__ */ React.createElement("p", {
-    className: "family-desc"
+    className: `family-desc ${voice === "family" ? "voice-family" : "voice-plain"}`
   }, text), /* @__PURE__ */ React.createElement("div", {
     className: "family-actions"
   }, /* @__PURE__ */ React.createElement(Button, {
@@ -3901,7 +3950,7 @@ function MarkMomentPanel({ tape, player, onSave, onDiscard, existing, onPreview 
     htmlFor: `mark-name-${tape.id}`
   }, "Name it (optional)"), /* @__PURE__ */ React.createElement("input", {
     id: `mark-name-${tape.id}`,
-    className: "input",
+    className: "input voice-family",
     ref: nameRef,
     value: name,
     "aria-label": "Name this moment (optional)",
@@ -3912,7 +3961,9 @@ function MarkMomentPanel({ tape, player, onSave, onDiscard, existing, onPreview 
   }), duplicate && /* @__PURE__ */ React.createElement("p", {
     className: "field-error",
     role: "alert"
-  }, "You already have a moment here: “", duplicate.title, "” (", fmt(duplicate.atSec), "–", fmt(duplicate.endSec), "). Move the ends so they do not overlap, or discard this one."), /* @__PURE__ */ React.createElement("div", {
+  }, "You already have a moment here: ", /* @__PURE__ */ React.createElement("span", {
+    className: "voice-family"
+  }, "“", duplicate.title, "”"), " (", fmt(duplicate.atSec), "–", fmt(duplicate.endSec), "). Move the ends so they do not overlap, or discard this one."), /* @__PURE__ */ React.createElement("div", {
     className: "actions"
   }, /* @__PURE__ */ React.createElement(Button, {
     variant: "outline",
@@ -3939,7 +3990,9 @@ function FamilyMomentRow({ tape, m, playFamily, onRemove, onToggleShare, onShowA
       className: "moment moment-hidden"
     }, /* @__PURE__ */ React.createElement("span", {
       className: "quiet-line moment-hidden-text"
-    }, "“", m.title, "” is hidden everywhere. Hidden by ", m.hiddenBy || by, ". It will not play in Start watching."), /* @__PURE__ */ React.createElement("div", {
+    }, /* @__PURE__ */ React.createElement("span", {
+      className: "voice-family"
+    }, "“", m.title, "”"), " is hidden everywhere. Hidden by ", m.hiddenBy || by, ". It will not play in Start watching."), /* @__PURE__ */ React.createElement("div", {
       className: "moment-side"
     }, /* @__PURE__ */ React.createElement(Button, {
       variant: "outline",
@@ -3961,7 +4014,7 @@ function FamilyMomentRow({ tape, m, playFamily, onRemove, onToggleShare, onShowA
   }), /* @__PURE__ */ React.createElement("div", {
     className: "moment-main"
   }, /* @__PURE__ */ React.createElement("div", {
-    className: "moment-title"
+    className: "moment-title voice-family"
   }, m.title), /* @__PURE__ */ React.createElement("div", {
     className: "moment-meta"
   }, fmt(m.atSec), "–", fmt(m.endSec), " · ", m.endSec - m.atSec, " sec"), /* @__PURE__ */ React.createElement(MomentCredit, {
@@ -4177,6 +4230,7 @@ function TapeDetail(props) {
   const needsWords = tape.cat === "help" && !familyDesc;
   const summaryHidden = !familyDesc && earnedSummary(tape) && !!(summaryState && summaryState.status === "hidden");
   const earnedVisible = !familyDesc && !aiOff && earnedSummary(tape) && !summaryHidden;
+  const descVoice = tape.id === "dad" ? "family" : summaryState && summaryState.status === "fixed" ? "family" : "plain";
   const descSameAsTitle = !!(familyDesc && familyTitle && familyDesc.trim().toLowerCase() === familyTitle.trim().toLowerCase());
   let panel = null;
   if (familyDesc) {
@@ -4184,6 +4238,7 @@ function TapeDetail(props) {
       key: `family-${person}`,
       text: familyDesc,
       person,
+      voice: descVoice,
       familyTitle,
       tapeLabel: tape.label,
       sameAsTitle: descSameAsTitle,
@@ -4332,6 +4387,7 @@ function TapeDetail(props) {
     setPlayer,
     person,
     provenance: currentProvenance,
+    titleVoice: player.familyId || playerMoment && (momentStates[`${tape.id}|${playerMoment.at}`] || {}).named ? "family" : "plain",
     onHideCurrent: playerLive.title ? hideCurrent : null,
     onWatchAgain: watchAgain,
     markOpen,
@@ -4371,7 +4427,7 @@ function TapeDetail(props) {
   const titleEl = /* @__PURE__ */ React.createElement("div", {
     className: "watch-title"
   }, /* @__PURE__ */ React.createElement("h1", {
-    className: "label-text tape-title"
+    className: `label-text tape-title ${familyTitle ? "voice-family" : "voice-plain"}`
   }, familyTitle || tape.label), familyTitle && /* @__PURE__ */ React.createElement("p", {
     className: "tape-label-line"
   }, "Tape label: ", tape.label, " · named by ", familyTitleBy || "Kate"), /* @__PURE__ */ React.createElement("p", {
@@ -4383,7 +4439,7 @@ function TapeDetail(props) {
     htmlFor: "name-tape"
   }, "Title — what this day was"), /* @__PURE__ */ React.createElement("input", {
     id: "name-tape",
-    className: "input",
+    className: "input voice-family",
     value: nameDraft,
     autoFocus: true,
     placeholder: "Name this day in your words",
@@ -4464,7 +4520,7 @@ function TapeDetail(props) {
   }, /* @__PURE__ */ React.createElement("span", {
     className: "desc-toggle-main"
   }, /* @__PURE__ */ React.createElement("span", {
-    className: "desc-firstline"
+    className: `desc-firstline ${!expanded && familyDesc && !descSameAsTitle && descVoice === "family" ? "voice-family" : "voice-plain"}`
   }, expanded ? "Description" : familyDesc && !descSameAsTitle ? firstLine(familyDesc) : familyDesc ? "Description" : earnedVisible ? firstLine(tape.summary.text) : summaryHidden ? "Summary hidden" : needsWords ? "Needs family words" : "No description yet", !expanded && /* @__PURE__ */ React.createElement("span", {
     className: "desc-more"
   }, " ...more"))), /* @__PURE__ */ React.createElement("span", {
@@ -4502,7 +4558,9 @@ function TapeDetail(props) {
   }, tape.special === "nothing" ? "Add a moment from the player above." : "No moments yet. Place the cursor and tap Add moment."), lastRemoved && !mine.some((m) => m.id === lastRemoved.id) && /* @__PURE__ */ React.createElement("div", {
     className: "undo-row",
     role: "status"
-  }, /* @__PURE__ */ React.createElement("span", null, "Removed “", lastRemoved.title, "”"), /* @__PURE__ */ React.createElement(Button, {
+  }, /* @__PURE__ */ React.createElement("span", null, "Removed ", /* @__PURE__ */ React.createElement("span", {
+    className: "voice-family"
+  }, "“", lastRemoved.title, "”")), /* @__PURE__ */ React.createElement(Button, {
     variant: "outline",
     size: "sm",
     "aria-label": `Undo removing moment: ${lastRemoved.title}`,
@@ -4603,7 +4661,7 @@ function DadFix({ back, cancel, save, familyTitle, familyTitleBy }) {
   }, "← Tapes"), /* @__PURE__ */ React.createElement("span", {
     className: "spine-inline"
   }, "TAPE 02")), /* @__PURE__ */ React.createElement("h1", {
-    className: "label-text tape-title"
+    className: `label-text tape-title ${familyTitle ? "voice-family" : "voice-plain"}`
   }, familyTitle || "DAD – MARCH"), familyTitle && /* @__PURE__ */ React.createElement("p", {
     className: "tape-label-line"
   }, "Tape label: DAD – MARCH · named by ", familyTitleBy || "Kate"), /* @__PURE__ */ React.createElement("p", {
@@ -4627,7 +4685,7 @@ var VALUE_ROWS = [
   ["Start watching", "Moments back to back, no choosing.", "Only fairly-sure or family-confirmed moments. Might-be-right, unsure, hidden, and unreviewed sensitive moments never enter the reel — silence in selection, not just in words."],
   ["Tape", "Video playing within seconds; a moment tap jumps.", "Video first, moments right or below. Nothing blocks play. The moments list says who picked them once, at the top — “Picked by the AI” — family moments carry a name in the row, and the playing bar says “Suggested by the AI” while an unconfirmed AI moment plays. No per-row tags. A moment title that claims a person or occasion shows only when AI is fairly sure and the tape label backs it; otherwise the moment is titled by time — “A moment at 1:12:05” — until family confirms or renames it."],
   ["Description", "Family decides what family sees.", "An earned summary shows on its own, marked “Suggested by the AI”, only when AI is fairly sure, the tape label backs the occasion, and no person or occasion claim is unsupported — Change, Hide, or Write your own, and family words replace it. Otherwise it is withheld: pull-only Ask AI evidence, keywords are the evidence, Write your own comes first, no Use this, guess cut. Writing asks for a Title (what the day was) separate from the description, and showing a summary never confirms the year."],
-  ["Fixed", "Everyone reads the family's title, then their words.", "The family title becomes the tape title in the library, on the tape, in the queue, and in the reel caption; the original label stays small underneath. Avatar + name always visible; the words show once — first line collapsed, full text expanded, never both — same Change, Edit title, and Use tape label for all. AI drafts and Use this never set the title."],
+  ["Fixed", "Everyone reads the family's title, then their words.", "The family title becomes the tape title in the library, on the tape, in the queue, and in the reel caption; the original label stays small underneath. Family-written words set in serif, AI words stay plain sans, and the credit still says who wrote them in words. Avatar + name always visible; the words show once — first line collapsed, full text expanded, never both — same Change, Edit title, and Use tape label for all. AI drafts and Use this never set the title."],
   ["Nothing / working", "No dead end.", "Watch full tape, add a moment, or name the tape — visible, not buried."]
 ];
 var PERSON_ROWS = [
@@ -4770,7 +4828,7 @@ function MotionBox({ t }) {
       className: "serif decision-lead",
       style: { fontSize: 23 }
     }, "AI isn't sure what this occasion was."), /* @__PURE__ */ React.createElement("p", {
-      className: "motion-text"
+      className: "motion-text voice-plain"
     }, "“A family gathering with music, food and many guests. People hug at the door and a group sings together.”"), /* @__PURE__ */ React.createElement("div", {
       className: "actions"
     }, /* @__PURE__ */ React.createElement(Button, {
@@ -4796,7 +4854,7 @@ function MotionBox({ t }) {
     }, /* @__PURE__ */ React.createElement(Badge, {
       kind: "family"
     }, "Kate is editing"), /* @__PURE__ */ React.createElement("p", {
-      className: "motion-text"
+      className: "motion-text voice-family"
     }, MEMORIAL.slice(0, n), /* @__PURE__ */ React.createElement("span", {
       className: "motion-caret",
       "aria-hidden": "true"
@@ -4816,7 +4874,7 @@ function MotionBox({ t }) {
   }, "Described by Kate")), /* @__PURE__ */ React.createElement("div", {
     className: "motion-box settled motion-fade"
   }, /* @__PURE__ */ React.createElement("p", {
-    className: "motion-text",
+    className: "motion-text voice-family",
     style: { margin: 0 }
   }, MEMORIAL), /* @__PURE__ */ React.createElement("p", {
     className: "desc-meta"
@@ -4988,7 +5046,7 @@ function SuggestionCard({ announce }) {
   }, /* @__PURE__ */ React.createElement(Badge, {
     kind: "ai"
   }, "AI suggestion · Fairly sure"), /* @__PURE__ */ React.createElement("p", {
-    className: "sugg-title"
+    className: "sugg-title voice-plain"
   }, "Building the sandcastle"), /* @__PURE__ */ React.createElement("p", {
     className: "sugg-meta"
   }, "BEACH · TAPE 03 · 6:30 · 40 SEC"), /* @__PURE__ */ React.createElement("p", {
@@ -5000,7 +5058,7 @@ function SuggestionCard({ announce }) {
     htmlFor: "card-fix"
   }, "Call it…"), /* @__PURE__ */ React.createElement("input", {
     id: "card-fix",
-    className: "input",
+    className: "input voice-family",
     value: draft,
     autoFocus: true,
     onChange: (e) => setDraft(e.target.value)
@@ -5036,7 +5094,7 @@ function SuggestionCard({ announce }) {
   }, /* @__PURE__ */ React.createElement(Badge, {
     kind: "held"
   }, "AI draft · Unsure"), /* @__PURE__ */ React.createElement("p", {
-    className: "sugg-title"
+    className: "sugg-title voice-plain"
   }, "AI isn't sure what this occasion was."), /* @__PURE__ */ React.createElement("p", {
     className: "sugg-meta"
   }, "DAD – MARCH · TAPE 02 · DESCRIPTION DRAFT"), /* @__PURE__ */ React.createElement("p", {
@@ -5069,7 +5127,7 @@ function SuggestionCard({ announce }) {
   }, "K"), /* @__PURE__ */ React.createElement("span", {
     className: "channel-name"
   }, "Kate ✓")), /* @__PURE__ */ React.createElement("p", {
-    className: "sugg-title"
+    className: "sugg-title voice-plain"
   }, "Building the sandcastle"), /* @__PURE__ */ React.createElement("p", {
     className: "sugg-meta"
   }, "BEACH · TAPE 03 · 6:30 · 40 SEC"), /* @__PURE__ */ React.createElement("p", {
@@ -5093,7 +5151,7 @@ function SuggestionCard({ announce }) {
   }, "K"), /* @__PURE__ */ React.createElement("span", {
     className: "channel-name"
   }, "Changed by Kate")), /* @__PURE__ */ React.createElement("p", {
-    className: "sugg-title"
+    className: "sugg-title voice-family"
   }, MEMORIAL), /* @__PURE__ */ React.createElement("p", {
     className: "sugg-meta"
   }, "DAD – MARCH · TAPE 02 · YEAR 2003"), /* @__PURE__ */ React.createElement("p", {
@@ -5136,7 +5194,7 @@ function CardDeliverable({ announce }) {
   }), /* @__PURE__ */ React.createElement("p", {
     className: "note",
     style: { margin: "18px 0 0", maxWidth: 680 }
-  }, "Keyboard: Tab reaches every control; arrow keys move across the state switch. Screen readers get the state change announced, and provenance is words plus border plus avatar — never colour alone. Reduced motion removes the fades."), /* @__PURE__ */ React.createElement("div", {
+  }, "Keyboard: Tab reaches every control; arrow keys move across the state switch. Screen readers get the state change announced, and provenance is words plus border plus avatar plus type — family words in serif, AI words in plain sans — never colour or type alone. Reduced motion removes the fades."), /* @__PURE__ */ React.createElement("div", {
     className: "code-panel"
   }, /* @__PURE__ */ React.createElement("p", {
     className: "code-head"
@@ -5153,7 +5211,9 @@ onHide   -> { provenance: "hidden" }        // everywhere; tape untouched
 onUndo   -> previous state                  // always available
 
 // Rendering: label words + border style + avatar move together,
-// so meaning survives greyscale, zoom, and screen readers.
+// and family words set in serif while AI words stay plain sans,
+// so meaning survives greyscale, zoom, and screen readers —
+// type supports the words, it never replaces them.
 
 // A title claiming a person or occasion needs backing, not just
 // confidence: fairly sure AND the label corroborates, or the
@@ -5185,7 +5245,7 @@ function NotesDeliverable() {
     className: "notes-grid"
   }, /* @__PURE__ */ React.createElement("h2", {
     className: "serif"
-  }, "Decisions"), /* @__PURE__ */ React.createElement("ul", null, /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Watch first, decide inside the tape."), " The library is a shelf for recognition — label, length, top two safe moments. No homework language, no summary or year on cards, because a wrong year on a card is a claim made before anyone asked."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Summaries show only when earned — otherwise pull, not push."), " An AI summary appears on its own, marked “Suggested by the AI”, only when three things hold: AI is fairly sure, the tape label backs the occasion, and the summary makes no unsupported person or occasion claim. That earns XMAS 94, BEACH, KATE BDAY 6, LIAM BASEBALL, WEDDING, and MOM & DAD 25TH — each with Change, Hide, and Write your own for everyone, family words replacing it for all, and hiding it leaving the moments exactly as they were. Everything else is withheld and pull-only: DAD – MARCH and MISC because AI is unsure, FLORIDA because the label doesn't back a theme-park vacation, GRADUATION because “high school” is unsupported. Asking shows keywords as evidence while AI writes, then an evidence-only draft with the guess cut, Write your own first, Edit draft and Discard behind it, and no Use this. On Tape 2 it says “AI isn't sure what this occasion was,” shows only the evidence (guests, hugs, food, singing), and the occasion guess is never rendered anywhere — asking for help is not permission to read it. A warning label isn't enough when the guess itself can hurt, so we leave the guess out. An earned summary still never titles the tape, never confirms the year, and never promotes its moments into Start watching — LIAM BASEBALL's summary shows while its unsure moments stay out until family confirms one."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Moment titles earn their claim, or stay by time."), " A title that claims a person or an occasion shows only when two things hold: AI is fairly sure, and the tape label corroborates that identity or occasion. Earned: “Opening presents” (XMAS), “Blowing out the candles” (KATE BDAY 6 — and it names no one), “Walking down the aisle”, “The vows”, and “First dance” (WEDDING), “A toast to the couple” and “Cutting the cake” (MOM & DAD 25TH backs both a couple and an anniversary). Withheld and titled by time everywhere — row, card preview, Start watching, playing bar: “Grandpa carves the turkey” becomes “A moment at 1:12:05” because XMAS says nothing about who carves, and “Family photo outside” becomes “A moment at 47:00” because GRADUATION doesn't back who these people are to each other, even though AI is fairly sure of both moments. The other way round, “Name called, walking the stage”, “A hit to the outfield”, and “Team photo” have label backing but AI is not fairly sure, so they stay by time too. Plain observations are not claims: “Building the sandcastle”, “A dog crosses the room”, “Sack race”, and “Meeting a costumed character” — nobody named, no theme park claimed — keep their titles inside the tape, while picked surfaces still require fairly sure or family-confirmed. Family corroboration replaces label backing: anyone can watch a withheld moment and tap Right, and its title returns with “Kate said this is right” (or whoever confirmed) on it for everyone; Rename replaces it with family words, “Named by Maureen”; Undo returns it to time. Inside Change, the row says plainly why it is titled by time, without ever showing the withheld title. DAD – MARCH stays stricter: neutral until family renames, because an AI title for a memorial can hurt even as a label."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Silence in selection, not just in words."), " Withholding a guess is not enough if a reel can still surface the tape. Start watching and card previews select only family-confirmed moments or moments AI is fairly sure about — might-be-right moments, including the XMAS dog, stay out, so the count and the “nothing might-be-right” copy agree. DAD – MARCH and LIAM BASEBALL stay out until someone in the family confirms a moment (confirming a description does not promote its might-be-right moments), unsure moments like everything on MISC stay out until family confirms them, and hidden or left-for-later moments never play by surprise. DAD moment titles stay neutral — “A moment at 2:40,” “A moment at 18:15” — in the list, card preview, and reel until family renames them, because an AI title for a hymn can hurt. Opening a tape yourself is a deliberate tap, so its moments are still listed inside."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Start watching first, choosing second."), " The library's one dominant action plays safe moments back to back across tapes, with the count on the button — the same for Kate, Maureen, and Liam. Pause is dominant in the reel; Next, Exit, and Hide stay quiet."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Hide everywhere, say who, and prove it."), " Hiding a moment removes it from the tape, card preview, and Start watching at once; the row and toast say “Hidden by Maureen” (or whoever hid it), so the others can see who made the change, with Show again beside it for anyone. Counts that included the moment drop together — the might-be-right dog was never in the reel, so hiding it honestly leaves that count unchanged. A fix that visibly sticks everywhere is how the family learns the system listened."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "One obvious action, plain verbs."), " Watch, Change, Hide, Show again, Add moment. Secondary actions are text, never competing pills, on every screen and in every deliverable."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Confidence in plain words, with a floor."), " Fairly sure / Might be right / Unsure; might-be-right and unsure moments never enter Start watching, unsure moments collapse behind “Show unsure moments,” and years are withheld or cross-checked against the label (XMAS 94). Percentages would be false precision for a family."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Family truth earns the place under the title."), " The actor's avatar and name are always visible — “Described by Kate”, or Maureen, or Liam, whoever wrote it — and their words render once: first line when the box is closed, full text when open, and not at all when the description is the title itself. Everyone can Change it, and the change shows for all. AI provenance is stated once per surface, never stamped on every row: the moments list header says “Picked by the AI” when AI moments are listed, the playing bar says “Suggested by the AI” while an unconfirmed AI moment plays, and the Start watching caption carries the same credit. Family-added and family-confirmed moments are credited by name in their row — “Added by Liam”, “Maureen said this is right”, “Named by Kate”. On DAD – MARCH the list stays neutral — moments found by the AI, titles by time until family names them — so provenance never becomes an occasion claim."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Family words become the title."), " The writing flow asks for a Title — what this day was — separate from the description, and saving it makes it the tape's title everywhere: library card, tape screen, the needs-words queue, and the Start watching caption, for Kate, Maureen, and Liam alike, credited to whoever named it. The original marking stays small underneath (“Tape label: …”), anyone can Edit title at any time, and Use tape label undoes the naming without touching the description. An AI draft never titles a tape, and Use this saves description words only — the occasion is named by family, or not at all."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Add moment, never type a time."), " Place the cursor, tap one button beside the time, drag start and end handles, name it if you like. The moment joins the list in time order with its range shown."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Still working is not found-nothing."), " On the unlabeled tape, “Still working” sits prominently above the moments list and says AI hasn't finished — distinct from TV RECORDINGS, where AI finished and found no moments. Either way there is no dead end: watch the full tape now."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Undo everywhere; original never changes."), " Hide is scoped and reversible, AI can be turned off globally, and the recording is labelled unchanged. Wrong is worse than silent, so silence is always available."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Frames are placeholders, labelled as such."), " The sample library data carries no thumbnails, so the prototype shows illustrative frames matched to each tape's subject — a neutral family gathering for Tape 2, never occasion imagery. In production, every card, poster, and moment thumbnail is a frame extracted from the tape itself at that timestamp; the library says so in one quiet line, because a frame that isn't from the tape must never pretend to be."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Equal rights, defaults differ; width decides layout."), " No role-based controls: Kate, Maureen, and Liam have the same Watch, Hide this moment, Change/Rename, Write your own, Ask AI, Add moment, “Show in Start watching” switch, and Show again, on any screen. Switching person only changes who is acting, so credit follows the actor and one person's action reflects to the others — Maureen renames a moment and Kate reads her words; Liam hides one and Kate sees “Hidden by Liam”. Maureen's large text and targets (20px body, nothing secondary under 16px, 60px+ targets) are her preference default, not a lesser product. The gate is on content, not people: the unsure occasion guess is withheld from everyone, and Ask AI gives evidence only, whoever asks. The “needs family words” queue belongs to the family, visible to all. Layout is the screen's business alone: wide puts moments beside the video, medium stacks, narrow is one column. The prototype chrome keeps person and preview apart — Person (Kate, Maureen, Liam) and Preview (Laptop, iPad, Phone) — choosing a person opens their usual preview (Kate/Laptop, Maureen/iPad, Liam/Phone, also how it first opens), and Preview can then change independently. In production this is one link for everyone: sign-in says who you are, and shared, saved family state syncs every fix; this prototype simulates that shared state in one session, so a refresh resets it. Provenance is always in words, never colour alone.")), /* @__PURE__ */ React.createElement("h2", {
+  }, "Decisions"), /* @__PURE__ */ React.createElement("ul", null, /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Watch first, decide inside the tape."), " The library is a shelf for recognition — label, length, top two safe moments. No homework language, no summary or year on cards, because a wrong year on a card is a claim made before anyone asked."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Summaries show only when earned — otherwise pull, not push."), " An AI summary appears on its own, marked “Suggested by the AI”, only when three things hold: AI is fairly sure, the tape label backs the occasion, and the summary makes no unsupported person or occasion claim. That earns XMAS 94, BEACH, KATE BDAY 6, LIAM BASEBALL, WEDDING, and MOM & DAD 25TH — each with Change, Hide, and Write your own for everyone, family words replacing it for all, and hiding it leaving the moments exactly as they were. Everything else is withheld and pull-only: DAD – MARCH and MISC because AI is unsure, FLORIDA because the label doesn't back a theme-park vacation, GRADUATION because “high school” is unsupported. Asking shows keywords as evidence while AI writes, then an evidence-only draft with the guess cut, Write your own first, Edit draft and Discard behind it, and no Use this. On Tape 2 it says “AI isn't sure what this occasion was,” shows only the evidence (guests, hugs, food, singing), and the occasion guess is never rendered anywhere — asking for help is not permission to read it. A warning label isn't enough when the guess itself can hurt, so we leave the guess out. An earned summary still never titles the tape, never confirms the year, and never promotes its moments into Start watching — LIAM BASEBALL's summary shows while its unsure moments stay out until family confirms one."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Moment titles earn their claim, or stay by time."), " A title that claims a person or an occasion shows only when two things hold: AI is fairly sure, and the tape label corroborates that identity or occasion. Earned: “Opening presents” (XMAS), “Blowing out the candles” (KATE BDAY 6 — and it names no one), “Walking down the aisle”, “The vows”, and “First dance” (WEDDING), “A toast to the couple” and “Cutting the cake” (MOM & DAD 25TH backs both a couple and an anniversary). Withheld and titled by time everywhere — row, card preview, Start watching, playing bar: “Grandpa carves the turkey” becomes “A moment at 1:12:05” because XMAS says nothing about who carves, and “Family photo outside” becomes “A moment at 47:00” because GRADUATION doesn't back who these people are to each other, even though AI is fairly sure of both moments. The other way round, “Name called, walking the stage”, “A hit to the outfield”, and “Team photo” have label backing but AI is not fairly sure, so they stay by time too. Plain observations are not claims: “Building the sandcastle”, “A dog crosses the room”, “Sack race”, and “Meeting a costumed character” — nobody named, no theme park claimed — keep their titles inside the tape, while picked surfaces still require fairly sure or family-confirmed. Family corroboration replaces label backing: anyone can watch a withheld moment and tap Right, and its title returns with “Kate said this is right” (or whoever confirmed) on it for everyone; Rename replaces it with family words, “Named by Maureen”; Undo returns it to time. Inside Change, the row says plainly why it is titled by time, without ever showing the withheld title. DAD – MARCH stays stricter: neutral until family renames, because an AI title for a memorial can hurt even as a label."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Silence in selection, not just in words."), " Withholding a guess is not enough if a reel can still surface the tape. Start watching and card previews select only family-confirmed moments or moments AI is fairly sure about — might-be-right moments, including the XMAS dog, stay out, so the count and the “nothing might-be-right” copy agree. DAD – MARCH and LIAM BASEBALL stay out until someone in the family confirms a moment (confirming a description does not promote its might-be-right moments), unsure moments like everything on MISC stay out until family confirms them, and hidden or left-for-later moments never play by surprise. DAD moment titles stay neutral — “A moment at 2:40,” “A moment at 18:15” — in the list, card preview, and reel until family renames them, because an AI title for a hymn can hurt. Opening a tape yourself is a deliberate tap, so its moments are still listed inside."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Start watching first, choosing second."), " The library's one dominant action plays safe moments back to back across tapes, with the count on the button — the same for Kate, Maureen, and Liam. Pause is dominant in the reel; Next, Exit, and Hide stay quiet."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Hide everywhere, say who, and prove it."), " Hiding a moment removes it from the tape, card preview, and Start watching at once; the row and toast say “Hidden by Maureen” (or whoever hid it), so the others can see who made the change, with Show again beside it for anyone. Counts that included the moment drop together — the might-be-right dog was never in the reel, so hiding it honestly leaves that count unchanged. A fix that visibly sticks everywhere is how the family learns the system listened."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "One obvious action, plain verbs."), " Watch, Change, Hide, Show again, Add moment. Secondary actions are text, never competing pills, on every screen and in every deliverable."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Confidence in plain words, with a floor."), " Fairly sure / Might be right / Unsure; might-be-right and unsure moments never enter Start watching, unsure moments collapse behind “Show unsure moments,” and years are withheld or cross-checked against the label (XMAS 94). Percentages would be false precision for a family."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Family truth earns the place under the title."), " The actor's avatar and name are always visible — “Described by Kate”, or Maureen, or Liam, whoever wrote it — and their words render once: first line when the box is closed, full text when open, and not at all when the description is the title itself. Everyone can Change it, and the change shows for all. AI provenance is stated once per surface, never stamped on every row: the moments list header says “Picked by the AI” when AI moments are listed, the playing bar says “Suggested by the AI” while an unconfirmed AI moment plays, and the Start watching caption carries the same credit. Family-added and family-confirmed moments are credited by name in their row — “Added by Liam”, “Maureen said this is right”, “Named by Kate”. On DAD – MARCH the list stays neutral — moments found by the AI, titles by time until family names them — so provenance never becomes an occasion claim."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Family words become the title."), " The writing flow asks for a Title — what this day was — separate from the description, and saving it makes it the tape's title everywhere: library card, tape screen, the needs-words queue, and the Start watching caption, for Kate, Maureen, and Liam alike, credited to whoever named it. The original marking stays small underneath (“Tape label: …”), anyone can Edit title at any time, and Use tape label undoes the naming without touching the description. An AI draft never titles a tape, and Use this saves description words only — the occasion is named by family, or not at all."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Two voices: family serif, AI plain."), " Words family actually wrote — a tape title, a description, a renamed or added moment — set in an elegant serif, on the library card, the tape, the queue, the playing bar, and the Start watching caption alike. AI summaries, evidence drafts, and AI moment titles stay in the plain sans, and so do the original tape label and every provenance label. Confirming an AI title (“Kate said this is right”) or using an AI description as-is does not re-voice it, because family vouched for those words without writing them; renaming or editing earns the serif. Type is a supporting signal only, never the sole one: “Suggested by the AI”, “Picked by the AI”, “Named by Maureen”, the avatar, and the dashed-versus-solid border keep saying who said it in words, so the distinction survives greyscale, zoom, and screen readers. Sizes and contrast are unchanged — Maureen reads both voices at her sizes."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Add moment, never type a time."), " Place the cursor, tap one button beside the time, drag start and end handles, name it if you like. The moment joins the list in time order with its range shown."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Still working is not found-nothing."), " On the unlabeled tape, “Still working” sits prominently above the moments list and says AI hasn't finished — distinct from TV RECORDINGS, where AI finished and found no moments. Either way there is no dead end: watch the full tape now."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Undo everywhere; original never changes."), " Hide is scoped and reversible, AI can be turned off globally, and the recording is labelled unchanged. Wrong is worse than silent, so silence is always available."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Frames are placeholders, labelled as such."), " The sample library data carries no thumbnails, so the prototype shows illustrative frames matched to each tape's subject — a neutral family gathering for Tape 2, never occasion imagery. In production, every card, poster, and moment thumbnail is a frame extracted from the tape itself at that timestamp; the library says so in one quiet line, because a frame that isn't from the tape must never pretend to be."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Equal rights, defaults differ; width decides layout."), " No role-based controls: Kate, Maureen, and Liam have the same Watch, Hide this moment, Change/Rename, Write your own, Ask AI, Add moment, “Show in Start watching” switch, and Show again, on any screen. Switching person only changes who is acting, so credit follows the actor and one person's action reflects to the others — Maureen renames a moment and Kate reads her words; Liam hides one and Kate sees “Hidden by Liam”. Maureen's large text and targets (20px body, nothing secondary under 16px, 60px+ targets) are her preference default, not a lesser product. The gate is on content, not people: the unsure occasion guess is withheld from everyone, and Ask AI gives evidence only, whoever asks. The “needs family words” queue belongs to the family, visible to all. Layout is the screen's business alone: wide puts moments beside the video, medium stacks, narrow is one column. The prototype chrome keeps person and preview apart — Person (Kate, Maureen, Liam) and Preview (Laptop, iPad, Phone) — choosing a person opens their usual preview (Kate/Laptop, Maureen/iPad, Liam/Phone, also how it first opens), and Preview can then change independently. In production this is one link for everyone: sign-in says who you are, and shared, saved family state syncs every fix; this prototype simulates that shared state in one session, so a refresh resets it. Provenance is always in words, never colour alone.")), /* @__PURE__ */ React.createElement("h2", {
     className: "serif"
   }, "One I almost made"), /* @__PURE__ */ React.createElement("p", null, "A filmstrip-and-shelf rebuild with a YouTube-clone watch page. It photographed well and buried the product: borrowed identity, competing surfaces, decisions scattered. I restored the cleaner earlier version instead — video, title, Kate's words under the title, moments — and let it stay quiet and type-led rather than platform-familiar. Familiar patterns (expandable description, chapters, pull-draft) stayed; the costume went."), /* @__PURE__ */ React.createElement("h2", {
     className: "serif"
@@ -5295,7 +5355,8 @@ function App() {
       tapeId: tape.id,
       at: m.at,
       title,
-      msg: `“${title}” hidden everywhere. Hidden by ${actor}. Start watching: ${nextCount} moment${nextCount === 1 ? "" : "s"}.`
+      titleVoice: st && st.named ? "family" : "plain",
+      msg: ` hidden everywhere. Hidden by ${actor}. Start watching: ${nextCount} moment${nextCount === 1 ? "" : "s"}.`
     });
     announce(`Hidden everywhere by ${actor}: ${title}. Start watching now has ${nextCount} moments. Show again available.`);
   };
@@ -5308,7 +5369,8 @@ function App() {
       tapeId: tape.id,
       familyId: m.id,
       title: m.title,
-      msg: `“${m.title}” hidden everywhere. Hidden by ${actor}. Start watching: ${nextCount} moment${nextCount === 1 ? "" : "s"}.`
+      titleVoice: "family",
+      msg: ` hidden everywhere. Hidden by ${actor}. Start watching: ${nextCount} moment${nextCount === 1 ? "" : "s"}.`
     });
     announce(`Hidden everywhere by ${actor}: ${m.title}. Start watching now has ${nextCount} moments. Show again available.`);
   };
@@ -5562,7 +5624,9 @@ function App() {
     role: "status"
   }, /* @__PURE__ */ React.createElement("span", {
     className: "toast-msg"
-  }, toast.msg), /* @__PURE__ */ React.createElement("button", {
+  }, /* @__PURE__ */ React.createElement("span", {
+    className: toast.titleVoice === "family" ? "voice-family" : "voice-plain"
+  }, "“", toast.title, "”"), toast.msg), /* @__PURE__ */ React.createElement("button", {
     className: "toast-btn",
     "aria-label": `Show again: ${toast.title}`,
     onClick: showAgainFromToast
@@ -5579,7 +5643,6 @@ function App() {
   }, live.msg)), deliv === "flow" && showBelow && /* @__PURE__ */ React.createElement(Below, null));
 }
 ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(App, null));
-
 </script>
 </body>
 </html>
