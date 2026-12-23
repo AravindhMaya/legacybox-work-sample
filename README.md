@@ -1,0 +1,18 @@
+# What the AI found — Legacybox work sample
+
+Product Designer work sample by Aravindh Nagarajan.
+
+Open `index.html` in a browser. It contains all four deliverables as tabs:
+Flow, Motion, Coded card, Notes.
+
+Thesis: The AI suggests. The family decides. The tape never changes.
+
+Kate, Maureen (78), and Liam share one library of 12 digitized tapes.
+Equal controls for everyone; person sets credit and text size, preview
+sets layout width. Unsure occasion guesses are withheld from everyone —
+Ask AI shows evidence only. Start watching plays only family-safe moments.
+
+Frames are illustrative placeholders; production pulls frames from the
+tape itself at each moment timestamp. Prototype state simulates shared
+family state in one session; production is one link, sign-in identity,
+saved state syncing every fix to everyone.
