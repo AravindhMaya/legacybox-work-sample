@@ -93,6 +93,15 @@ describe("with the keyboard only", () => {
     expect(screen.getByRole("heading", { level: 2 }).textContent).toBe("Building the sandcastle");
   });
 
+  it("shows the person by name or by picture, and always says the name", async () => {
+    render(<Page />);
+    await show("Changed by family");
+    expect(card().textContent).toContain("Named by Kate");
+    await userEvent.click(screen.getByRole("button", { name: "Picture" }));
+    expect(screen.getByRole("img", { name: "Kate" })).toBeTruthy();
+    expect(card().getAttribute("aria-label")).toBe("The big sandcastle. Named by Kate");
+  });
+
   it("credits no one when the name is saved unchanged", async () => {
     render(<Page />);
     await press(/^Rename/);

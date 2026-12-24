@@ -44,13 +44,14 @@ const PENCIL = <path d="M3 13l.7-2.9 7-7 2.2 2.2-7 7z" />;
 const EYE_OFF = <path d="M2 8s2.2-4 6-4 6 4 6 4-2.2 4-6 4-6-4-6-4zM3 13L13 3" />;
 
 /* To add a state: add it to CardStatus, then add one entry here.
+   When the family has acted, the person comes right after the credit.
    The mark is an outline while it is AI's word, and solid once the family decides. */
-const VIEWS: Record<CardStatus, { credit: (by?: Person) => string; mark: ReactNode; actions: ActionId[] }> = {
-  suggested: { credit: () => "Picked by the AI", mark: "AI", actions: ["keep", "rename", "hide"] },
-  low: { credit: () => "Picked by the AI · Might be wrong", mark: "?", actions: ["keep", "rename", "hide"] },
-  confirmed: { credit: (by) => `Picked by the AI, kept by ${by?.name}`, mark: CHECK, actions: ["rename", "hide", "undo"] },
-  changed: { credit: (by) => `Named by ${by?.name}`, mark: PENCIL, actions: ["rename", "hide", "undo"] },
-  hidden: { credit: (by) => `Hidden for everyone by ${by?.name}`, mark: EYE_OFF, actions: ["show"] },
+const VIEWS: Record<CardStatus, { credit: string; mark: ReactNode; actions: ActionId[] }> = {
+  suggested: { credit: "Picked by the AI", mark: "AI", actions: ["keep", "rename", "hide"] },
+  low: { credit: "Picked by the AI · Might be wrong", mark: "?", actions: ["keep", "rename", "hide"] },
+  confirmed: { credit: "Picked by the AI, kept by", mark: CHECK, actions: ["rename", "hide", "undo"] },
+  changed: { credit: "Named by", mark: PENCIL, actions: ["rename", "hide", "undo"] },
+  hidden: { credit: "Hidden for everyone by", mark: EYE_OFF, actions: ["show"] },
 };
 
 const VARIANTS: Record<Variant, string> = {
@@ -98,11 +99,13 @@ type Props = {
   review: Review;
   /** The family member using the card. */
   actor: Person;
+  /** Show who in the family acted by name, or by picture. Screen readers always hear the name. */
+  personAs?: "name" | "picture";
   /** Save the review, and read `message` aloud in the page's live region. */
   onReview: (review: Review, message: string) => void;
 };
 
-export function SuggestionCard({ suggestion: s, review, actor, onReview }: Props) {
+export function SuggestionCard({ suggestion: s, review, actor, personAs = "name", onReview }: Props) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState("");
   const cardRef = useRef<HTMLElement>(null);
@@ -110,7 +113,7 @@ export function SuggestionCard({ suggestion: s, review, actor, onReview }: Props
   const before = useRef({ status, editing });
 
   const view = VIEWS[status];
-  const credit = view.credit(review.by);
+  const credit = review.by ? `${view.credit} ${review.by.name}` : view.credit;
   const title = review.words ?? s.title ?? `A moment at ${s.at}`;
   const fieldId = `card-${s.id}`;
 
@@ -165,11 +168,10 @@ export function SuggestionCard({ suggestion: s, review, actor, onReview }: Props
           <p className="mx-0 mt-1.5 mb-0 flex items-start gap-2 text-caption font-medium text-ink">
             <Mark family={review.status !== undefined}>{view.mark}</Mark>
             <span className="min-w-0 pt-0.5">
-              {review.by ? (
+              {review.by && personAs === "picture" ? (
                 <>
-                  {credit.replace(review.by.name, "")}
-                  <img src={review.by.avatar} alt="" aria-hidden="true" className="inline-block size-7 rounded-full object-cover align-middle" />
-                  <span className="sr-only">{review.by.name}</span>
+                  {view.credit}{" "}
+                  <img src={review.by.avatar} alt={review.by.name} className="-my-1 inline-block size-6 rounded-full object-cover align-middle" />
                 </>
               ) : (
                 credit

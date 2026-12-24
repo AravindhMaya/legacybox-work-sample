@@ -5,20 +5,27 @@ import { KATE } from "./avatars";
 import { statusOf, SuggestionCard } from "./SuggestionCard";
 import type { CardStatus, Review, Suggestion } from "./SuggestionCard";
 
+type PersonAs = "name" | "picture";
+
 type LiveCardProps = {
   suggestion: Suggestion;
   start: Review;
+  personAs: PersonAs;
   onChange: (status: CardStatus, message: string) => void;
 };
 
+const CHOICE =
+  "min-h-11 cursor-pointer rounded-control border border-solid border-line bg-paper px-2.5 py-2 font-sans text-caption font-medium text-text-2 hover:bg-surface-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-text-2";
+
 /** One card that remembers what the family did to it. */
-function LiveCard({ suggestion, start, onChange }: LiveCardProps) {
+function LiveCard({ suggestion, start, personAs, onChange }: LiveCardProps) {
   const [review, setReview] = useState(start);
   return (
     <SuggestionCard
       suggestion={suggestion}
       review={review}
       actor={KATE}
+      personAs={personAs}
       onReview={(next, message) => {
         setReview(next);
         onChange(statusOf(suggestion, next), message);
@@ -31,6 +38,7 @@ function LiveCard({ suggestion, start, onChange }: LiveCardProps) {
 export function CardDemo({ announce }: { announce: (message: string) => void }) {
   const [picked, setPicked] = useState(STATES[0]);
   const [current, setCurrent] = useState<CardStatus>("suggested");
+  const [personAs, setPersonAs] = useState<PersonAs>("name");
   const [round, setRound] = useState(0);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -64,7 +72,7 @@ export function CardDemo({ announce }: { announce: (message: string) => void }) 
             }}
             onClick={() => pick(index)}
             onKeyDown={(event) => onKeyDown(event, index)}
-            className="min-h-11 cursor-pointer rounded-control border border-solid border-line bg-paper px-2.5 py-2 font-sans text-caption font-medium text-text-2 hover:bg-surface-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-text-2 aria-checked:border-edge aria-checked:bg-surface-2 aria-checked:text-ink"
+            className={`${CHOICE} aria-checked:border-edge aria-checked:bg-surface-2 aria-checked:text-ink`}
           >
             {state.label}
           </button>
@@ -76,6 +84,7 @@ export function CardDemo({ announce }: { announce: (message: string) => void }) 
             key={`${round}-${suggestion.id}`}
             suggestion={suggestion}
             start={review}
+            personAs={personAs}
             onChange={(status, message) => {
               /* With two cards on show, one change does not move the switch. */
               if (picked.examples.length === 1) setCurrent(status);
@@ -84,6 +93,25 @@ export function CardDemo({ announce }: { announce: (message: string) => void }) 
           />
         ))}
       </div>
+      {/* Only the family's states show a person. */}
+      {current !== "suggested" && current !== "low" && (
+        <div role="group" aria-label="Show the person as" className="mt-4 flex flex-wrap items-center gap-1.5">
+          <span aria-hidden="true" className="mr-1.5 text-caption font-medium text-text-2">
+            Show the person as
+          </span>
+          {(["name", "picture"] as const).map((option) => (
+            <button
+              key={option}
+              type="button"
+              aria-pressed={personAs === option}
+              onClick={() => setPersonAs(option)}
+              className={`${CHOICE} aria-pressed:border-edge aria-pressed:bg-surface-2 aria-pressed:text-ink`}
+            >
+              {option === "name" ? "Name" : "Picture"}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
