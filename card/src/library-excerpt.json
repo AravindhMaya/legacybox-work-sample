@@ -1,0 +1,40 @@
+{
+  "tapes": [
+    {
+      "tape": 1,
+      "label": "XMAS 94",
+      "moments": [
+        {
+          "at": "0:31:50",
+          "length_s": 21,
+          "title": "A dog crosses the room",
+          "confidence": 0.71
+        }
+      ]
+    },
+    {
+      "tape": 2,
+      "label": "DAD - MARCH",
+      "moments": [
+        {
+          "at": "0:02:40",
+          "length_s": 30,
+          "title": "Guests arrive and hug",
+          "confidence": 0.61
+        }
+      ]
+    },
+    {
+      "tape": 3,
+      "label": "BEACH",
+      "moments": [
+        {
+          "at": "0:06:30",
+          "length_s": 40,
+          "title": "Building the sandcastle",
+          "confidence": 0.89
+        }
+      ]
+    }
+  ]
+}

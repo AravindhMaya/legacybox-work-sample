@@ -1,0 +1,6 @@
+/* Used only when the card is compiled into the one-file site. */
+@import "tailwindcss/theme" theme(reference);
+@import "tailwindcss/utilities" important source(none);
+@import "./src/theme.css";
+@source "./src/SuggestionCard.tsx";
+@source "./src/CardDemo.tsx";

@@ -16,3 +16,7 @@ Frames are illustrative placeholders; production pulls frames from the
 tape itself at each moment timestamp. Prototype state simulates shared
 family state in one session; production is one link, sign-in identity,
 saved state syncing every fix to everyone.
+
+The suggestion card's source is in `card/` (React, TypeScript and Tailwind).
+Run `npm install`, then `npm run dev` inside that folder to see all five
+states.
