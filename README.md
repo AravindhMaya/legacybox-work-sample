@@ -21,5 +21,8 @@ The suggestion card's source is in `card/` (React, TypeScript and Tailwind).
 Run `npm install`, then `npm run dev` inside that folder to see all five
 states.
 
+The motion piece is a film of the real tape page. The video files, with and
+without movement, are in `motion/`.
+
 Final version: Flow, Motion, Coded card, and Notes in `index.html`; the
 suggestion card source, tests, and examples in `card/`.
