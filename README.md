@@ -9,8 +9,8 @@ Thesis: The AI suggests. The family decides. The tape never changes.
 
 Kate, Maureen (78), and Liam share one library of 12 digitized tapes.
 Equal controls for everyone; person sets credit and text size, preview
-sets layout width. Unsure occasion guesses are withheld from everyone:
-Ask AI shows evidence only. Start watching plays only family-safe moments.
+sets layout width. Unsure occasion guesses are withheld from everyone.
+AI helps write a description only when someone asks for it. Start watching plays only family-safe moments.
 
 Frames are illustrative placeholders; production pulls frames from the
 tape itself at each moment timestamp. Prototype state simulates shared
