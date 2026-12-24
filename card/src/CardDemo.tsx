@@ -1,20 +1,42 @@
 import { useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
-import { EXAMPLES, STATES } from "./examples";
-import { SuggestionCard } from "./SuggestionCard";
-import type { Review } from "./SuggestionCard";
+import { STATES } from "./examples";
+import { statusOf, SuggestionCard } from "./SuggestionCard";
+import type { CardStatus, Review, Suggestion } from "./SuggestionCard";
 
-/** The state switch and one live card. `announce` reads a message aloud. */
+type LiveCardProps = {
+  suggestion: Suggestion;
+  start: Review;
+  onChange: (status: CardStatus, message: string) => void;
+};
+
+/** One card that remembers what the family did to it. */
+function LiveCard({ suggestion, start, onChange }: LiveCardProps) {
+  const [review, setReview] = useState(start);
+  return (
+    <SuggestionCard
+      suggestion={suggestion}
+      review={review}
+      actor="Kate"
+      onReview={(next, message) => {
+        setReview(next);
+        onChange(statusOf(suggestion, next), message);
+      }}
+    />
+  );
+}
+
+/** The state switch and its live cards. `announce` reads a message aloud. */
 export function CardDemo({ announce }: { announce: (message: string) => void }) {
   const [picked, setPicked] = useState(STATES[0]);
-  const [review, setReview] = useState<Review>({});
+  const [current, setCurrent] = useState<CardStatus>("suggested");
+  const [round, setRound] = useState(0);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
-  const suggestion = EXAMPLES[picked.example];
-  const current = review.status ?? (picked.example === "dad" ? "low" : "suggested");
 
   const pick = (index: number) => {
     setPicked(STATES[index]);
-    setReview(STATES[index].review);
+    setCurrent(STATES[index].id);
+    setRound((n) => n + 1); /* start again from fresh cards */
     announce(`Showing: ${STATES[index].label}.`);
   };
   const onKeyDown = (event: KeyboardEvent, index: number) => {
@@ -47,16 +69,19 @@ export function CardDemo({ announce }: { announce: (message: string) => void }) 
           </button>
         ))}
       </div>
-      <SuggestionCard
-        key={picked.id}
-        suggestion={suggestion}
-        review={review}
-        actor="Kate"
-        onReview={(next, message) => {
-          setReview(next);
-          announce(message);
-        }}
-      />
+      <div className="flex flex-col gap-4">
+        {picked.examples.map(({ suggestion, review }) => (
+          <LiveCard
+            key={`${round}-${suggestion.id}`}
+            suggestion={suggestion}
+            start={review}
+            onChange={(status, message) => {
+              setCurrent(status);
+              announce(message);
+            }}
+          />
+        ))}
+      </div>
     </div>
   );
 }

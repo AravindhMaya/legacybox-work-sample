@@ -1,0 +1,36 @@
+{
+  "tapes": [
+    {
+      "tape": 1,
+      "label": "XMAS 94",
+      "moments": [
+        {
+          "at": "0:31:50",
+          "length_s": 21,
+          "title": "A dog crosses the room",
+          "confidence": 0.71
+        }
+      ]
+    },
+    {
+      "tape": 2,
+      "label": "DAD - MARCH",
+      "summary": {
+        "text": "A family gathering with music, food and many guests. People hug at the door and a group sings together. Possibly a birthday party.",
+        "confidence": 0.58
+      }
+    },
+    {
+      "tape": 3,
+      "label": "BEACH",
+      "moments": [
+        {
+          "at": "0:06:30",
+          "length_s": 40,
+          "title": "Building the sandcastle",
+          "confidence": 0.89
+        }
+      ]
+    }
+  ]
+}
