@@ -9548,13 +9548,13 @@ function NotesDeliverable() {
         h("figure", null, h("figcaption", null, "AI's suggestion"), h(NotesPicture, { picture: pic.suggested })),
         h("figure", null, h("figcaption", null, "After Kate renames it"), h(NotesPicture, { picture: pic.changed }))),
       h("p", null, "Kate's name shows for everyone. AI's title stays underneath, so the rename can be undone. The recording never changes."),
-      h("h2", null, "Where AI got my work wrong"),
+      h("h2", null, "Where AI got the flow wrong"),
       h("table", { className: "state-table" },
         h("thead", null, h("tr", null, wrongHead.map((c) => h("th", { key: c, scope: "col" }, c)))),
         h("tbody", null, [
-          ["Wrote on the card page: \u201cTests pin the matrix. Five states by person by device\u2026\u201d", "Compared the page with the repo. The card had tests, but not for every person and device.", "Removed the claim and put the real card on the page. It has 14 tests."],
-          ["Drifted into a copy of YouTube with a filmstrip", "Beside the quieter page, it looked busy and said less.", "Threw it away."],
-          ["Lost Kate's name when a kept moment was hidden and shown again", "A separate AI review of the code found it.", "Fixed, then checked in the browser. The name comes back."]
+          ["Showed a guess it wasn't sure of. On the MISC tape it asked, \u201cIs the year 1990?\u201d", "The score was 0.35. My rule holds back a year under 0.50.", "Now it asks, \u201cWhat year was this?\u201d and shows no guess."],
+          ["Lost Kate's name when a kept moment was hidden and shown again", "A separate AI review of the code found it.", "Fixed, then checked in the browser. The name comes back."],
+          ["Drifted into a copy of YouTube with a filmstrip", "Beside the quieter page, it looked busy and said less.", "Went back to the quieter page: the video, its moments and the family's words."]
         ].map((r) => h("tr", { key: r[0] }, r.map((c, i) => h("td", { key: wrongHead[i], "data-label": i ? wrongHead[i] : undefined }, c)))))),
       h("h2", null, "How I checked it"),
       h("ul", { className: "notes-checks" },
