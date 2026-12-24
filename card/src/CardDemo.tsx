@@ -77,7 +77,8 @@ export function CardDemo({ announce }: { announce: (message: string) => void }) 
             suggestion={suggestion}
             start={review}
             onChange={(status, message) => {
-              setCurrent(status);
+              /* With two cards on show, one change does not move the switch. */
+              if (picked.examples.length === 1) setCurrent(status);
               announce(message);
             }}
           />

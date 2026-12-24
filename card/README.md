@@ -17,7 +17,7 @@ family, changed by the family, and hidden.
 - To add a state, add its name to `CardStatus` and one entry to `VIEWS`. TypeScript
   points out anything missing.
 - `src/tokens.css` holds the design values. `src/theme.css` gives them Tailwind names.
-- `src/SuggestionCard.test.tsx` uses every button by keyboard, checks what is read
+- `src/SuggestionCard.test.tsx` uses the card by keyboard, checks what is read
   aloud, and checks each state for accessibility errors.
 - `build-site.sh` compiles the same card for the one-page site. Paste its output over the
   compiled blocks in `index.html`.

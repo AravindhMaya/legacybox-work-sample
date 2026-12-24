@@ -125,8 +125,9 @@ export function SuggestionCard({ suggestion: s, review, actor, onReview }: Props
     event.preventDefault();
     const words = draft.trim();
     if (!words) return;
-    onReview({ status: "changed", words, by: actor }, `Saved. Named by ${actor.name}.`);
     setEditing(false);
+    if (words === (review.words ?? s.title)) return; /* same name, so nothing to credit */
+    onReview({ status: "changed", words, by: actor }, `Saved. Named by ${actor.name}.`);
   };
   const run: Record<ActionId, () => void> = {
     keep: () => onReview({ status: "confirmed", by: actor }, `Kept by ${actor.name}.`),
@@ -151,8 +152,8 @@ export function SuggestionCard({ suggestion: s, review, actor, onReview }: Props
           <img
             src={s.picture.src}
             alt=""
-            className={`block size-full scale-190 object-cover ${status === "hidden" ? "opacity-40" : ""}`}
-            style={{ objectPosition: s.picture.focus, transformOrigin: s.picture.focus }}
+            className={`block size-full object-cover ${status === "hidden" ? "opacity-40" : ""}`}
+            style={{ objectPosition: s.picture.focus }}
           />
           <span className="absolute right-1.5 bottom-1.5 rounded-chip bg-film/80 px-1.5 py-px text-caption font-medium text-on-ink">
             <span className="sr-only">Starts at </span>

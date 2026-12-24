@@ -14,11 +14,11 @@ const fromTape = (tape: (typeof library.tapes)[number], picture: Suggestion["pic
   return { id: `tape-${tape.tape}`, conf: m.confidence, title: m.title, tape: tape.label, at: time(m.at), seconds: m.length_s, picture };
 };
 
-const sandcastle = fromTape(beach, { src: PICTURES.beach, focus: "50% 25%" });
-const dog = fromTape(xmas, { src: PICTURES.xmas, focus: "62% 62%" });
+const sandcastle = fromTape(beach, { src: PICTURES.beach, focus: "50% 50%" });
+const dog = fromTape(xmas, { src: PICTURES.xmas, focus: "50% 50%" });
 
 /* AI isn't sure what Dad's tape is, so nothing on it gets AI's name. */
-const onDadsTape = { ...fromTape(dad, { src: PICTURES.dad, focus: "62% 62%" }), title: null };
+const onDadsTape = { ...fromTape(dad, { src: PICTURES.dad, focus: "50% 50%" }), title: null };
 
 type Example = { suggestion: Suggestion; review: Review };
 export const STATES: { id: CardStatus; label: string; examples: Example[] }[] = [

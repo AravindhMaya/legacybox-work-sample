@@ -93,6 +93,15 @@ describe("with the keyboard only", () => {
     expect(screen.getByRole("heading", { level: 2 }).textContent).toBe("Building the sandcastle");
   });
 
+  it("credits no one when the name is saved unchanged", async () => {
+    render(<Page />);
+    await press(/^Rename/);
+    await userEvent.keyboard("{Enter}");
+    expect(card().textContent).toContain("Picked by the AI");
+    expect(card().textContent).not.toContain("Kate");
+    expect(document.activeElement).toBe(card());
+  });
+
   it("leaves everything as it was on Escape", async () => {
     render(<Page />);
     await press(/^Rename/);
