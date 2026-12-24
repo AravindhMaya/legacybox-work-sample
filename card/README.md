@@ -15,6 +15,7 @@ family, changed by the family, and hidden.
 - `src/library-excerpt.json` is copied from library.json. `src/examples.ts` turns it
   into cards. The pictures are samples, so the one for the dog has no dog in it.
 - `personAs` shows who in the family acted by name (the default) or by picture.
+- `data-text-size="large"` on any parent gives larger text and buttons, for Maureen.
 - To add a state, add its name to `CardStatus` and one entry to `VIEWS`. TypeScript
   points out anything missing.
 - `src/tokens.css` holds the design values. `src/theme.css` gives them Tailwind names.

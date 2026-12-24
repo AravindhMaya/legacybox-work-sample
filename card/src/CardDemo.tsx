@@ -6,6 +6,7 @@ import { statusOf, SuggestionCard } from "./SuggestionCard";
 import type { CardStatus, Review, Suggestion } from "./SuggestionCard";
 
 type PersonAs = "name" | "picture";
+type TextSize = "regular" | "large";
 
 type LiveCardProps = {
   suggestion: Suggestion;
@@ -34,11 +35,36 @@ function LiveCard({ suggestion, start, personAs, onChange }: LiveCardProps) {
   );
 }
 
+type ChoiceProps<T extends string> = { label: string; options: Record<T, string>; value: T; onPick: (value: T) => void };
+
+/** A labelled row of buttons where one is always on. */
+function Choice<T extends string>({ label, options, value, onPick }: ChoiceProps<T>) {
+  return (
+    <div role="group" aria-label={label} className="mt-4 flex flex-wrap items-center gap-1.5">
+      <span aria-hidden="true" className="mr-1.5 text-caption font-medium text-text-2">
+        {label}
+      </span>
+      {(Object.keys(options) as T[]).map((option) => (
+        <button
+          key={option}
+          type="button"
+          aria-pressed={value === option}
+          onClick={() => onPick(option)}
+          className={`${CHOICE} aria-pressed:border-edge aria-pressed:bg-surface-2 aria-pressed:text-ink`}
+        >
+          {options[option]}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 /** The state switch and its live cards. `announce` reads a message aloud. */
 export function CardDemo({ announce }: { announce: (message: string) => void }) {
   const [picked, setPicked] = useState(STATES[0]);
   const [current, setCurrent] = useState<CardStatus>("suggested");
   const [personAs, setPersonAs] = useState<PersonAs>("name");
+  const [textSize, setTextSize] = useState<TextSize>("regular");
   const [round, setRound] = useState(0);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -78,7 +104,7 @@ export function CardDemo({ announce }: { announce: (message: string) => void }) 
           </button>
         ))}
       </div>
-      <div className="flex max-w-120 flex-col gap-4">
+      <div data-text-size={textSize} className="flex max-w-120 flex-col gap-4">
         {picked.examples.map(({ suggestion, review }) => (
           <LiveCard
             key={`${round}-${suggestion.id}`}
@@ -93,24 +119,10 @@ export function CardDemo({ announce }: { announce: (message: string) => void }) 
           />
         ))}
       </div>
+      <Choice label="Text size" options={{ regular: "Regular", large: "Larger, for Maureen" }} value={textSize} onPick={setTextSize} />
       {/* Only the family's states show a person. */}
       {current !== "suggested" && current !== "low" && (
-        <div role="group" aria-label="Show the person as" className="mt-4 flex flex-wrap items-center gap-1.5">
-          <span aria-hidden="true" className="mr-1.5 text-caption font-medium text-text-2">
-            Show the person as
-          </span>
-          {(["name", "picture"] as const).map((option) => (
-            <button
-              key={option}
-              type="button"
-              aria-pressed={personAs === option}
-              onClick={() => setPersonAs(option)}
-              className={`${CHOICE} aria-pressed:border-edge aria-pressed:bg-surface-2 aria-pressed:text-ink`}
-            >
-              {option === "name" ? "Name" : "Picture"}
-            </button>
-          ))}
-        </div>
+        <Choice label="Show the person as" options={{ name: "Name", picture: "Picture" }} value={personAs} onPick={setPersonAs} />
       )}
     </div>
   );

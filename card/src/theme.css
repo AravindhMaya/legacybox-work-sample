@@ -22,3 +22,11 @@
   --spacing-tap: var(--tap);
   --ease-settle: var(--ease);
 }
+
+/* Larger text and buttons for everything inside. The components don't change. */
+[data-text-size="large"] {
+  --text-caption: 17px;
+  --text-body: 19px;
+  --text-lead: 22px;
+  --tap: 52px;
+}

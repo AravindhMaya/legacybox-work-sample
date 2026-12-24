@@ -5163,6 +5163,12 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
     width: calc(var(--spacing, 0.25rem) * 22) !important;
   }
 }
+[data-text-size="large"] {
+  --text-caption: 17px;
+  --text-body: 19px;
+  --text-lead: 22px;
+  --tap: 52px;
+}
 @property --tw-border-style {
   syntax: "*";
   inherits: false;
@@ -9262,11 +9268,18 @@ function LiveCard({ suggestion, start, personAs, onChange }) {
             onChange(statusOf(suggestion, next), message);
         } }));
 }
+/** A labelled row of buttons where one is always on. */
+function Choice({ label, options, value, onPick }) {
+    return (React.createElement("div", { role: "group", "aria-label": label, className: "mt-4 flex flex-wrap items-center gap-1.5" },
+        React.createElement("span", { "aria-hidden": "true", className: "mr-1.5 text-caption font-medium text-text-2" }, label),
+        Object.keys(options).map((option) => (React.createElement("button", { key: option, type: "button", "aria-pressed": value === option, onClick: () => onPick(option), className: `${CHOICE} aria-pressed:border-edge aria-pressed:bg-surface-2 aria-pressed:text-ink` }, options[option])))));
+}
 /** The state switch and its live cards. `announce` reads a message aloud. */
 function CardDemo({ announce }) {
     const [picked, setPicked] = useState(STATES[0]);
     const [current, setCurrent] = useState("suggested");
     const [personAs, setPersonAs] = useState("name");
+    const [textSize, setTextSize] = useState("regular");
     const [round, setRound] = useState(0);
     const buttons = useRef([]);
     const pick = (index) => {
@@ -9288,15 +9301,14 @@ function CardDemo({ announce }) {
         React.createElement("div", { role: "radiogroup", "aria-label": "Card state", className: "mb-5 flex flex-wrap gap-1.5" }, STATES.map((state, index) => (React.createElement("button", { key: state.id, type: "button", role: "radio", "aria-checked": current === state.id, tabIndex: current === state.id ? 0 : -1, ref: (el) => {
                 buttons.current[index] = el;
             }, onClick: () => pick(index), onKeyDown: (event) => onKeyDown(event, index), className: `${CHOICE} aria-checked:border-edge aria-checked:bg-surface-2 aria-checked:text-ink` }, state.label)))),
-        React.createElement("div", { className: "flex max-w-120 flex-col gap-4" }, picked.examples.map(({ suggestion, review }) => (React.createElement(LiveCard, { key: `${round}-${suggestion.id}`, suggestion: suggestion, start: review, personAs: personAs, onChange: (status, message) => {
+        React.createElement("div", { "data-text-size": textSize, className: "flex max-w-120 flex-col gap-4" }, picked.examples.map(({ suggestion, review }) => (React.createElement(LiveCard, { key: `${round}-${suggestion.id}`, suggestion: suggestion, start: review, personAs: personAs, onChange: (status, message) => {
                 /* With two cards on show, one change does not move the switch. */
                 if (picked.examples.length === 1)
                     setCurrent(status);
                 announce(message);
             } })))),
-        current !== "suggested" && current !== "low" && (React.createElement("div", { role: "group", "aria-label": "Show the person as", className: "mt-4 flex flex-wrap items-center gap-1.5" },
-            React.createElement("span", { "aria-hidden": "true", className: "mr-1.5 text-caption font-medium text-text-2" }, "Show the person as"),
-            ["name", "picture"].map((option) => (React.createElement("button", { key: option, type: "button", "aria-pressed": personAs === option, onClick: () => setPersonAs(option), className: `${CHOICE} aria-pressed:border-edge aria-pressed:bg-surface-2 aria-pressed:text-ink` }, option === "name" ? "Name" : "Picture")))))));
+        React.createElement(Choice, { label: "Text size", options: { regular: "Regular", large: "Larger, for Maureen" }, value: textSize, onPick: setTextSize }),
+        current !== "suggested" && current !== "low" && (React.createElement(Choice, { label: "Show the person as", options: { name: "Name", picture: "Picture" }, value: personAs, onPick: setPersonAs }))));
 }
   return { CardDemo, SuggestionCard };
 })();
@@ -9369,8 +9381,9 @@ function CardReasoning() {
       point("Undo instead of \u201cAre you sure?\u201d", "Keep, Rename and Hide work right away, because each one can be taken back.")),
     h("h2", null, "For handoff"),
     table(["Part", "Value", "Why"], [
-      ["Buttons", "At least 44 px tall", "Easy to tap on Maureen's iPad and Liam's phone."],
-      ["Text", "Title 18 px, buttons 16 px, credit 14 px", "These are shared values, so one change reaches every card."],
+      ["Buttons", "At least 44 px tall, 52 px for Maureen", "Easy to tap on an iPad or a phone."],
+      ["Text", "Title 18 px, buttons 16 px, credit 14 px", "Shared values, so one change reaches every card."],
+      ["Text for Maureen", "Title 22 px, buttons 19 px, credit 17 px", "Only the shared values change. The card's code stays the same."],
       ["Contrast", "16.8 to 1 for main text, 7.2 to 1 for detail text", "Both are above the 4.5 to 1 that WCAG AA asks for."],
       ["Movement", "Button color only, 180 ms", "Same curve as the Motion piece. Off with reduced motion."],
       ["Focus", "Moves to the card after each action", "The button that was pressed is gone, so the keyboard needs somewhere to land."]
