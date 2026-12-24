@@ -18,7 +18,3 @@
   --bottom-pad:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
 }
 /* Maureen: the same components, larger tokens */
-.person-maureen{
-  --text-caption:17px; --text-body:20px; --text-lead:21px; --text-section:26px; --text-page:34px; --text-display:44px;
-  --tap:56px;
-}

@@ -26,7 +26,7 @@ export type Review = {
   before?: Review;
 };
 
-export type CardStatus = "suggested" | "low" | "confirmed" | "changed" | "hidden";
+export type CardStatus = "suggested" | "low" | NonNullable<Review["status"]>;
 type ActionId = "keep" | "rename" | "hide" | "undo" | "show";
 type Variant = "solid" | "outline" | "text";
 
@@ -43,7 +43,7 @@ const CHECK = <path d="M3.5 8.5l3 3 6-7" />;
 const PENCIL = <path d="M3 13l.7-2.9 7-7 2.2 2.2-7 7z" />;
 const EYE_OFF = <path d="M2 8s2.2-4 6-4 6 4 6 4-2.2 4-6 4-6-4-6-4zM3 13L13 3" />;
 
-/* To add a state: add it to CardStatus, then add one entry here.
+/* To add a state: add it to Review, then add one entry here.
    When the family has acted, the person comes right after the credit.
    The mark is an outline while it is AI's word, and solid once the family decides. */
 const VIEWS: Record<CardStatus, { credit: string; mark: ReactNode; actions: ActionId[] }> = {
