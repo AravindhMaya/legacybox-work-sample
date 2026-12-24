@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 import { STATES } from "./examples";
+import { KATE } from "./avatars";
 import { statusOf, SuggestionCard } from "./SuggestionCard";
 import type { CardStatus, Review, Suggestion } from "./SuggestionCard";
 
@@ -17,7 +18,7 @@ function LiveCard({ suggestion, start, onChange }: LiveCardProps) {
     <SuggestionCard
       suggestion={suggestion}
       review={review}
-      actor="Kate"
+      actor={KATE}
       onReview={(next, message) => {
         setReview(next);
         onChange(statusOf(suggestion, next), message);

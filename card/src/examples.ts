@@ -1,6 +1,7 @@
 import type { CardStatus, Review, Suggestion } from "./SuggestionCard";
 import library from "./library-excerpt.json";
 import { PICTURES } from "./pictures";
+import { KATE } from "./avatars";
 
 /* The excerpt is copied from library.json without `really`, which AI doesn't know. */
 const [xmas, dad, beach] = library.tapes;
@@ -30,11 +31,11 @@ export const STATES: { id: CardStatus; label: string; examples: Example[] }[] = 
       { suggestion: onDadsTape, review: {} },
     ],
   },
-  { id: "confirmed", label: "Confirmed by family", examples: [{ suggestion: sandcastle, review: { status: "confirmed", by: "Kate" } }] },
+  { id: "confirmed", label: "Confirmed by family", examples: [{ suggestion: sandcastle, review: { status: "confirmed", by: KATE } }] },
   {
     id: "changed",
     label: "Changed by family",
-    examples: [{ suggestion: sandcastle, review: { status: "changed", by: "Kate", words: "The big sandcastle" } }],
+    examples: [{ suggestion: sandcastle, review: { status: "changed", by: KATE, words: "The big sandcastle" } }],
   },
-  { id: "hidden", label: "Hidden", examples: [{ suggestion: sandcastle, review: { status: "hidden", by: "Kate", before: {} } }] },
+  { id: "hidden", label: "Hidden", examples: [{ suggestion: sandcastle, review: { status: "hidden", by: KATE, before: {} } }] },
 ];
