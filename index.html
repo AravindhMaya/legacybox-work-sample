@@ -1272,24 +1272,11 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
   .moment-bar-prov{
     display:block; margin-top:2px; line-height:1.45; text-wrap:pretty;
   }
-  .moment-bar[data-state^="ask"] .moment-bar-prov{
-    color:var(--text-2); font-weight:500;
-  }
   .moment-bar-actions{ justify-content:flex-end; margin-left:auto;
     flex:0 1 auto; min-width:0;
   }
-  .moment-bar-rename{ max-width:520px; }
-  .moment-bar-rename .field-label{ font-size:var(--text-caption); font-weight:500; margin-bottom:6px; }
-  .moment-bar-rename .input{
-    min-height:44px; padding:9px 12px; font-size:var(--text-body); background:var(--paper);
-  }
-  .moment-bar-rename-actions{ flex-wrap:wrap;
-  }
   .person-maureen .moment-bar-text{ flex-basis:300px; }
   .person-maureen .moment-bar-prov{ margin-top:3px; }
-  .person-maureen .moment-bar-rename .input{
-    min-height:56px; padding:12px 14px;
-  }
   .tape-page .spine-inline{ font-size:var(--text-caption); }
   .tape-page .actions{ gap:6px; margin-top:14px; }
   .tape-page .player-time{ font-size:var(--text-caption); }
@@ -1884,7 +1871,6 @@ body{ background:var(--page); color:var(--ink); font-family:var(--font); letter-
 .reel-controls{ margin-top:20px; }
 .reel-secondary{ margin:8px 0 0 -12px; gap:4px; }
 .ask-bar, .moment-bar{ padding:14px 14px 14px 18px; border:1px solid var(--line); border-radius:var(--radius-lg); background:var(--surface); box-shadow:none; }
-.moment-bar[data-state^="ask"]{ border:1px dashed var(--edge); background:var(--paper); }
 .ask-bar{ margin-top:20px; }
 .ask-bar-question{ margin:0; font-size:var(--text-body); font-weight:500; color:var(--ink); letter-spacing:0; }
 .ask-bar-body{ margin:2px 0 0; font-size:var(--text-caption); color:var(--text-2); }
@@ -1897,8 +1883,6 @@ body{ background:var(--page); color:var(--ink); font-family:var(--font); letter-
 .zone-decision > * + *{ margin-top:12px; }
 .tape-page[data-asking] .zone-decision .ask-bar{ display:none; }
 .ask-bar-actions, .moment-bar-actions{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
-.moment-bar-rename{ margin-top:12px; }
-.moment-bar-rename-actions{ display:flex; gap:8px; margin-top:12px; }
 .year-fix{ display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
 .year-input{ width:7em; }
 .watch-title{ margin-top:20px; }
@@ -1949,6 +1933,8 @@ body{ background:var(--page); color:var(--ink); font-family:var(--font); letter-
 .working-sub{ margin:4px 0 0; font-size:var(--text-body); color:var(--text-2); }
 .hidden-moments-toggle{ min-height:var(--tap); font-size:var(--text-body); font-weight:500; }
 .hidden-moment-show{ min-height:var(--tap); border-radius:var(--radius-md); font-size:var(--text-body); font-weight:500; }
+.moment-card{ margin-top:16px; }
+.moment-card-player{ display:flex; flex-wrap:wrap; gap:0 4px; margin-top:4px; }
 .undo-row{ border-radius:var(--radius-md); border:0; background:var(--surface); }
 .sheet-scrim{ border-radius:var(--radius-xl); background:rgba(32,38,44,.4); backdrop-filter:none; -webkit-backdrop-filter:none; }
 .moment-sheet{ max-height:100%; border-radius:var(--radius-xl) var(--radius-xl) 0 0; box-shadow:var(--shadow-float); animation:sheet-up var(--settle) var(--ease) both; }
@@ -2002,7 +1988,6 @@ body{ background:var(--page); color:var(--ink); font-family:var(--font); letter-
 .hero-chip{ animation:none; background:rgba(27,29,32,.78); -webkit-backdrop-filter:none; backdrop-filter:none; }
 .start-frame::after{ display:none; }
 .reel-player .bigplay{ background:rgba(27,29,32,.6); }
-.moment-bar[data-state^="ask"] .moment-bar-actions{ justify-content:flex-start; margin-left:0; }
 .person-maureen .ask-bar, .person-maureen .moment-bar{ padding:18px; }
 .tape-page .watch-title-row{ align-items:center; }
 .code-panel pre{ padding:0; }
@@ -2015,7 +2000,7 @@ body{ background:var(--page); color:var(--ink); font-family:var(--font); letter-
 .sheet-danger{ margin-top:8px; padding-top:0; }
 @container (max-width:980px){ .watch-layout{ gap:8px; } }
 @container (max-width:900px){
-  .ask-bar-actions, .moment-bar[data-state^="ask"] .moment-bar-actions{ flex:1 1 100%; margin-left:0; justify-content:flex-start; }
+  .ask-bar-actions{ flex:1 1 100%; margin-left:0; justify-content:flex-start; }
 }
 @media (max-width:1100px){ .chrome-crumb{ display:none; } }
 @container (max-width:700px){
@@ -2046,20 +2031,37 @@ body{ background:var(--page); color:var(--ink); font-family:var(--font); letter-
 /* The coded card: Tailwind, compiled from card/src */
 /*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */
 @layer properties;
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border-width: 0 !important;
+}
+.absolute {
+  position: absolute !important;
+}
+.relative {
+  position: relative !important;
+}
+.right-1\.5 {
+  right: calc(var(--spacing, 0.25rem) * 1.5) !important;
+}
+.bottom-1\.5 {
+  bottom: calc(var(--spacing, 0.25rem) * 1.5) !important;
+}
 .m-0 {
   margin: 0px !important;
 }
 .mx-0 {
   margin-inline: 0px !important;
 }
-.mt-1 {
-  margin-top: var(--spacing, 0.25rem) !important;
-}
-.mt-2 {
-  margin-top: calc(var(--spacing, 0.25rem) * 2) !important;
-}
-.mt-2\.5 {
-  margin-top: calc(var(--spacing, 0.25rem) * 2.5) !important;
+.mt-0\.5 {
+  margin-top: calc(var(--spacing, 0.25rem) * 0.5) !important;
 }
 .mt-3 {
   margin-top: calc(var(--spacing, 0.25rem) * 3) !important;
@@ -2091,21 +2093,21 @@ body{ background:var(--page); color:var(--ink); font-family:var(--font); letter-
 .inline-flex {
   display: inline-flex !important;
 }
-.size-6\.5 {
-  width: calc(var(--spacing, 0.25rem) * 6.5) !important;
-  height: calc(var(--spacing, 0.25rem) * 6.5) !important;
+.aspect-video {
+  aspect-ratio: var(--aspect-video, 16 / 9) !important;
 }
-.min-h-6\.5 {
-  min-height: calc(var(--spacing, 0.25rem) * 6.5) !important;
+.size-full {
+  width: 100% !important;
+  height: 100% !important;
 }
 .min-h-11 {
   min-height: calc(var(--spacing, 0.25rem) * 11) !important;
 }
-.min-h-30 {
-  min-height: calc(var(--spacing, 0.25rem) * 30) !important;
-}
 .min-h-tap {
   min-height: var(--tap) !important;
+}
+.w-30 {
+  width: calc(var(--spacing, 0.25rem) * 30) !important;
 }
 .w-full {
   width: 100% !important;
@@ -2113,14 +2115,23 @@ body{ background:var(--page); color:var(--ink); font-family:var(--font); letter-
 .max-w-120 {
   max-width: calc(var(--spacing, 0.25rem) * 120) !important;
 }
+.min-w-0 {
+  min-width: 0px !important;
+}
+.flex-1 {
+  flex: 1 !important;
+}
 .flex-none {
   flex: none !important;
 }
+.scale-190 {
+  --tw-scale-x: 190% !important;
+  --tw-scale-y: 190% !important;
+  --tw-scale-z: 190% !important;
+  scale: var(--tw-scale-x) var(--tw-scale-y) !important;
+}
 .cursor-pointer {
   cursor: pointer !important;
-}
-.resize-y {
-  resize: vertical !important;
 }
 .flex-col {
   flex-direction: column !important;
@@ -2131,6 +2142,9 @@ body{ background:var(--page); color:var(--ink); font-family:var(--font); letter-
 .items-center {
   align-items: center !important;
 }
+.items-start {
+  align-items: flex-start !important;
+}
 .justify-center {
   justify-content: center !important;
 }
@@ -2140,17 +2154,23 @@ body{ background:var(--page); color:var(--ink); font-family:var(--font); letter-
 .gap-2 {
   gap: calc(var(--spacing, 0.25rem) * 2) !important;
 }
+.gap-3\.5 {
+  gap: calc(var(--spacing, 0.25rem) * 3.5) !important;
+}
 .gap-4 {
   gap: calc(var(--spacing, 0.25rem) * 4) !important;
+}
+.overflow-hidden {
+  overflow: hidden !important;
 }
 .rounded-card {
   border-radius: var(--radius-lg) !important;
 }
+.rounded-chip {
+  border-radius: var(--radius-sm) !important;
+}
 .rounded-control {
   border-radius: var(--radius-md) !important;
-}
-.rounded-full {
-  border-radius: calc(infinity * 1px) !important;
 }
 .border {
   border-style: var(--tw-border-style) !important;
@@ -2176,8 +2196,11 @@ body{ background:var(--page); color:var(--ink); font-family:var(--font); letter-
 .border-transparent {
   border-color: transparent !important;
 }
-.bg-family-tint {
-  background-color: var(--family-tint) !important;
+.bg-film\/80 {
+  background-color: var(--film) !important;
+  @supports (color: color-mix(in lab, red, red)) {
+    background-color: color-mix(in oklab, var(--film) 80%, transparent) !important;
+  }
 }
 .bg-ink {
   background-color: var(--ink) !important;
@@ -2185,8 +2208,20 @@ body{ background:var(--page); color:var(--ink); font-family:var(--font); letter-
 .bg-paper {
   background-color: var(--paper) !important;
 }
+.bg-surface {
+  background-color: var(--surface) !important;
+}
 .bg-transparent {
   background-color: transparent !important;
+}
+.object-cover {
+  object-fit: cover !important;
+}
+.p-4 {
+  padding: calc(var(--spacing, 0.25rem) * 4) !important;
+}
+.px-1\.5 {
+  padding-inline: calc(var(--spacing, 0.25rem) * 1.5) !important;
 }
 .px-2\.5 {
   padding-inline: calc(var(--spacing, 0.25rem) * 2.5) !important;
@@ -2197,17 +2232,14 @@ body{ background:var(--page); color:var(--ink); font-family:var(--font); letter-
 .px-3\.5 {
   padding-inline: calc(var(--spacing, 0.25rem) * 3.5) !important;
 }
-.px-6 {
-  padding-inline: calc(var(--spacing, 0.25rem) * 6) !important;
-}
 .py-2 {
   padding-block: calc(var(--spacing, 0.25rem) * 2) !important;
 }
 .py-2\.5 {
   padding-block: calc(var(--spacing, 0.25rem) * 2.5) !important;
 }
-.py-5\.5 {
-  padding-block: calc(var(--spacing, 0.25rem) * 5.5) !important;
+.py-px {
+  padding-block: 1px !important;
 }
 .font-family-words {
   font-family: var(--font-family-words) !important;
@@ -2221,30 +2253,23 @@ body{ background:var(--page); color:var(--ink); font-family:var(--font); letter-
 .text-caption {
   font-size: var(--text-caption) !important;
 }
-.text-section {
-  font-size: var(--text-section) !important;
+.text-lead {
+  font-size: var(--text-lead) !important;
 }
-.leading-\[1\.3\] {
-  --tw-leading: 1.3 !important;
-  line-height: 1.3 !important;
+.leading-snug {
+  --tw-leading: var(--leading-snug, 1.375) !important;
+  line-height: var(--leading-snug, 1.375) !important;
 }
 .font-medium {
   --tw-font-weight: var(--font-weight-medium, 500) !important;
   font-weight: var(--font-weight-medium, 500) !important;
 }
-.font-semibold {
-  --tw-font-weight: var(--font-weight-semibold, 600) !important;
-  font-weight: var(--font-weight-semibold, 600) !important;
-}
-.tracking-\[-0\.01em\] {
-  --tw-tracking: -0.01em !important;
-  letter-spacing: -0.01em !important;
+.tracking-normal {
+  --tw-tracking: var(--tracking-normal, 0em) !important;
+  letter-spacing: var(--tracking-normal, 0em) !important;
 }
 .break-words {
   overflow-wrap: break-word !important;
-}
-.text-family {
-  color: var(--family) !important;
 }
 .text-ink {
   color: var(--ink) !important;
@@ -2254,6 +2279,9 @@ body{ background:var(--page); color:var(--ink); font-family:var(--font); letter-
 }
 .text-text-2 {
   color: var(--text-2) !important;
+}
+.opacity-40 {
+  opacity: 40% !important;
 }
 .outline {
   outline-style: var(--tw-outline-style) !important;
@@ -2318,6 +2346,21 @@ body{ background:var(--page); color:var(--ink); font-family:var(--font); letter-
     transition-property: none !important;
   }
 }
+@property --tw-scale-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --tw-scale-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --tw-scale-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
 @property --tw-border-style {
   syntax: "*";
   inherits: false;
@@ -2351,6 +2394,9 @@ body{ background:var(--page); color:var(--ink); font-family:var(--font); letter-
 @layer properties {
   @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
     *, ::before, ::after, ::backdrop {
+      --tw-scale-x: 1;
+      --tw-scale-y: 1;
+      --tw-scale-z: 1;
       --tw-border-style: solid;
       --tw-leading: initial;
       --tw-font-weight: initial;
@@ -2672,13 +2718,6 @@ function displayTitle(tape, m, state) {
     return `A moment at ${fmt(toSec(m.at))}`;
   return m.title;
 }
-function askWhilePlaying(tape, m, state) {
-  if (!m || m.conf < 0.5)
-    return false;
-  if (state && (state.status === "confirmed" || state.status === "hidden" || state.status === "later"))
-    return false;
-  return m.conf < 0.8;
-}
 /* Two different facts, kept apart in one provenance line:
    who picked the moment ("Picked by AI") and whether that pick might
    be wrong (under 0.80, or a person/occasion title nothing backs
@@ -2945,7 +2984,27 @@ function Reel({ person, reel, familyTitles = {}, exit, openTape, onHide, onHideF
         }
       }, "Hide for everyone")));
 }
-function Player({ tape, tapeTitle, player, setPlayer, onMark, markOpen, person, onHideCurrent, onWatchAgain, provenance, titleVoice, askActions, askRenaming }) {
+/* Stop playing one moment and carry on with the tape. */
+var leaveMoment = (p) => ({ ...p, title: null, endSec: null, momentAt: null, familyId: null, ended: false, playing: true });
+/* The saved state of an AI moment, as the suggestion card reads it, and back. */
+function reviewOf(st) {
+  if (!st || !st.status || st.status === "later") return {};
+  const words = st.named && st.title ? st.title : undefined;
+  if (st.status === "hidden") {
+    const was = st.before && st.before.status === "confirmed";
+    return { status: "hidden", by: st.hiddenBy || "Kate", words, before: was ? { status: words ? "changed" : "confirmed", words, by: st.by || "Kate" } : {} };
+  }
+  return { status: words ? "changed" : "confirmed", words, by: st.by || "Kate" };
+}
+function momentFromReview(st, review, share) {
+  const was = st || {};
+  if (review.status === "hidden") return { status: "hidden", hiddenBy: review.by, before: { status: was.status || null, share: was.share } };
+  if (was.status === "hidden") return { status: null, share: null, ...was.before, hiddenBy: null, before: null };
+  if (!review.status) return { status: null, title: null, named: false, by: null, share: null };
+  const next = { status: "confirmed", by: review.by, share: was.status === "confirmed" ? was.share === true : share };
+  return review.status === "changed" ? { ...next, title: review.words, named: true } : next;
+}
+function Player({ tape, tapeTitle, player, setPlayer, onMark, markOpen, person, onHideCurrent, onWatchAgain, provenance, titleVoice, card }) {
   const e = h;
   const total = toSec(tape.lenCode);
   const shownTitle = tapeTitle || tape.label;
@@ -3214,39 +3273,21 @@ function Player({ tape, tapeTitle, player, setPlayer, onMark, markOpen, person, 
         "aria-label": isFs ? "Exit fullscreen" : "Fullscreen",
         title: isFs ? "Exit fullscreen" : "Fullscreen",
         onClick: toggleFullscreen
-      }, e(SheetIcon, { name: isFs ? "fullscreenExit" : "fullscreen" })))), player.title && h("div", {
-    className: "moment-bar",
-    "data-state": askActions ? player.ended ? "ask-ended" : "ask" : player.ended ? "ended" : "watching",
-    role: askActions ? "group" : "status",
-    "aria-label": askActions ? `Picked by AI, might be wrong: ${player.title}. Keep it?` : undefined
-  }, h("div", {
-    className: "moment-bar-main"
-  }, h("div", {
-    className: "moment-bar-text"
-  }, h("span", {
-    className: "moment-bar-title"
-  }, h("span", {
-    className: "moment-bar-state"
-  }, player.ended ? "Ended: " : "Playing: "), h("span", {
-    className: titleVoice === "family" ? "voice-family" : "voice-plain"
-  }, player.title)), (askActions || provenance) && h("span", {
-    className: "moment-bar-prov"
-  }, askActions ? `${provenance}. Keep it?` : provenance)), !askRenaming && h("div", {
-    className: "moment-bar-actions"
-  }, player.ended && h(Button, {
-    variant: askActions ? "text" : "outline",
-    size: "sm",
-    onClick: onWatchAgain
-  }, "Watch again"), player.ended && !askActions && h(Button, {
-    variant: "text",
-    size: "sm",
-    onClick: () => setPlayer((p) => ({ ...p, title: null, endSec: null, momentAt: null, familyId: null, ended: false, playing: true }))
-  }, "Watch the full tape"), askActions, onHideCurrent && h(Button, {
-    variant: "outline",
-    size: "sm",
-    "aria-label": `Hide this moment everywhere: ${player.title}`,
-    onClick: onHideCurrent
-  }, "Hide"))), askRenaming && askActions));
+      }, e(SheetIcon, { name: isFs ? "fullscreenExit" : "fullscreen" })))), card || player.title && h("div", { className: "moment-bar", "data-state": player.ended ? "ended" : "watching", role: "status" },
+    h("div", { className: "moment-bar-main" },
+      h("div", { className: "moment-bar-text" },
+        h("span", { className: "moment-bar-title" },
+          h("span", { className: "moment-bar-state" }, player.ended ? "Ended: " : "Playing: "),
+          h("span", { className: titleVoice === "family" ? "voice-family" : "voice-plain" }, player.title)),
+        provenance && h("span", { className: "moment-bar-prov" }, provenance)),
+      h("div", { className: "moment-bar-actions" },
+        player.ended && h(Button, { variant: "outline", size: "sm", onClick: onWatchAgain }, "Watch again"),
+        player.ended && h(Button, { variant: "text", size: "sm", onClick: () => setPlayer(leaveMoment) }, "Watch the full tape"),
+        onHideCurrent && h(Button, {
+          variant: "outline", size: "sm",
+          "aria-label": `Hide this moment everywhere: ${player.title}`,
+          onClick: onHideCurrent
+        }, "Hide")))));
 }
 function MomentThumb({ tape, atSec, label, onPlay }) {
   return h("button", {
@@ -4532,9 +4573,7 @@ function TapeDetail(props) {
     setFamilyTitle,
     settleTitle,
     describe,
-    announce = () => {},
-    answeredMoments = {},
-    onAnswered = () => {}
+    announce = () => {}
   } = props;
   const [player, setPlayer] = useState({ playing: false, atSec: 0, title: null });
   const [showLow, setShowLow] = useState(false);
@@ -4556,9 +4595,6 @@ function TapeDetail(props) {
   const [lastAdded, setLastAdded] = useState(null);
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [momentsScrollable, setMomentsScrollable] = useState(false);
-  const [askKey, setAskKey] = useState(null);
-  const [askRenaming, setAskRenaming] = useState(false);
-  const [askDraft, setAskDraft] = useState("");
   const playerRef = useRef(null);
   const momentsRef = useRef(null);
   const descRef = useRef(null);
@@ -4567,7 +4603,6 @@ function TapeDetail(props) {
     setMomentFilter("all");
     setNaming(false);
     setMarkOpen(false);
-    setAskRenaming(false);
     setDetailsOpen(false);
     setLastAdded(null);
     
@@ -4610,17 +4645,8 @@ function TapeDetail(props) {
       ended: false
     });
     const st = momentStates[`${tape.id}|${m.at}`];
-    const key = `${tape.id}|${m.at}`;
-    setAskRenaming(false);
-    /* The ask stays open until the family answers it with a verb
-       (Keep, Hide, Rename, Not now). Playing the moment, switching
-       to another moment and coming back, or replaying it never
-       answers the question, so the dotted bar returns every play
-       until then. Only an explicit answer marks it answered. */
-    const asking = askWhilePlaying(tape, m, st) && !answeredMoments[key];
-    setAskKey(asking ? key : null);
     const prov = st && st.status === "confirmed" ? st.named ? `Named by ${st.by || "Kate"}` : `Picked by AI, kept by ${st.by || "Kate"}` : aiPickProvenance(m);
-    announce(`Watching ${title || m.title}. ${prov}.${asking ? " Keep it?" : ""}`);
+    announce(`Watching ${title || m.title}. ${prov}.`);
     showPlayer();
   };
   const handleMoment = (m, patch) => {
@@ -4633,8 +4659,6 @@ function TapeDetail(props) {
     }
   };
   const playFamily = (m) => {
-    setAskKey(null);
-    setAskRenaming(false);
     setPlayer({
       playing: true,
       atSec: m.atSec,
@@ -4793,88 +4817,31 @@ function TapeDetail(props) {
     : playerFamily ? { ...player, title: playerFamily.title }
     : playerMoment ? { ...player, title: displayTitle(tape, playerMoment, momentStates[`${tape.id}|${playerMoment.at}`]) }
     : player;
-  const askState = playerMoment ? momentStates[`${tape.id}|${playerMoment.at}`] : null;
-  const askVisible = !!playerMoment && askKey === `${tape.id}|${playerMoment.at}` && askWhilePlaying(tape, playerMoment, askState);
-  const askTitle = askVisible ? displayTitle(tape, playerMoment, askState) : null;
-  const askShare = playerMoment && playerMoment.conf >= 0.8 && !needsWords;
-  const closeAsk = () => {
-    setAskKey(null);
-    setAskRenaming(false);
-  };
-  const answerAsk = () => {
-    if (playerMoment)
-      onAnswered(`${tape.id}|${playerMoment.at}`);
-    closeAsk();
-  };
-  const keepAsk = () => {
-    const actor = actorOf(person);
-    handleMoment(playerMoment, { status: "confirmed", by: actor, share: !!askShare });
-    answerAsk();
-    announce(`Kept by ${actor}. ${askShare ? "It plays in Start watching." : "To play it in Start watching too, use More actions."}`);
-  };
-  const hideAsk = () => {
-    const m = playerMoment;
-    handleMoment(m, { status: "hidden", hiddenBy: actorOf(person) });
-    answerAsk();
-    setPlayer((pl) => ({ ...pl, title: null, endSec: null, momentAt: null, familyId: null, ended: false }));
-  };
-  const saveAskRename = () => {
-    const m = playerMoment, actor = actorOf(person), name = askDraft.trim();
-    if (!name)
-      return;
-    handleMoment(m, { title: name, status: "confirmed", named: true, by: actor, share: !!askShare });
-    answerAsk();
-    announce(`Moment saved. Named by ${actor}: “${name}”. Everyone sees it.`);
-  };
-  const askActionsEl = !askVisible ? null : askRenaming ? h("div", {
-    className: "moment-bar-rename"
-  }, h("label", {
-    className: "field-label",
-    htmlFor: `ask-fix-${tape.id}-${playerMoment.at}`
-  }, "New name"), h("input", {
-    id: `ask-fix-${tape.id}-${playerMoment.at}`,
-    className: "input voice-family",
-    value: askDraft,
-    autoFocus: true,
-    onChange: (e) => setAskDraft(e.target.value)
-  }), h("div", {
-    className: "moment-bar-rename-actions"
-  }, h(Button, {
-    size: "sm",
-    disabled: !askDraft.trim(),
-    "aria-label": `Save name for moment: ${askTitle}`,
-    onClick: saveAskRename
-  }, "Save"), h(Button, {
-    variant: "text",
-    size: "sm",
-    "aria-label": `Cancel renaming moment: ${askTitle}`,
-    onClick: () => setAskRenaming(false)
-  }, "Cancel"))) : h(React.Fragment, null, h(Button, {
-    size: "sm",
-    "aria-label": `Keep this moment: ${askTitle}`,
-    onClick: keepAsk
-  }, "Keep"), h(Button, {
-    variant: "outline",
-    size: "sm",
-    "aria-label": `Hide this moment everywhere: ${askTitle}`,
-    onClick: hideAsk
-  }, "Hide"), h(Button, {
-    variant: "outline",
-    size: "sm",
-    "aria-label": `Rename moment: ${askTitle}`,
-    onClick: () => {
-      setAskDraft(askTitle);
-      setAskRenaming(true);
-    }
-  }, "Rename"), h(Button, {
-    variant: "text",
-    size: "sm",
-    "aria-label": `Not now: decide about this moment later: ${askTitle}`,
-    onClick: () => {
-      answerAsk();
-      announce("Left for now. The row still says it might be wrong; decide from its More actions any time.");
-    }
-  }, "Not now"));
+  const cardState = playerMoment ? momentStates[`${tape.id}|${playerMoment.at}`] : null;
+  const cardReview = reviewOf(cardState);
+  /* The same suggestion card as the Coded card tab, for the moment being watched. */
+  const card = playerMoment && h("div", { className: "moment-card" },
+    h(SuggestionCard, {
+      key: `${tape.id}-${playerMoment.at}`,
+      suggestion: {
+        id: `${tape.id}-${playerMoment.at}`,
+        conf: playerMoment.conf,
+        title: tape.id === "dad" || !momentTitleEarned(playerMoment) ? null : playerMoment.title,
+        tape: tape.label, at: fmt(toSec(playerMoment.at)), seconds: playerMoment.dur,
+        picture: { src: frameSrc(tape.id), focus: thumbPos(toSec(playerMoment.at), tape.id) }
+      },
+      review: cardReview,
+      actor: actorOf(person),
+      onReview: (review, message) => {
+        clearToast();
+        onMoment(tape.id, playerMoment.at, momentFromReview(cardState, review, playerMoment.conf >= 0.8 && !needsWords));
+        if (review.status === "hidden") setPlayer((p) => ({ ...p, playing: false }));
+        announce(message);
+      }
+    }),
+    h("div", { className: "moment-card-player" },
+      (player.ended || playerGone) || !player.playing ? h(Button, { variant: "text", size: "sm", onClick: watchAgain }, "Watch again") : null,
+      h(Button, { variant: "text", size: "sm", onClick: () => { setPlayer(leaveMoment); announce("Playing the full tape."); } }, "Watch the full tape")));
   const playerEl = h("section", {
     className: "zone-player",
     ref: playerRef
@@ -4886,10 +4853,9 @@ function TapeDetail(props) {
     person,
     provenance: currentProvenance,
     titleVoice: player.familyId || playerMoment && (momentStates[`${tape.id}|${playerMoment.at}`] || {}).named ? "family" : "plain",
-    onHideCurrent: playerLive.title && (player.momentAt || player.familyId) && !askVisible ? hideCurrent : null,
+    onHideCurrent: playerLive.title && player.familyId ? hideCurrent : null,
     onWatchAgain: watchAgain,
-    askActions: askActionsEl,
-    askRenaming: askVisible && askRenaming,
+    card,
     markOpen,
     onMark: () => markOpen ? setMarkOpen(false) : openMark()
   }), markOpen && h(MarkMomentPanel, {
@@ -5184,7 +5150,7 @@ function TapeDetail(props) {
     onAction: (patch) => handleMoment(m, patch)
   }))), hiddenEl));
   return h("div", {
-    className: "tape-page", "data-asking": askVisible ? "true" : undefined }, h("div", {
+    className: "tape-page", "data-asking": card && !cardReview.status ? "true" : undefined }, h("div", {
     className: "head-row"
   }, h(Button, { variant: "text", size: "sm", className: "back-btn", onClick: back }, "← All tapes"), h("span", { className: "spine-inline" }, `Tape ${Number(tape.n)} of ${TAPES.length}`)), h("div", {
     className: "watch-layout"
@@ -5317,7 +5283,7 @@ const plays = !hidden && (familyShares
 <SuggestionCard suggestion={ai} review={family} onReview={save} />`;
 /* The coded card, compiled from card/src (React, TypeScript and Tailwind).
    Edit it there, not here. */
-var CardDemo = (() => {
+var { CardDemo, SuggestionCard } = (() => {
   const { useEffect, useRef, useState } = React;
   const library = {
   "tapes": [
@@ -5336,10 +5302,14 @@ var CardDemo = (() => {
     {
       "tape": 2,
       "label": "DAD - MARCH",
-      "summary": {
-        "text": "A family gathering with music, food and many guests. People hug at the door and a group sings together. Possibly a birthday party.",
-        "confidence": 0.58
-      }
+      "moments": [
+        {
+          "at": "0:02:40",
+          "length_s": 30,
+          "title": "Guests arrive and hug",
+          "confidence": 0.61
+        }
+      ]
     },
     {
       "tape": 3,
@@ -5355,30 +5325,21 @@ var CardDemo = (() => {
     }
   ]
 };
+  const PICTURES = window.__FRAMES;
 const ACTIONS = {
     keep: { label: "Keep", variant: "solid" },
-    write: { label: "Write it", variant: "solid" },
     rename: { label: "Rename", variant: "outline" },
-    edit: { label: "Edit", variant: "outline" },
     show: { label: "Show again", variant: "outline" },
     hide: { label: "Hide", variant: "text" },
     undo: { label: "Undo", variant: "text" },
 };
 /* To add a state: add it to CardStatus, then add one entry here. */
 const VIEWS = {
-    suggested: { credit: () => "Picked by AI", actions: () => ["keep", "rename", "hide"], border: "border-dashed border-edge" },
-    low: {
-        credit: (_, s) => (s.title ? "Picked by AI, might be wrong" : "AI isn't sure what this day was."),
-        actions: (s) => (s.title ? ["keep", "rename", "hide"] : ["write", "hide"]),
-        border: "border-dashed border-edge",
-    },
-    confirmed: { credit: (r) => `Picked by AI, kept by ${r.by}`, actions: () => ["rename", "hide", "undo"], border: "border-solid border-line" },
-    changed: {
-        credit: (r, s) => (s.title ? `Named by ${r.by}` : `Described by ${r.by}`),
-        actions: () => ["edit", "hide", "undo"],
-        border: "border-solid border-line",
-    },
-    hidden: { credit: (r) => `Hidden for everyone by ${r.by}`, actions: () => ["show"], border: "border-solid border-line" },
+    suggested: { credit: () => "Picked by AI", actions: ["keep", "rename", "hide"] },
+    low: { credit: () => "Picked by AI, might be wrong", actions: ["keep", "rename", "hide"] },
+    confirmed: { credit: (by) => `Picked by AI, kept by ${by}`, actions: ["rename", "hide", "undo"] },
+    changed: { credit: (by) => `Named by ${by}`, actions: ["rename", "hide", "undo"] },
+    hidden: { credit: (by) => `Hidden for everyone by ${by}`, actions: ["show"] },
 };
 const VARIANTS = {
     solid: "border-ink bg-ink px-3.5 text-on-ink enabled:hover:bg-ink-hover",
@@ -5386,98 +5347,81 @@ const VARIANTS = {
     text: "border-transparent bg-transparent px-3 text-text-2 enabled:hover:bg-surface-2 enabled:hover:text-ink",
 };
 const FOCUS = "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-text-2";
-const FIELD = `m-0 block w-full rounded-control border border-solid border-edge bg-paper px-3.5 py-2.5 font-family-words text-body text-ink ${FOCUS}`;
 function CardButton({ variant, ...props }) {
     return (React.createElement("button", { type: "button", ...props, className: `inline-flex min-h-tap cursor-pointer items-center justify-center rounded-control border border-solid py-2 font-sans text-body font-medium transition-colors duration-180 ease-settle disabled:cursor-default disabled:opacity-45 motion-reduce:transition-none ${FOCUS} ${VARIANTS[variant]}` }));
 }
 /** What the family decided wins. Otherwise it depends on how sure AI is. */
-function statusOf(s, review) {
-    return review.status ?? (s.conf >= 0.8 && s.title ? "suggested" : "low");
+function statusOf(suggestion, review) {
+    return review.status ?? (suggestion.conf >= 0.8 ? "suggested" : "low");
 }
 function SuggestionCard({ suggestion: s, review, actor, onReview }) {
     const [editing, setEditing] = useState(false);
     const [draft, setDraft] = useState("");
     const cardRef = useRef(null);
-    const mounted = useRef(false);
     const status = statusOf(s, review);
+    const before = useRef({ status, editing });
     const view = VIEWS[status];
-    const credit = view.credit(review, s);
-    const title = review.words ?? s.title ?? "What was this day?";
+    const credit = view.credit(review.by);
+    const title = review.words ?? s.title ?? `A moment at ${s.at}`;
+    const fieldId = `card-${s.id}`;
     /* After an action the pressed button is gone, so focus moves to the card. */
     useEffect(() => {
-        if (mounted.current && !editing)
-            cardRef.current?.focus();
-        mounted.current = true;
+        const was = before.current;
+        before.current = { status, editing };
+        if (!editing && (was.status !== status || was.editing))
+            cardRef.current?.focus({ preventScroll: true });
     }, [status, editing]);
-    const edit = () => {
-        setDraft(review.words ?? s.title ?? "");
-        setEditing(true);
-    };
     const save = (event) => {
         event.preventDefault();
         const words = draft.trim();
         if (!words)
             return;
-        onReview({ status: "changed", words, by: actor }, `Saved. ${s.title ? "Named" : "Described"} by ${actor}.`);
+        onReview({ status: "changed", words, by: actor }, `Saved. Named by ${actor}.`);
         setEditing(false);
     };
     const run = {
         keep: () => onReview({ status: "confirmed", by: actor }, `Kept by ${actor}.`),
+        rename: () => {
+            setDraft(review.words ?? s.title ?? "");
+            setEditing(true);
+        },
         hide: () => onReview({ ...review, status: "hidden", by: actor, before: review }, "Hidden for everyone. The tape hasn't changed."),
         show: () => onReview(review.before ?? {}, "Shown again."),
         undo: () => onReview({}, "Undone. Back to AI's suggestion."),
-        rename: edit,
-        edit,
-        write: edit,
     };
-    const field = {
-        id: `card-${s.id}`,
-        value: draft,
-        autoFocus: true,
-        onChange: (event) => setDraft(event.target.value),
-        onKeyDown: (event) => {
-            if (event.key === "Escape")
-                setEditing(false);
-        },
-    };
-    return (React.createElement("article", { ref: cardRef, tabIndex: -1, "aria-label": `${title}. ${credit}`, className: `box-border max-w-120 rounded-card border bg-paper px-6 py-5.5 font-sans text-ink ${view.border} ${FOCUS}` },
-        React.createElement("p", { className: "m-0 flex min-h-6.5 items-center gap-2 text-caption text-text-2" },
-            review.by && (React.createElement("span", { "aria-hidden": "true", className: "inline-flex size-6.5 flex-none items-center justify-center rounded-full bg-family-tint font-semibold text-family" }, review.by[0])),
-            credit),
-        editing ? (React.createElement("form", { className: "mt-3", onSubmit: save },
-            React.createElement("label", { htmlFor: field.id, className: "mb-1.5 block text-caption font-medium text-text-2" }, s.title ? "New name" : "What was this day?"),
-            s.title ? React.createElement("input", { ...field, className: `${FIELD} min-h-tap` }) : React.createElement("textarea", { ...field, rows: 3, className: `${FIELD} min-h-30 resize-y` }),
-            React.createElement("div", { className: "mt-4 flex flex-wrap gap-2" },
+    return (React.createElement("article", { ref: cardRef, tabIndex: -1, "aria-label": `${title}. ${credit}`, className: `box-border w-full rounded-card border bg-paper p-4 font-sans text-ink ${status === "low" ? "border-dashed border-edge" : "border-solid border-line"} ${FOCUS}` },
+        React.createElement("div", { className: "flex items-start gap-3.5" },
+            React.createElement("div", { className: "relative aspect-video w-30 flex-none overflow-hidden rounded-control bg-surface" },
+                React.createElement("img", { src: s.picture.src, alt: "", className: `block size-full scale-190 object-cover ${status === "hidden" ? "opacity-40" : ""}`, style: { objectPosition: s.picture.focus, transformOrigin: s.picture.focus } }),
+                React.createElement("span", { className: "absolute right-1.5 bottom-1.5 rounded-chip bg-film/80 px-1.5 py-px text-caption font-medium text-on-ink" },
+                    React.createElement("span", { className: "sr-only" }, "Starts at "),
+                    s.at)),
+            React.createElement("div", { className: "min-w-0 flex-1" },
+                React.createElement("h2", { className: `m-0 text-lead leading-snug font-medium tracking-normal break-words ${review.words ? "font-family-words" : "font-sans"}` }, title),
+                React.createElement("p", { className: "mx-0 mt-0.5 mb-0 text-caption text-text-2" }, credit),
+                React.createElement("p", { className: "mx-0 mt-0.5 mb-0 text-caption text-text-2" }, status === "changed" && s.title ? `AI called it “${s.title}”` : `${s.tape} · ${s.seconds} seconds`))),
+        editing ? (React.createElement("form", { className: "mt-4", onSubmit: save },
+            React.createElement("label", { htmlFor: fieldId, className: "mb-1.5 block text-caption font-medium text-text-2" }, "New name"),
+            React.createElement("input", { id: fieldId, value: draft, autoFocus: true, onChange: (event) => setDraft(event.target.value), onKeyDown: (event) => {
+                    if (event.key === "Escape")
+                        setEditing(false);
+                }, className: `m-0 box-border block min-h-tap w-full rounded-control border border-solid border-edge bg-paper px-3.5 py-2.5 font-family-words text-body text-ink ${FOCUS}` }),
+            React.createElement("div", { className: "mt-3 flex flex-wrap gap-2" },
                 React.createElement(CardButton, { type: "submit", variant: "solid", disabled: !draft.trim() }, "Save"),
-                React.createElement(CardButton, { variant: "text", onClick: () => setEditing(false) }, "Cancel")))) : (React.createElement(React.Fragment, null,
-            React.createElement("h2", { className: `mx-0 mt-2 mb-0 text-section leading-[1.3] font-semibold tracking-[-0.01em] break-words ${review.words ? "font-family-words" : "font-sans"}` }, title),
-            React.createElement("p", { className: "mx-0 mt-1 mb-0 text-caption text-text-2" }, s.where),
-            status === "low" && s.evidence && React.createElement("p", { className: "mx-0 mt-2.5 mb-0 text-body text-ink" }, s.evidence),
-            status === "changed" && s.title && React.createElement("p", { className: "mx-0 mt-2.5 mb-0 text-body text-ink" },
-                "AI called it \u201C",
-                s.title,
-                "\u201D."),
-            React.createElement("div", { className: "mt-4 flex flex-wrap gap-2" }, view.actions(s).map((id) => (React.createElement(CardButton, { key: id, variant: ACTIONS[id].variant, "aria-label": `${ACTIONS[id].label}: ${title}`, onClick: run[id] }, ACTIONS[id].label))))))));
+                React.createElement(CardButton, { variant: "text", onClick: () => setEditing(false) }, "Cancel")))) : (React.createElement("div", { className: "mt-4 flex flex-wrap gap-2" }, view.actions.map((id) => (React.createElement(CardButton, { key: id, variant: ACTIONS[id].variant, "aria-label": `${ACTIONS[id].label}: ${title}`, onClick: run[id] }, ACTIONS[id].label)))))));
 }
 /* The excerpt is copied from library.json without `really`, which AI doesn't know. */
 const [xmas, dad, beach] = library.tapes;
 /** "0:06:30" reads as "6:30". */
 const time = (at) => at.replace(/^0:0?/, "");
-const moment = (id, tape) => {
-    const m = tape.moments[0];
-    return { id, conf: m.confidence, title: m.title, where: `${tape.label}, at ${time(m.at)}, ${m.length_s} seconds` };
+const fromTape = (tape, picture) => {
+    const [m] = tape.moments;
+    return { id: `tape-${tape.tape}`, conf: m.confidence, title: m.title, tape: tape.label, at: time(m.at), seconds: m.length_s, picture };
 };
-const sandcastle = moment("sandcastle", beach);
-const dog = moment("dog", xmas);
-/* AI's summary guesses what this day was. Getting that wrong could hurt, so
-   the guess is left out: the card says what AI found, and asks. */
-const memorial = {
-    id: "dad",
-    conf: dad.summary.confidence,
-    title: null,
-    where: `${dad.label}, description`,
-    evidence: "AI found guests, hugs, food and singing on this tape.",
-};
+const sandcastle = fromTape(beach, { src: PICTURES.beach, focus: "50% 25%" });
+const dog = fromTape(xmas, { src: PICTURES.xmas, focus: "62% 62%" });
+/* AI isn't sure what Dad's tape is, so nothing on it gets AI's name. */
+const onDadsTape = { ...fromTape(dad, { src: PICTURES.dad, focus: "62% 62%" }), title: null };
 const STATES = [
     { id: "suggested", label: "Suggested by AI", examples: [{ suggestion: sandcastle, review: {} }] },
     {
@@ -5485,7 +5429,7 @@ const STATES = [
         label: "Low confidence",
         examples: [
             { suggestion: dog, review: {} },
-            { suggestion: memorial, review: {} },
+            { suggestion: onDadsTape, review: {} },
         ],
     },
     { id: "confirmed", label: "Confirmed by family", examples: [{ suggestion: sandcastle, review: { status: "confirmed", by: "Kate" } }] },
@@ -5529,12 +5473,12 @@ function CardDemo({ announce }) {
         React.createElement("div", { role: "radiogroup", "aria-label": "Card state", className: "mb-5 flex flex-wrap gap-1.5" }, STATES.map((state, index) => (React.createElement("button", { key: state.id, type: "button", role: "radio", "aria-checked": current === state.id, tabIndex: current === state.id ? 0 : -1, ref: (el) => {
                 buttons.current[index] = el;
             }, onClick: () => pick(index), onKeyDown: (event) => onKeyDown(event, index), className: "min-h-11 cursor-pointer rounded-control border border-solid border-line bg-paper px-2.5 py-2 font-sans text-caption font-medium text-text-2 hover:bg-surface-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-text-2 aria-checked:border-edge aria-checked:bg-surface-2 aria-checked:text-ink" }, state.label)))),
-        React.createElement("div", { className: "flex flex-col gap-4" }, picked.examples.map(({ suggestion, review }) => (React.createElement(LiveCard, { key: `${round}-${suggestion.id}`, suggestion: suggestion, start: review, onChange: (status, message) => {
+        React.createElement("div", { className: "flex max-w-120 flex-col gap-4" }, picked.examples.map(({ suggestion, review }) => (React.createElement(LiveCard, { key: `${round}-${suggestion.id}`, suggestion: suggestion, start: review, onChange: (status, message) => {
                 setCurrent(status);
                 announce(message);
             } }))))));
 }
-  return CardDemo;
+  return { CardDemo, SuggestionCard };
 })();
 function CardDeliverable({ announce }) {
   return h("div", { className: "deliv-sheet" },
@@ -5544,8 +5488,8 @@ function CardDeliverable({ announce }) {
     h("div", { className: "motion-spec" },
       h("h2", null, "How it works"),
       h("ul", null,
-        h("li", null, "AI's suggestion is never edited. What the family does sits on top. Undo goes back to AI's suggestion, and Show again brings back what was there before."),
-        h("li", null, "Who said it is always in words. The avatar, the border and the serif for family words only support that."),
+        h("li", null, "AI's suggestion is never edited. What the family does sits on top. The tape page uses this same card. Undo goes back to AI's suggestion, and Show again brings back what was there before."),
+        h("li", null, "Who said it is always in words. The dashed border and the serif for family words only support that."),
         h("li", null, "It works with a keyboard alone. After each action, focus moves to the card and the change is read aloud."))),
     h("div", { className: "code-panel" },
       h("h2", { className: "code-head" }, "The rules in code"),
@@ -5633,7 +5577,6 @@ function App() {
   const [view, setView] = useState(initialHash.view || { type: "library" });
   const [filter, setFilter] = useState("all");
   const [momentStates, setMomentStates] = useSaved("momentStates", {});
-  const [answeredMoments, setAnsweredMoments] = useSaved("answeredMoments", {});
   const [summaryStates, setSummaryStates] = useSaved("summaryStates", {});
   const [yearStates, setYearStates] = useSaved("yearStates", {});
   const [dad, setDad] = useSaved("dad", { status: "held", text: "", askedAi: false });
@@ -5751,7 +5694,6 @@ function App() {
   };
   const restart = () => {
     setMomentStates({});
-    setAnsweredMoments({});
     setSummaryStates({});
     setYearStates({});
     setDad({ status: "held", text: "", by: null, askedAi: false });
@@ -5911,8 +5853,6 @@ function App() {
     describe: view.describe,
     back: () => go({ type: "library" }),
     announce,
-    answeredMoments,
-    onAnswered: (key) => setAnsweredMoments((s) => ({ ...s, [key]: true })),
     momentStates,
     onHideMoment: hideMoment,
     clearToast: () => setToast(null),
