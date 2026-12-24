@@ -69,7 +69,7 @@ export function CardDemo({ announce }: { announce: (message: string) => void }) 
           </button>
         ))}
       </div>
-      <div className="flex flex-col gap-4">
+      <div className="flex max-w-120 flex-col gap-4">
         {picked.examples.map(({ suggestion, review }) => (
           <LiveCard
             key={`${round}-${suggestion.id}`}

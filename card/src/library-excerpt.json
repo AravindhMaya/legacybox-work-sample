@@ -15,10 +15,14 @@
     {
       "tape": 2,
       "label": "DAD - MARCH",
-      "summary": {
-        "text": "A family gathering with music, food and many guests. People hug at the door and a group sings together. Possibly a birthday party.",
-        "confidence": 0.58
-      }
+      "moments": [
+        {
+          "at": "0:02:40",
+          "length_s": 30,
+          "title": "Guests arrive and hug",
+          "confidence": 0.61
+        }
+      ]
     },
     {
       "tape": 3,

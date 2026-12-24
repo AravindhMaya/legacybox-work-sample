@@ -11,8 +11,10 @@ family, changed by the family, and hidden.
 
 - `src/SuggestionCard.tsx` is the component. AI's suggestion goes in and is never
   changed. What the family does is a separate `review` on top of it.
+- The tape page in the one-page site uses this same card, under the video, for the
+  moment being watched.
 - `src/library-excerpt.json` is copied from library.json. `src/examples.ts` turns it
-  into cards.
+  into cards. The pictures are samples, so the one for the dog has no dog in it.
 - To add a state, add its name to `CardStatus` and one entry to `VIEWS`. TypeScript
   points out anything missing.
 - `src/tokens.css` holds the design values. `src/theme.css` gives them Tailwind names.

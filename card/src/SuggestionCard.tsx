@@ -1,16 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 import type { ComponentProps, FormEvent } from "react";
 
-/** What AI said. Never changed by anything the family does. */
+/** One moment AI picked. Never changed by anything the family does. */
 export type Suggestion = {
   id: string;
   /** AI's own score, 0 to 1. Used to choose the state, never shown as a number. */
   conf: number;
-  /** null when naming it wrong could hurt. The card then asks instead. */
+  /** null when naming it wrong could hurt. The card then shows the time instead. */
   title: string | null;
-  where: string;
-  /** What AI found on the tape. Shown when it can't name the day. */
-  evidence?: string;
+  /** The tape's own label. */
+  tape: string;
+  /** When it starts, such as "31:50". */
+  at: string;
+  seconds: number;
+  picture: { src: string; focus: string };
 };
 
 /** What the family did. Sits on top of the suggestion. */
@@ -23,34 +26,24 @@ export type Review = {
 };
 
 export type CardStatus = "suggested" | "low" | "confirmed" | "changed" | "hidden";
-type ActionId = "keep" | "write" | "rename" | "edit" | "hide" | "undo" | "show";
+type ActionId = "keep" | "rename" | "hide" | "undo" | "show";
 type Variant = "solid" | "outline" | "text";
 
 const ACTIONS: Record<ActionId, { label: string; variant: Variant }> = {
   keep: { label: "Keep", variant: "solid" },
-  write: { label: "Write it", variant: "solid" },
   rename: { label: "Rename", variant: "outline" },
-  edit: { label: "Edit", variant: "outline" },
   show: { label: "Show again", variant: "outline" },
   hide: { label: "Hide", variant: "text" },
   undo: { label: "Undo", variant: "text" },
 };
 
 /* To add a state: add it to CardStatus, then add one entry here. */
-const VIEWS: Record<CardStatus, { credit: (r: Review, s: Suggestion) => string; actions: (s: Suggestion) => ActionId[]; border: string }> = {
-  suggested: { credit: () => "Picked by AI", actions: () => ["keep", "rename", "hide"], border: "border-dashed border-edge" },
-  low: {
-    credit: (_, s) => (s.title ? "Picked by AI, might be wrong" : "AI isn't sure what this day was."),
-    actions: (s) => (s.title ? ["keep", "rename", "hide"] : ["write", "hide"]),
-    border: "border-dashed border-edge",
-  },
-  confirmed: { credit: (r) => `Picked by AI, kept by ${r.by}`, actions: () => ["rename", "hide", "undo"], border: "border-solid border-line" },
-  changed: {
-    credit: (r, s) => (s.title ? `Named by ${r.by}` : `Described by ${r.by}`),
-    actions: () => ["edit", "hide", "undo"],
-    border: "border-solid border-line",
-  },
-  hidden: { credit: (r) => `Hidden for everyone by ${r.by}`, actions: () => ["show"], border: "border-solid border-line" },
+const VIEWS: Record<CardStatus, { credit: (by?: string) => string; actions: ActionId[] }> = {
+  suggested: { credit: () => "Picked by AI", actions: ["keep", "rename", "hide"] },
+  low: { credit: () => "Picked by AI, might be wrong", actions: ["keep", "rename", "hide"] },
+  confirmed: { credit: (by) => `Picked by AI, kept by ${by}`, actions: ["rename", "hide", "undo"] },
+  changed: { credit: (by) => `Named by ${by}`, actions: ["rename", "hide", "undo"] },
+  hidden: { credit: (by) => `Hidden for everyone by ${by}`, actions: ["show"] },
 };
 
 const VARIANTS: Record<Variant, string> = {
@@ -60,7 +53,6 @@ const VARIANTS: Record<Variant, string> = {
 };
 
 const FOCUS = "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-text-2";
-const FIELD = `m-0 block w-full rounded-control border border-solid border-edge bg-paper px-3.5 py-2.5 font-family-words text-body text-ink ${FOCUS}`;
 
 function CardButton({ variant, ...props }: { variant: Variant } & ComponentProps<"button">) {
   return (
@@ -72,6 +64,11 @@ function CardButton({ variant, ...props }: { variant: Variant } & ComponentProps
   );
 }
 
+/** What the family decided wins. Otherwise it depends on how sure AI is. */
+export function statusOf(suggestion: Suggestion, review: Review): CardStatus {
+  return review.status ?? (suggestion.conf >= 0.8 ? "suggested" : "low");
+}
+
 type Props = {
   suggestion: Suggestion;
   review: Review;
@@ -81,57 +78,41 @@ type Props = {
   onReview: (review: Review, message: string) => void;
 };
 
-/** What the family decided wins. Otherwise it depends on how sure AI is. */
-export function statusOf(s: Suggestion, review: Review): CardStatus {
-  return review.status ?? (s.conf >= 0.8 && s.title ? "suggested" : "low");
-}
-
 export function SuggestionCard({ suggestion: s, review, actor, onReview }: Props) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState("");
   const cardRef = useRef<HTMLElement>(null);
-  const mounted = useRef(false);
-
   const status = statusOf(s, review);
+  const before = useRef({ status, editing });
+
   const view = VIEWS[status];
-  const credit = view.credit(review, s);
-  const title = review.words ?? s.title ?? "What was this day?";
+  const credit = view.credit(review.by);
+  const title = review.words ?? s.title ?? `A moment at ${s.at}`;
+  const fieldId = `card-${s.id}`;
 
   /* After an action the pressed button is gone, so focus moves to the card. */
   useEffect(() => {
-    if (mounted.current && !editing) cardRef.current?.focus();
-    mounted.current = true;
+    const was = before.current;
+    before.current = { status, editing };
+    if (!editing && (was.status !== status || was.editing)) cardRef.current?.focus({ preventScroll: true });
   }, [status, editing]);
 
-  const edit = () => {
-    setDraft(review.words ?? s.title ?? "");
-    setEditing(true);
-  };
   const save = (event: FormEvent) => {
     event.preventDefault();
     const words = draft.trim();
     if (!words) return;
-    onReview({ status: "changed", words, by: actor }, `Saved. ${s.title ? "Named" : "Described"} by ${actor}.`);
+    onReview({ status: "changed", words, by: actor }, `Saved. Named by ${actor}.`);
     setEditing(false);
   };
   const run: Record<ActionId, () => void> = {
     keep: () => onReview({ status: "confirmed", by: actor }, `Kept by ${actor}.`),
+    rename: () => {
+      setDraft(review.words ?? s.title ?? "");
+      setEditing(true);
+    },
     hide: () => onReview({ ...review, status: "hidden", by: actor, before: review }, "Hidden for everyone. The tape hasn't changed."),
     show: () => onReview(review.before ?? {}, "Shown again."),
     undo: () => onReview({}, "Undone. Back to AI's suggestion."),
-    rename: edit,
-    edit,
-    write: edit,
-  };
-
-  const field = {
-    id: `card-${s.id}`,
-    value: draft,
-    autoFocus: true,
-    onChange: (event: { target: { value: string } }) => setDraft(event.target.value),
-    onKeyDown: (event: { key: string }) => {
-      if (event.key === "Escape") setEditing(false);
-    },
   };
 
   return (
@@ -139,24 +120,46 @@ export function SuggestionCard({ suggestion: s, review, actor, onReview }: Props
       ref={cardRef}
       tabIndex={-1}
       aria-label={`${title}. ${credit}`}
-      className={`box-border max-w-120 rounded-card border bg-paper px-6 py-5.5 font-sans text-ink ${view.border} ${FOCUS}`}
+      className={`box-border w-full rounded-card border bg-paper p-4 font-sans text-ink ${status === "low" ? "border-dashed border-edge" : "border-solid border-line"} ${FOCUS}`}
     >
-      <p className="m-0 flex min-h-6.5 items-center gap-2 text-caption text-text-2">
-        {review.by && (
-          <span aria-hidden="true" className="inline-flex size-6.5 flex-none items-center justify-center rounded-full bg-family-tint font-semibold text-family">
-            {review.by[0]}
+      <div className="flex items-start gap-3.5">
+        <div className="relative aspect-video w-30 flex-none overflow-hidden rounded-control bg-surface">
+          <img
+            src={s.picture.src}
+            alt=""
+            className={`block size-full scale-190 object-cover ${status === "hidden" ? "opacity-40" : ""}`}
+            style={{ objectPosition: s.picture.focus, transformOrigin: s.picture.focus }}
+          />
+          <span className="absolute right-1.5 bottom-1.5 rounded-chip bg-film/80 px-1.5 py-px text-caption font-medium text-on-ink">
+            <span className="sr-only">Starts at </span>
+            {s.at}
           </span>
-        )}
-        {credit}
-      </p>
+        </div>
+        <div className="min-w-0 flex-1">
+          <h2 className={`m-0 text-lead leading-snug font-medium tracking-normal break-words ${review.words ? "font-family-words" : "font-sans"}`}>{title}</h2>
+          <p className="mx-0 mt-0.5 mb-0 text-caption text-text-2">{credit}</p>
+          <p className="mx-0 mt-0.5 mb-0 text-caption text-text-2">
+            {status === "changed" && s.title ? `AI called it “${s.title}”` : `${s.tape} · ${s.seconds} seconds`}
+          </p>
+        </div>
+      </div>
 
       {editing ? (
-        <form className="mt-3" onSubmit={save}>
-          <label htmlFor={field.id} className="mb-1.5 block text-caption font-medium text-text-2">
-            {s.title ? "New name" : "What was this day?"}
+        <form className="mt-4" onSubmit={save}>
+          <label htmlFor={fieldId} className="mb-1.5 block text-caption font-medium text-text-2">
+            New name
           </label>
-          {s.title ? <input {...field} className={`${FIELD} min-h-tap`} /> : <textarea {...field} rows={3} className={`${FIELD} min-h-30 resize-y`} />}
-          <div className="mt-4 flex flex-wrap gap-2">
+          <input
+            id={fieldId}
+            value={draft}
+            autoFocus
+            onChange={(event) => setDraft(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Escape") setEditing(false);
+            }}
+            className={`m-0 box-border block min-h-tap w-full rounded-control border border-solid border-edge bg-paper px-3.5 py-2.5 font-family-words text-body text-ink ${FOCUS}`}
+          />
+          <div className="mt-3 flex flex-wrap gap-2">
             <CardButton type="submit" variant="solid" disabled={!draft.trim()}>
               Save
             </CardButton>
@@ -166,21 +169,13 @@ export function SuggestionCard({ suggestion: s, review, actor, onReview }: Props
           </div>
         </form>
       ) : (
-        <>
-          <h2 className={`mx-0 mt-2 mb-0 text-section leading-[1.3] font-semibold tracking-[-0.01em] break-words ${review.words ? "font-family-words" : "font-sans"}`}>
-            {title}
-          </h2>
-          <p className="mx-0 mt-1 mb-0 text-caption text-text-2">{s.where}</p>
-          {status === "low" && s.evidence && <p className="mx-0 mt-2.5 mb-0 text-body text-ink">{s.evidence}</p>}
-          {status === "changed" && s.title && <p className="mx-0 mt-2.5 mb-0 text-body text-ink">AI called it “{s.title}”.</p>}
-          <div className="mt-4 flex flex-wrap gap-2">
-            {view.actions(s).map((id) => (
-              <CardButton key={id} variant={ACTIONS[id].variant} aria-label={`${ACTIONS[id].label}: ${title}`} onClick={run[id]}>
-                {ACTIONS[id].label}
-              </CardButton>
-            ))}
-          </div>
-        </>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {view.actions.map((id) => (
+            <CardButton key={id} variant={ACTIONS[id].variant} aria-label={`${ACTIONS[id].label}: ${title}`} onClick={run[id]}>
+              {ACTIONS[id].label}
+            </CardButton>
+          ))}
+        </div>
       )}
     </article>
   );

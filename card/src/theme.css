@@ -10,13 +10,13 @@
   --color-text-2: var(--text-2);
   --color-line: var(--line);
   --color-edge: var(--edge);
-  --color-family: var(--family);
-  --color-family-tint: var(--family-tint);
+  --color-film: var(--film);
   --font-sans: var(--font);
   --font-family-words: var(--font-family-words);
   --text-caption: var(--text-caption);
   --text-body: var(--text-body);
-  --text-section: var(--text-section);
+  --text-lead: var(--text-lead);
+  --radius-chip: var(--radius-sm);
   --radius-card: var(--radius-lg);
   --radius-control: var(--radius-md);
   --spacing-tap: var(--tap);

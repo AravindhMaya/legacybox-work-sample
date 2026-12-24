@@ -7,7 +7,7 @@ function App() {
   const [message, setMessage] = useState("");
   return (
     <main className="mx-auto max-w-180 px-6 py-12 font-sans">
-      <h1 className="mb-6 text-section font-semibold text-ink">Suggestion card</h1>
+      <h1 className="mb-6 text-lead font-semibold text-ink">Suggestion card</h1>
       <CardDemo announce={setMessage} />
       <p role="status" className="sr-only">
         {message}

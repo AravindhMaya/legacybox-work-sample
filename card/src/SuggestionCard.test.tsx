@@ -43,10 +43,17 @@ describe("the five states", () => {
     expect(card().textContent).toContain("Picked by AI");
     await show("Low confidence");
     expect(card(0).textContent).toContain("Picked by AI, might be wrong");
-    expect(card(1).textContent).toContain("AI isn't sure what this day was.");
+    expect(card(0).textContent).toContain("A dog crosses the room");
   });
 
-  it("never shows AI's guess about Dad's tape, or a score", async () => {
+  it("shows a time, not AI's name, on Dad's tape", async () => {
+    render(<Page />);
+    await show("Low confidence");
+    expect(card(1).textContent).toContain("A moment at 2:40");
+    expect(card(1).textContent).not.toMatch(/guests|hug/i);
+  });
+
+  it("never shows a guess about what Dad's tape is, or a score", async () => {
     render(<Page />);
     for (const { label } of STATES) {
       await show(label);
@@ -81,7 +88,7 @@ describe("with the keyboard only", () => {
     expect(screen.getByRole("button", { name: "Save" })).toHaveProperty("disabled", true);
     await userEvent.keyboard("Our castle{Enter}");
     expect(screen.getByRole("heading", { level: 2 }).textContent).toBe("Our castle");
-    expect(card().textContent).toContain("AI called it “Building the sandcastle”.");
+    expect(card().textContent).toContain("AI called it “Building the sandcastle”");
     await press(/^Undo/);
     expect(screen.getByRole("heading", { level: 2 }).textContent).toBe("Building the sandcastle");
   });
