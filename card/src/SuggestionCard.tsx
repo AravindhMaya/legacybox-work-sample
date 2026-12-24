@@ -129,6 +129,9 @@ export function SuggestionCard({ suggestion: s, review, actor, onReview }: Props
     value: draft,
     autoFocus: true,
     onChange: (event: { target: { value: string } }) => setDraft(event.target.value),
+    onKeyDown: (event: { key: string }) => {
+      if (event.key === "Escape") setEditing(false);
+    },
   };
 
   return (
@@ -148,13 +151,7 @@ export function SuggestionCard({ suggestion: s, review, actor, onReview }: Props
       </p>
 
       {editing ? (
-        <form
-          className="mt-3"
-          onSubmit={save}
-          onKeyDown={(event) => {
-            if (event.key === "Escape") setEditing(false);
-          }}
-        >
+        <form className="mt-3" onSubmit={save}>
           <label htmlFor={field.id} className="mb-1.5 block text-caption font-medium text-text-2">
             {s.title ? "New name" : "What was this day?"}
           </label>
