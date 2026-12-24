@@ -4403,6 +4403,29 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
     border:1px solid var(--line-soft); border-radius:16px; background:var(--paper);
   }
   .deliv-sheet .motion-video.is-phone{ aspect-ratio:4/5; }
+  .motion-timing{ max-width:960px; margin-top:44px; font-size:16px; line-height:1.5; color:var(--secondary-strong); }
+  .motion-timing h2{ font-size:24px; line-height:1.25; margin:0 0 8px; color:var(--ink); }
+  .motion-timing > p{ margin:0 0 18px; }
+  .motion-timing code{ font-size:.92em; color:var(--ink); overflow-wrap:anywhere; }
+  .motion-timing table{ width:100%; border-collapse:collapse; margin:0 0 36px; }
+  .motion-timing th, .motion-timing td{ text-align:left; vertical-align:top; padding:12px 20px 12px 0; border-top:1px solid var(--line-soft); font-weight:400; }
+  .motion-timing thead th{ border-top:0; font-size:14.5px; }
+  .motion-timing tbody th{ width:32%; color:var(--ink); font-weight:650; }
+  .motion-timing tbody th span{ display:block; font-weight:400; color:var(--secondary-strong); }
+  .motion-timing .motion-when th{ width:auto; padding-top:22px; font-size:17.5px; }
+  .motion-timing .motion-ms{ width:30%; color:var(--ink); font-variant-numeric:tabular-nums; }
+  .motion-track{ position:relative; display:block; height:8px; margin-top:8px; border-radius:4px; background:var(--line-soft); }
+  .motion-track span{ position:absolute; top:0; bottom:0; border-radius:4px; background:var(--ink); }
+  .motion-timing ul{ margin:0; padding:0; list-style:none; }
+  .motion-timing li + li{ margin-top:10px; }
+  .motion-timing li strong{ color:var(--ink); font-weight:650; }
+  @media (max-width:640px){
+    .motion-timing thead{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .motion-timing table, .motion-timing tbody, .motion-timing tr, .motion-timing tbody th, .motion-timing td{ display:block; width:auto; }
+    .motion-timing tr{ border-top:1px solid var(--line-soft); padding:12px 0; }
+    .motion-timing tbody th, .motion-timing td, .motion-timing .motion-ms{ width:auto; border:0; padding:2px 0; }
+    .motion-timing .motion-when th{ padding-top:10px; }
+  }
   .motion-bar{ max-width:800px; margin:14px 0 32px; }
   .motion-bar .motion-controls{ margin-top:0; }
   .motion-bar .person-switch{ margin-top:14px; width:fit-content; }
@@ -8033,6 +8056,13 @@ function MomentChips({ value, counts, onChange }) {
 /* The tape's label is never replaced. When a tape is named it travels from the
    title to the line underneath, and back again if the name is removed.
    Call capture() just before the change; the next render animates from there. */
+/* Every start and length is a share of --settle. The Motion tab's timing table
+   reads the same numbers, so the two can't drift apart. */
+const TRAVEL = { move: [0, 1], words: [.6, .5], pencil: [.8, .5] };
+function travelTokens() {
+  const css = getComputedStyle(document.documentElement);
+  return { settle: parseFloat(css.getPropertyValue("--settle")) * 1000, easing: css.getPropertyValue("--ease").trim() };
+}
 function useLabelTravel(rootRef, ...changes) {
   const from = useRef(null);
   const label = () => rootRef.current && rootRef.current.querySelector("[data-tape-label]");
@@ -8049,9 +8079,7 @@ function useLabelTravel(rootRef, ...changes) {
     from.current = null;
     if (!start || !el || !el.animate || start.wraps) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const css = getComputedStyle(document.documentElement);
-    const ms = (name) => parseFloat(css.getPropertyValue(name)) * 1000;
-    const settle = ms("--settle"), easing = css.getPropertyValue("--ease").trim();
+    const { settle, easing } = travelTokens();
     const end = place(el);
     /* After a save the whole line underneath moves together. */
     const line = start.line && el.closest("[data-label-line]");
@@ -8065,14 +8093,14 @@ function useLabelTravel(rootRef, ...changes) {
       { transform: `translate(${start.left - end.left}px, ${start.top - end.top}px) scale(${start.size / parseFloat(getComputedStyle(el).fontSize)})`, color: start.color, fontWeight: start.weight },
       { transform: "none" }
     ], { duration: settle, easing });
-    const fadeIn = (nodes, delay) => nodes.forEach((n) => n.animate([{ opacity: 0 }, { opacity: 1 }],
-      { duration: settle / 2, delay: settle * delay, easing, fill: "backwards" }));
+    const fadeIn = (nodes, [delay, length]) => nodes.forEach((n) => n.animate([{ opacity: 0 }, { opacity: 1 }],
+      { duration: settle * length, delay: settle * delay, easing, fill: "backwards" }));
     const root = rootRef.current;
     /* The form waits for the label to pass. The field already has focus, so
        typing works straight away. The words beside the label come last. */
-    fadeIn(root.querySelectorAll("[data-form-part]"), .6);
-    if (!line) fadeIn(root.querySelectorAll("[data-label-prefix]"), .6);
-    fadeIn(root.querySelectorAll("[data-beside-label]"), .6);
+    fadeIn(root.querySelectorAll("[data-form-part]"), TRAVEL.words);
+    if (!line) fadeIn(root.querySelectorAll("[data-label-prefix]"), TRAVEL.words);
+    fadeIn(root.querySelectorAll("[data-beside-label]"), TRAVEL.words);
     /* A saved name moves from the field to the title, and the pencil comes
        back once it has landed. */
     const title = root.querySelector(".tape-title");
@@ -8084,7 +8112,7 @@ function useLabelTravel(rootRef, ...changes) {
         { transform: "none" }
       ], { duration: settle, easing });
     }
-    if (saved) fadeIn(root.querySelectorAll(".title-pencil"), .8);
+    if (saved) fadeIn(root.querySelectorAll(".title-pencil"), TRAVEL.pencil);
     /* AI's question about the year stays in view and makes room. */
     const below = zone();
     if (below && start.below !== null) below.animate([
@@ -8915,6 +8943,47 @@ function useClip(id) {
   }, [id]);
   return ready.id === id ? ready.url : null;
 }
+const MOTION_TIMING = [
+  { when: "Kate taps the pencil", rows: [
+    ["The tape's label", "Moves down and gets smaller", "move", "It goes first, so the eye follows it to its new place."],
+    ["The year question", "Moves down to make room", "move", "It moves with the label, so the page reads as one change."],
+    ["The name field and buttons", "Fade in", "words", "They wait for the label to pass, so nothing overlaps."]
+  ] },
+  { when: "Kate saves", rows: [
+    ["Kate's words", "Move from the field to the title", "move", "The same words she typed, so it's clear they were kept."],
+    ["The label line", "Moves up under the title", "move", "It stays whole, so the label never looks lost."],
+    ["\u201cNamed by Kate\u201d", "Fades in", "words", "Credit comes after the name has nearly landed."],
+    ["The pencil", "Fades in", "pencil", "Last, because it's the least important."]
+  ] }
+];
+function MotionTiming() {
+  const { settle, easing } = travelTokens();
+  const ms = (n) => Math.round(n * settle);
+  const end = Math.max(...Object.values(TRAVEL).map(([start, length]) => start + length));
+  return h("section", { className: "motion-timing", "aria-labelledby": "motion-timing-h" },
+    h("h2", { id: "motion-timing-h" }, "Timing"),
+    h("p", null, `Each move takes ${ms(1)} ms on one curve, `, h("code", null, easing), ". It starts fast and slows to a stop."),
+    h("table", null,
+      h("thead", null, h("tr", null, ["What changes", "When", "Why"].map((c) => h("th", { key: c, scope: "col" }, c)))),
+      MOTION_TIMING.map((group) => h("tbody", { key: group.when },
+        h("tr", { className: "motion-when" }, h("th", { colSpan: 3, scope: "rowgroup" }, group.when)),
+        group.rows.map(([what, does, step, why]) => {
+          const [start, length] = TRAVEL[step];
+          return h("tr", { key: what },
+            h("th", { scope: "row" }, what, h("span", null, does)),
+            h("td", { className: "motion-ms" },
+              `${ms(start)} to ${ms(start + length)} ms`,
+              h("span", { className: "motion-track", "aria-hidden": "true" },
+                h("span", { style: { left: `${start / end * 100}%`, width: `${length / end * 100}%` } }))),
+            h("td", null, why));
+        })))),
+    h("h2", null, "How it's built"),
+    h("ul", null,
+      h("li", null, h("strong", null, "Typing never waits. "), "The field has focus at 0 ms, before it's fully visible."),
+      h("li", null, h("strong", null, "Positions are measured, not fixed. "), "The code reads where the label was and where it is now, then moves it between the two. So it still lands right at Maureen's larger text size."),
+      h("li", null, h("strong", null, "It can be skipped. "), "With reduced motion on, or if the label wraps onto two lines, everything changes at 0 ms."),
+      h("li", null, h("strong", null, "One source for the numbers. "), "This table reads the same values as the animation in Flow.")));
+}
 function MotionDeliverable({ announce }) {
   const matches = (q) => window.matchMedia(q).matches;
   const [version, setVersion] = useState(() => matches("(prefers-reduced-motion: reduce)") ? "reduced" : "full");
@@ -8967,7 +9036,8 @@ function MotionDeliverable({ announce }) {
     h("div", { className: "card-notes" },
       line("What you see.", "Kate taps the pencil, and the tape's label moves underneath. It stays there when her words become the title."),
       line("Why it moves.", "If the title simply changed, the tape's own label would look erased. The movement shows where it went."),
-      line("How it moves.", "Half a second, slowing to a stop, with no bounce. This is a memorial service. With reduced motion on, nothing moves and the words stay the same.")));
+      line("How it moves.", "Half a second, slowing to a stop, with no bounce. This is a memorial service. With reduced motion on, nothing moves and the words stay the same.")),
+    h(MotionTiming));
 }
 /* The coded card, compiled from card/src by card/build-site.sh.
    Edit it there, not here. */
