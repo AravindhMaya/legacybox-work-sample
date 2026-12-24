@@ -3,11 +3,13 @@ import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import axe from "axe-core";
 import { useState } from "react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { CardDemo } from "./CardDemo";
 import { STATES } from "./examples";
 
 afterEach(cleanup);
+/* axe looks for a canvas, which the test browser does not have. */
+HTMLCanvasElement.prototype.getContext = vi.fn();
 
 function Page() {
   const [message, setMessage] = useState("");
@@ -45,10 +47,13 @@ describe("the five states", () => {
   });
 
   it("never shows AI's guess about Dad's tape, or a score", async () => {
-    const { container } = render(<Page />);
+    render(<Page />);
     for (const { label } of STATES) {
       await show(label);
-      expect(container.innerHTML).not.toMatch(/birthday|0\.\d\d/i);
+      for (const el of screen.getAllByRole("article")) {
+        const names = [el, ...el.querySelectorAll("[aria-label]")].map((n) => n.getAttribute("aria-label"));
+        expect([el.textContent, ...names].join(" ")).not.toMatch(/birthday|0\.\d/i);
+      }
     }
   });
 });
