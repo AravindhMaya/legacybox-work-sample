@@ -1,0 +1,24 @@
+:root{
+  /* colour */
+  --paper:#ffffff; --page:#f3f5f6; --surface:#f6f8f9; --surface-2:#ebeff1; --surface-3:#dde3e7;
+  --ink:#20262c; --ink-hover:#38424b; --on-ink:#ffffff; --text-2:#4a5763;
+  --line:#dde4e8; --edge:#7c8a96;
+  --family:#7d4331; --family-tint:#f6ede8; --danger:#a3352a; --film:#1b1d20;
+  /* type: one sans for the product and AI, one serif for the family's own words */
+  --font:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  --font-family-words:"Source Serif 4","Iowan Old Style",Palatino,Georgia,serif;
+  --text-caption:14px; --text-body:16px; --text-lead:18px; --text-section:22px; --text-page:30px; --text-display:38px;
+  /* shape */
+  --radius-sm:6px; --radius-md:10px; --radius-lg:14px; --radius-xl:24px; --radius-pill:999px;
+  --shadow-rest:0 1px 3px rgba(32,38,44,.12);
+  --shadow-float:0 12px 40px rgba(32,38,44,.12);
+  --tap:44px;
+  /* motion */
+  --ease:cubic-bezier(.22,.61,.36,1); --fast:.18s; --settle:.5s;
+  --bottom-pad:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+}
+/* Maureen: the same components, larger tokens */
+.person-maureen{
+  --text-caption:17px; --text-body:20px; --text-lead:21px; --text-section:26px; --text-page:34px; --text-display:44px;
+  --tap:56px;
+}
