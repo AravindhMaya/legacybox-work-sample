@@ -5193,6 +5193,136 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
       animation:screen-fade .16s ease both;
     }
   }
+
+  /* Glanceable content: Motion beats, card state table, Notes groups.
+     Annotation, not decoration. Same quiet surface language. */
+  .glance-lead{ max-width:640px; margin-bottom:26px; }
+  .motion-spec{ max-width:none; }
+  .beat-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(152px,1fr));
+    gap:10px; margin:18px 0 14px;
+  }
+  .beat{
+    background:var(--surface); border-radius:16px; padding:16px 16px 18px;
+  }
+  .beat-n{
+    display:block; font-family:ui-monospace,"SF Mono",Menlo,monospace;
+    font-size:12px; font-weight:600; color:var(--secondary); margin-bottom:10px;
+  }
+  .beat strong{
+    display:block; font-size:16.5px; line-height:1.3; letter-spacing:-.015em;
+    color:var(--ink); margin-bottom:6px;
+  }
+  .beat span:last-child{ font-size:14.5px; line-height:1.45; color:var(--body2); }
+  .scan-line{
+    display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline;
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line-soft);
+    padding:12px 0; margin:0 0 28px; font-size:15.5px; line-height:1.5; color:var(--body2);
+  }
+  .scan-line .scan-tag{
+    font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:11.5px;
+    font-weight:650; letter-spacing:.06em; text-transform:uppercase; color:var(--secondary);
+    white-space:nowrap;
+  }
+  .scan-line strong{ color:var(--ink); font-weight:650; }
+  .decision-why{ display:block; color:var(--secondary); margin-top:2px; }
+  .decision-why b{ color:var(--secondary-strong); font-weight:650; }
+  .contract-grid .contract-wide{ grid-column:1 / -1; }
+  .timing-table td:first-child{ white-space:normal; }
+  .glance-note{ font-size:15px; line-height:1.55; color:var(--secondary); margin:0 0 6px; max-width:680px; }
+  .glance-note strong{ color:var(--ink); font-weight:650; }
+  .story-chip{
+    display:inline-block; background:var(--surface-2); color:var(--secondary-strong);
+    border-radius:999px; padding:3px 10px; margin-right:8px;
+    font-size:11.5px; font-weight:650; letter-spacing:.04em; text-transform:uppercase;
+    vertical-align:1px;
+  }
+  .glance-h{ font-size:24px; font-weight:700; letter-spacing:-.024em; margin:40px 0 6px; }
+  .glance-sub{ font-size:15.5px; line-height:1.55; color:var(--secondary); margin:0 0 16px; max-width:640px; }
+  .state-table{ width:100%; border-collapse:collapse; margin:6px 0 8px; }
+  .state-table th{
+    text-align:left; font-size:12.5px; font-weight:650; letter-spacing:.06em;
+    text-transform:uppercase; color:var(--secondary);
+    padding:10px 12px 10px 0; border-bottom:1px solid var(--line);
+  }
+  .state-table td{
+    font-size:16px; line-height:1.45; color:var(--body2);
+    padding:13px 12px 13px 0; border-bottom:1px solid var(--line-soft);
+    vertical-align:middle;
+  }
+  .state-table td:first-child{ font-weight:650; color:var(--ink); white-space:nowrap; }
+  .state-table .prov-avatar{
+    width:24px; height:24px; border-radius:50%; object-fit:cover;
+    vertical-align:-6px; margin-left:2px;
+  }
+  .contract-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:10px 28px; margin:14px 0 4px;
+    padding:0; list-style:none;
+  }
+  .contract-grid li{
+    font-size:15.5px; line-height:1.55; color:var(--body2);
+    border-top:1px solid var(--line-soft); padding-top:12px;
+  }
+  .contract-grid strong{ display:block; color:var(--ink); font-weight:650; margin-bottom:2px; }
+  .contract-grid code{
+    font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:13.5px; color:var(--ink);
+  }
+  .decision-groups{
+    display:grid; grid-template-columns:1fr 1fr; gap:8px 44px; margin-top:8px;
+  }
+  .decision-group h3{
+    font-size:19px; font-weight:700; letter-spacing:-.02em;
+    margin:26px 0 4px; padding-bottom:10px; border-bottom:1px solid var(--line);
+  }
+  .decision-group ul{ list-style:none; margin:0; padding:0; }
+  .decision-group li{
+    font-size:15.5px; line-height:1.55; color:var(--body2);
+    padding:11px 0; border-bottom:1px solid var(--line-soft);
+  }
+  .decision-group strong{ color:var(--ink); font-weight:650; }
+  .band-table{ width:100%; border-collapse:collapse; margin:10px 0 4px; }
+  .band-table td{
+    font-size:15.5px; line-height:1.5; color:var(--body2);
+    padding:12px 14px 12px 0; border-bottom:1px solid var(--line-soft);
+    vertical-align:top;
+  }
+  .band-table .band{
+    font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:14px;
+    font-weight:600; color:var(--ink); white-space:nowrap; width:1%;
+  }
+  .band-table td:nth-child(2){ font-weight:650; color:var(--ink); white-space:nowrap; width:1%; }
+  .motion-table td:first-child{ font-weight:650; color:var(--ink); white-space:nowrap; width:190px; }
+  .motion-table td:nth-child(2){ font-weight:400; white-space:normal; width:auto; }
+  .compact-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:6px 44px; margin-top:10px;
+  }
+  .compact-sec{ border-top:1px solid var(--line); padding-top:4px; }
+  .compact-sec h3{ font-size:19px; font-weight:700; letter-spacing:-.02em; margin:18px 0 8px; }
+  .compact-sec p, .compact-sec li{ font-size:15.5px; line-height:1.55; color:var(--body2); }
+  .compact-sec p{ margin:0 0 10px; }
+  .compact-sec ul{ margin:0 0 10px; padding-left:20px; }
+  .compact-sec li{ margin-bottom:6px; }
+  .compact-sec strong{ color:var(--ink); font-weight:650; }
+  .notes-lead{ max-width:620px; margin-bottom:10px; }
+  @media (max-width:760px){
+    .decision-groups, .compact-grid, .contract-grid{ grid-template-columns:1fr; }
+    .band-table td:nth-child(2){ white-space:normal; }
+  }
+  @media (max-width:640px){
+    .beat-grid{ grid-template-columns:1fr 1fr; }
+    .state-table thead{ position:absolute; left:-9999px; }
+    .state-table, .state-table tbody, .state-table tr, .state-table td{ display:block; width:100%; }
+    .state-table tr{ padding:12px 0; border-bottom:1px solid var(--line-soft); }
+    .state-table td{ border:0; padding:2px 0; }
+    .state-table td::before{
+      content:attr(data-label); display:block;
+      font-size:11.5px; font-weight:650; letter-spacing:.06em;
+      text-transform:uppercase; color:var(--secondary); margin-bottom:1px;
+    }
+    .state-table td:first-child{ font-size:17px; }
+    .state-table td:first-child::before{ content:none; }
+    .band-table .band{ white-space:normal; }
+  }
 </style>
 </head>
 <body>
@@ -8864,14 +8994,14 @@ function mTyped(t) {
   return MEMORIAL_TITLE.slice(0, n);
 }
 function motionCaption(t, actor) {
-  if (t < 1.4) return "Rest. The tape label is the title, and nothing has been claimed.";
-  if (t < 2.7) return "The pencil beside the title is the only naming control.";
-  if (t < M_TYPE_START) return "The title becomes a field in place. No popup, and the video stays put.";
-  if (t < 7.6) return actor + " types what the day was. Save turns dark once words exist.";
+  if (t < 1.4) return "Rest. Label is the title. Nothing claimed.";
+  if (t < 2.7) return "One pencil, beside the title. That is the naming control.";
+  if (t < M_TYPE_START) return "Field opens in place. No popup, video stays.";
+  if (t < 7.6) return actor + " types. Save wakes with the first word.";
   if (t < 8.5) return "Save, pressed once.";
-  if (t < 9.7) return "The field folds away. " + actor + "'s words stay where the title belongs and settle in family serif, sharp the whole time.";
-  if (t < 11) return "The label stays underneath, with who named it. Provenance, kept.";
-  return "Back in the library, the card carries the family title and the queue drops from 3 to 2. Everyone sees the same change.";
+  if (t < 9.7) return "Field folds away. Words stay anchored, settle sharp.";
+  if (t < 11) return "Label stays underneath, with who named it.";
+  return "Library proves it: card renamed, queue 3 to 2.";
 }
 function MotionStage({ t, actor, reduced, compact, pencilRef, saveRef }) {
   var typed = mTyped(t);
@@ -9183,11 +9313,11 @@ function MotionDeliverable({ announce }) {
     }
   }
   var frames = [
-    [0.7, "1 · Rest: the label is the title. Nothing claimed."],
-    [7.2, "2 · Naming: the title is a field in place, words typed, Save dark."],
-    [9.45, "3 · Settle: family serif, sharp, field gone, words anchored."],
-    [10.6, "4 · Provenance: tape label and who named it, underneath."],
-    [12.5, "5 · Library: card title updated, queue down from 3 to 2."]
+    [0.7, "Label is the title. Nothing claimed.", "Rest"],
+    [7.2, "Field in place, words typed, Save dark.", "Field opens"],
+    [9.45, "Family serif, sharp, words anchored.", "Settle"],
+    [10.6, "Tape label and who named it, underneath.", "Provenance"],
+    [12.5, "Card renamed, queue down from 3 to 2.", "Library"]
   ];
   var switchPerson = function (id) {
     setPerson(id);
@@ -9198,12 +9328,16 @@ function MotionDeliverable({ announce }) {
     h("p", { className: "eyebrow" }, "DELIVERABLE 2 · MOTION"),
     h("h1", { className: "serif" }, "Naming the day, ",
       h("em", null, "in thirteen seconds")),
-    h("p", { className: "deliv-lead" },
-      "One moment, played at full size. The AI stays quiet on Tape 2, " +
-      actor + " supplies the truth, and the family title replaces the label " +
-      "everywhere Maureen and Liam will see it. The micro motion is the " +
-      "piece: how the field opens, how Save wakes up, how the words stay " +
-      "anchored while the field folds away. Nothing bounces. This is a memorial."),
+    h("p", { className: "deliv-lead glance-lead" },
+      "The AI stays quiet on Tape 2. " + actor + " names the day, and " +
+      "the family title replaces the label everywhere. Nothing bounces. " +
+      "This is a memorial."),
+    h("p", { className: "scan-line" },
+      h("span", { className: "scan-tag" }, "30 second scan"),
+      h("span", null,
+        h("strong", null, "Field opens. Save wakes. Words anchor. " +
+          "Title settles. Library proves it. "),
+        "Why: motion shows provenance and proof, never confidence.")),
     h("div", { className: "m-switches" },
       h("div", { className: "switch-group" },
         h("span", { className: "switch-label", id: "m-person-label" }, "Person"),
@@ -9241,10 +9375,11 @@ function MotionDeliverable({ announce }) {
                 h(MotionStage, {
                   t: f[0], actor: actor, reduced: true, compact: true
                 })),
-              h("figcaption", { className: "story-cap" }, f[1]));
+              h("figcaption", { className: "story-cap" },
+                h("span", { className: "story-chip" }, f[2]), f[1]));
           })),
           h("p", { className: "motion-phase" },
-            "Static storyboard, the reduced motion version. Same five beats, no movement required to understand them."))
+            "Static storyboard. Same five beats, no movement needed."))
       : h("div", null,
           h("div", {
             className: "frame person-" + person + " preview-" + preview,
@@ -9299,27 +9434,47 @@ function MotionDeliverable({ announce }) {
         }
       }, storyboard ? "Watch the animation" : "View storyboard frames")),
     h("div", { className: "motion-spec" },
-      h("h2", { className: "serif" }, "The micro motion, stated"),
-      h("ul", null,
-        h("li", null, h("strong", null, "The field morphs from the title baseline."),
-          " Border and height expand in place over 0.65s, no popup and no layout jump. The video stays visible the whole time. The same opening happens in the flow when anyone taps the pencil."),
-        h("li", null, h("strong", null, "Save wakes up with the first word."),
-          " Grey while the field is empty, dark once words exist, so the state is readable before anyone taps."),
-        h("li", null, h("strong", null, "Saving folds the field upward."),
-          " The typed words stay anchored where the title belongs while the border, note, and actions leave. Nothing the family wrote ever jumps."),
-        h("li", null, h("strong", null, "A family title settles sharp in 0.55s,"),
-          " opacity 65% to full with a 2px settle, ease out, no overshoot and no blur, on the tape and again on its library card, only when family saves it, never on navigation. The flow uses exactly this settle."),
-        h("li", null, h("strong", null, "Provenance fades up 4px underneath."),
-          " Tape label DAD - MARCH, named by whoever acted. The original marking is never erased, only demoted."),
-        h("li", null, h("strong", null, "The library proves it."),
-          " One cut back and the card carries the family title while the needs words queue drops from 3 to 2 at the same instant. A fix that visibly sticks is how the family learns the system listened."),
-        h("li", null, h("strong", null, "The same motion for Kate, Maureen, and Liam."),
-          " No role gets a different animation or a missing control. Maureen's larger text and targets change sizes, never the movement's meaning, and the credit follows the actor."),
-        h("li", null, h("strong", null, "Nothing bounces."),
-          " Every curve eases out and stops, no spring, no overshoot, anywhere. This is a memorial."))),
-    h("p", {
-      className: "note", style: { margin: "16px 0 0", maxWidth: 680 }
-    }, "Reduced motion: the storyboard above is the default and nothing autoplays. In the sequence, the cursor and travel disappear and every state changes instantly or by opacity only, while the words, the order, and the waits stay exactly the same. Meaning never needs movement: every beat also exists as text."));
+      h("h2", { className: "serif" }, "Five beats"),
+      h("div", { className: "beat-grid" },
+        [
+          ["1", "Field opens in place", "Title morphs into a field. No popup, video stays."],
+          ["2", "Save wakes with first word", "Grey while empty, dark once words exist."],
+          ["3", "Words stay anchored", "Field folds away. Typed words never jump."],
+          ["4", "Title settles sharp, no blur", "Serif, 0.55s, 2px settle, ease out only."],
+          ["5", "Library proves fix", "Card renamed. Needs-words queue drops 3 to 2."]
+        ].map(function (b) {
+          return h("div", { key: b[0], className: "beat" },
+            h("span", { className: "beat-n" }, b[0]),
+            h("strong", null, b[1]),
+            h("span", null, b[2]));
+        })),
+      h("table", { className: "state-table timing-table" },
+        h("thead", null, h("tr", null,
+          h("th", { scope: "col" }, "Beat"),
+          h("th", { scope: "col" }, "Duration"),
+          h("th", { scope: "col" }, "Easing"),
+          h("th", { scope: "col" }, "Why"))),
+        h("tbody", null,
+          [
+            ["Field opens in place", "0.65s", "Ease out", "No popup, no layout jump; video stays visible."],
+            ["Save wakes", "On first word", "State change", "Readable before anyone taps."],
+            ["Field folds, words anchor", "0.65s", "Ease out", "Family words never jump."],
+            ["Title settles sharp", "0.55s", "Ease out, 2px", "A name landing, never a bounce or blur."],
+            ["Library proves fix", "Cut, then 0.6s", "Ease out", "Card and queue change together; fix visibly sticks."]
+          ].map(function (r) {
+            return h("tr", { key: r[0] },
+              h("td", null, r[0]),
+              h("td", { "data-label": "Duration" }, r[1]),
+              h("td", { "data-label": "Easing" }, r[2]),
+              h("td", { "data-label": "Why" }, r[3]));
+          }))),
+      h("p", { className: "glance-note", style: { marginTop: 16 } },
+        h("strong", null, "Same for Kate, Maureen, and Liam. "),
+        "Sizes change, meaning does not. Credit follows whoever acted, " +
+        "and the tape label stays underneath, demoted, never erased."),
+      h("p", { className: "glance-note" },
+        h("strong", null, "Reduced motion: "),
+        "storyboard by default, no cursor or travel. Same words, order, and waits.")));
 }
 var CARD_STATES = [
   { id: "suggested", label: "Suggested" },
@@ -9836,35 +9991,69 @@ function CardDeliverable({ announce }) {
   return h("div", { className: "deliv-sheet" },
     h("p", { className: "eyebrow" }, "DELIVERABLE 3 · CODED CARD"),
     h("h1", { className: "serif" }, "One card, ", h("em", null, "five states")),
-    h("p", { className: "deliv-lead" },
-      "Sample component first. The card sits on the stage, its five " +
-      "states sit below it, and the properties panel works like Figma: " +
-      "change the variant, icon, text order, person, device, motion, " +
-      "or focus ring and watch the same fixed slots hold their place. " +
-      "BEACH carries Suggested; XMAS 94 carries Low confidence, the " +
-      "dog moment at 31:50 that the AI picked and might have wrong. " +
-      "Confirmed, Changed, and Hidden follow whichever moment family " +
-      "acted on. An action never crosses tapes."),
+    h("p", { className: "deliv-lead glance-lead" },
+      "One component, five states, fixed slots. Change the properties; " +
+      "the geometry holds. BEACH is Suggested, the XMAS 94 dog at " +
+      "31:50 is Low confidence. An action never crosses tapes."),
+    h("p", { className: "scan-line" },
+      h("span", { className: "scan-tag" }, "30 second scan"),
+      h("span", null,
+        h("strong", null, "Five states, one geometry. "),
+        "Why: provenance changes, the card never does, so family " +
+        "learns one place to look. Table and contract below the component.")),
     h(SuggestionCard, {
       announce: announce, person: person, preview: preview,
       switchPerson: switchPerson, setPreview: setPreview
     }),
-    h("p", { className: "note", style: { margin: "18px 0 0", maxWidth: 680 } },
-      "Keyboard: Tab reaches the states below the card, every property, " +
-      "and every card control; arrow keys, Home, and End move across the " +
-      "states, and after Save, Hide, or " +
-      "Show again focus lands on the card itself, on the same tape. Screen " +
-      "readers hear each state change with its tape named. Provenance is " +
-      "strong words with an optional square mark in front or behind, " +
-      "never colour, icon, or type alone. A kept moment reads “Picked by " +
-      "AI, kept by” with that person's profile image alone, no " +
-      "initial and no name after it, and Named and Hidden carry the " +
-      "same image, while screen readers still hear the full name, so the AI's " +
-      "square mark and the family's circle never blur. Family words use serif at the " +
-      "same size as AI words in plain sans. Reduced motion " +
-      "removes the state fade; the states and words are identical. " +
-      actor + " is acting now; Maureen gets larger text and targets, and the " +
-      "card stacks at Phone width without losing a control."),
+    h("h2", { className: "serif glance-h" }, "The five states"),
+    h("p", { className: "glance-sub" },
+      "Only words, border, mark or avatar, and action labels change. " +
+      "Family credit is the profile image alone; screen readers hear the name."),
+    h("table", { className: "state-table" },
+      h("thead", null, h("tr", null,
+        h("th", { scope: "col" }, "State"),
+        h("th", { scope: "col" }, "Provenance"),
+        h("th", { scope: "col" }, "Actions"))),
+      h("tbody", null,
+        [
+          ["Suggested", "Picked by AI", "Keep \u00b7 Rename \u00b7 Hide"],
+          ["Low confidence", "Picked by AI, might be wrong", "Keep \u00b7 Rename \u00b7 Hide"],
+          ["Confirmed", "Picked by AI, kept by ", "Rename \u00b7 Hide \u00b7 Undo"],
+          ["Changed", "Named by ", "Rename \u00b7 Hide \u00b7 Undo"],
+          ["Hidden", "Hidden for everyone by ", "Show again"]
+        ].map(function (r, i) {
+          return h("tr", { key: r[0] },
+            h("td", null, r[0]),
+            h("td", { "data-label": "Provenance" }, r[1],
+              i >= 2 && h("img", {
+                className: "prov-avatar", alt: "", "aria-hidden": "true",
+                src: "assets/avatar-" + actor.toLowerCase() + ".webp"
+              }),
+              i >= 2 && h("span", { className: "sr-only" }, actor)),
+            h("td", { "data-label": "Actions" }, r[2]));
+        }))),
+    h("h2", { className: "serif glance-h" }, "The contract"),
+    h("ul", { className: "contract-grid" },
+      h("li", null, h("strong", null, "Suggestion is immutable"),
+        "The AI pick is never edited. Family review overlays it."),
+      h("li", null, h("strong", null, "Status is derived"),
+        "Suggested, low, confirmed, changed, hidden come from the review record, not stored twice."),
+      h("li", null, h("strong", null, "Callbacks carry the subject"),
+        h("code", null, "onKeep onRename onHide onUndo onShowAgain"),
+        " each send tape, moment, and actor. Nothing lands on another tape."),
+      h("li", null, h("strong", null, "Access is built in"),
+        "Tab and arrow keys reach every control; focus returns to the card; " +
+        "a live region names the tape; reduced motion drops the fade."),
+      h("li", { className: "contract-wide" },
+        h("strong", null, "Tests pin the matrix"),
+        "Five states by person by device, callback subject on every action, " +
+        "focus return after Save, Hide, and Show again, live-region text with " +
+        "the tape named, and reduced motion with identical words.")),
+    h("p", { className: "glance-note", style: { marginTop: 16 } },
+      h("strong", null, "Two voices, one size. "),
+      "Family words in serif, AI words in plain sans. Provenance is stated " +
+      "in words, never colour, icon, or type alone. Maureen gets larger text " +
+      "and targets; at Phone width the card stacks and keeps every control."),
     h("div", { className: "code-panel" },
       h("p", { className: "code-head" }, "THE COMPONENT, CONDENSED"),
       h("pre", null, `type SuggestionCardProps = {
@@ -9878,111 +10067,225 @@ function CardDeliverable({ announce }) {
   focusRing: "show" | "hide";
 };
 
-type Provenance = "ai" | "ai-unsure" | "family" | "hidden";
+// Suggestion immutable; review overlays it; status derived.
+type Review = { by: Actor; kept?: true; renamedTo?: string; hidden?: true };
 
-// The confidence constitution, in one place. Numbers live here
-// and in Notes; the family reads Fairly sure / Might be right /
-// Unsure, never a percentage or a badge.
-//   >= 0.80  fairly sure, may show, if the label backs the claim
-//   0.50-0.79 might be right, asked about, never asserted,
-//            never in Start watching
-//   < 0.50   unsure, folded behind a count; the occasion guess
-//            is never rendered at all, even when family asks:
-//            evidence only until family seed words are in; the draft is still usable.
+// Confidence bands. Family reads words, never a percentage.
+//   >= 0.80  fairly sure, may show if the label backs the claim
+//   0.50-79  might be right, asked about, never in Start watching
+//   < 0.50   unsure, folded away; occasion guess never rendered
 const band = conf >= 0.80 ? "fairly-sure"
   : conf >= 0.50 ? "might-be-right" : "unsure";
 
-// Family action is the only way provenance changes, and it
-// never crosses tapes: the card carries its subject (tape +
-// moment) through every state, so Save, Hide, Undo, and Show
-// again all land back on the same tape, in the state they left.
-// The actor is whoever is acting, Kate, Maureen, or Liam; the
-// credit follows them.
-onKeep        -> { provenance: "family", by: actor }   // words stay plain
-onRename      -> { provenance: "family", by: actor, edited: true } // serif
-onHide        -> { provenance: "hidden", by: actor }   // everywhere; tape untouched
-onUndo        -> previous state, same subject          // always available
-onShowAgain   -> the state it was hidden from, same subject
+// Callbacks carry tape + moment + actor. Never cross tapes.
+onKeep(subject, actor)      // words stay plain, credit added
+onRename(subject, actor, t) // family serif
+onHide(subject, actor)      // everywhere; tape untouched
+onUndo(subject)             // previous state, same subject
+onShowAgain(subject)        // the state it was hidden from
 
-// Rendering uses fixed slots in every state: thumbnail with play
-// and time, title, provenance, context, detail, then actions.
-// Low confidence is the XMAS 94 dog moment at 31:50 in the same
-// card with a dashed border: "A dog crosses the room", "Picked
-// by AI, might be wrong", "XMAS 94 · 21 seconds", Keep dark,
-// Rename outline, Hide quiet. One geometry for all five states:
-// padding, radius, thumbnail, slots, button height, padding,
-// radius, and font never change; only words, border style, mark
-// or avatar, and action labels do. Text order can swap title and
-// provenance for comparison without moving the other slots. The
-// provenance mark can sit in front, behind, or hide; the words
-// always remain.
-// A kept moment keeps the square AI mark and reads "Picked by
-// the AI, kept by" plus the actor's profile image alone, no
-// initial and no visible name; Named and Hidden carry the same
-// image, and the name stays in screen-reader text.
-// Keep is primary, Rename secondary, Hide quiet, Undo at the
-// right end of the same row. Actions keep natural widths and
-// never stretch; on Phone they stay on one row and no empty
-// fixed height sits underneath.
-// Outline mark = AI speaking, filled mark = family acted,
-// dashed border = might be wrong, faded thumbnail = hidden.
-// Family serif is set at the same size as AI plain sans, so
-// meaning survives greyscale, zoom, and screen readers.
+// Fixed slots every state: thumbnail, title, provenance,
+// context, detail, actions. Only words, border, mark or
+// avatar, and labels change. Outline mark = AI speaking,
+// filled = family acted, dashed = might be wrong.
 
-// A title claiming a person or occasion needs backing, not just
-// confidence: fairly sure AND the label corroborates, or the
-// moment is titled by time until family confirms or renames it.
+// A person or occasion claim needs backing, not just confidence.
 const titleShown = !claimsPersonOrOccasion ||
   (conf >= 0.80 && labelBacksClaim) || familyConfirmed;
 
-// Selection is silent too: picked surfaces never surprise family.
+// Selection is silent too: might-be-right stays out of the reel.
 const inReel = !hidden && (familyConfirmed ||
-  (conf >= 0.80 && tapeReviewedByFamily)); // might-be-right stays out`)),
+  (conf >= 0.80 && tapeReviewedByFamily));`)),
     h("div", { className: "transcript" },
       h("h2", { className: "serif", style: { fontSize: 24, margin: "0 0 14px" } },
         "Where the AI got it wrong"),
       h("p", null,
         h("span", { className: "who" },
           "WHAT HAPPENED · CONDENSED FROM THE WORKING SESSION"),
-        "Midway, the prototype drifted into a YouTube clone, familiar chrome, borrowed identity, and then a cluttered filmstrip-and- shelf rebuild: more surfaces, more labels, more noise around the same twelve tapes. It looked busy and said less. The direction back was explicit: restore the cleaner earlier version, video and moments and Kate's words, nothing competing with them."),
+        "Midway, the prototype drifted into a YouTube clone, then a cluttered filmstrip rebuild. More surfaces, more labels, same twelve tapes. It looked busy and said less."),
       h("p", null,
         h("span", { className: "who" }, "WHAT CHANGED"),
-        "The filmstrip was discarded, not iterated. The watch layout kept only what earns its place, player, title, description under the title, moments, in a quiet, white, type-led language rather than a borrowed platform's. Every later addition, including Add moment, had to pass the same test: one button, no typed timestamps, no clutter. The check that caught it was the same one the product makes: a human looked at a confident surface and said, that's wrong, and the system made fixing it cheap.")));
+        "The filmstrip was discarded, not iterated. Player, title, description, moments, nothing competing. Every later addition passed the same test: one button, no clutter. A human looked at a confident surface, said that is wrong, and fixing it was cheap.")));
 }
 function NotesDeliverable() {
-  return /* @__PURE__ */ React.createElement("div", {
-    className: "deliv-sheet"
-  }, /* @__PURE__ */ React.createElement("p", {
-    className: "eyebrow"
-  }, "DELIVERABLE 4 · NOTES"), /* @__PURE__ */ React.createElement("h1", {
-    className: "serif"
-  }, "Decisions, ", /* @__PURE__ */ React.createElement("em", null, "and what I'd check next")), /* @__PURE__ */ React.createElement("div", {
-    className: "notes-grid"
-  }, /* @__PURE__ */ React.createElement("h2", {
-    className: "serif"
-  }, "Decisions"), /* @__PURE__ */ React.createElement("ul", null, /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Watch first, decide inside the tape."), " The library is a shelf for recognition, a frame, the title, and one byline saying who did what, Moments picked by AI, Named or Described by family, Still working, or No moments, with the count at the right end. No moment previews, competing counts, summary, or year on cards, only the length badge on hover or focus, with the byline carrying the credit, because a wrong year on a card is a claim made before anyone asked, and the shelf should feel like a gift, not a report."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Summaries show only when earned, otherwise pull, not push."), " An AI summary appears on its own, marked “Suggested by AI”, only when three things hold: AI is fairly sure, the tape label backs the occasion, and the summary makes no unsupported person or occasion claim. That earns XMAS 94, BEACH, KATE BDAY 6, LIAM BASEBALL, WEDDING, and MOM & DAD 25TH, each with …more opening one textbox, Rewrite with AI and Save for everyone, family words replacing it for all, and hiding it leaving the moments exactly as they were. Everything else is withheld and pull-only: DAD - MARCH and MISC because their occasion guesses sit under the 0.80 line, FLORIDA because the label doesn't back a theme-park vacation, GRADUATION because “high school” is unsupported. Asking shows keywords as evidence while AI writes, then an evidence-only draft with the guess cut, Save this and Rewrite with AI on the draft, naming no occasion until family seed words are in. On Tape 2 it asks “What was this day?”, shows only the evidence (guests, hugs, food, singing), and the occasion guess is never rendered anywhere, asking for help is not permission to read it. A warning label isn't enough when the guess itself can hurt, so we leave the guess out. An earned summary still never titles the tape, never confirms the year, and never promotes its moments into Start watching, LIAM BASEBALL's summary shows while its not-fairly-sure moments stay out until family confirms one."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Moment titles earn their claim, or stay by time."), " A title that claims a person or an occasion shows only when two things hold: AI is fairly sure, and the tape label corroborates that identity or occasion. Earned: “Opening presents” (XMAS), “Blowing out the candles” (KATE BDAY 6, and it names no one), “Walking down the aisle”, “The vows”, and “First dance” (WEDDING), “A toast to the couple” and “Cutting the cake” (MOM & DAD 25TH backs both a couple and an anniversary). Withheld and titled by time everywhere, row, Start watching, playing bar: “Grandpa carves the turkey” becomes “A moment at 1:12:05” because XMAS says nothing about who carves, and “Family photo outside” becomes “A moment at 47:00” because GRADUATION doesn't back who these people are to each other, even though AI is fairly sure of both moments. The other way round, “Name called, walking the stage”, “A hit to the outfield”, and “Team photo” have label backing but sit under 0.80, so they stay by time too. Plain observations are not claims: “Building the sandcastle”, “A dog crosses the room”, “Sack race”, and “Meeting a costumed character”, nobody named, no theme park claimed, keep their titles inside the tape, while picked surfaces still require fairly sure or family-confirmed. Family corroboration replaces label backing: anyone can watch a withheld moment and tap Right, and its title returns with “Kate said this is right” (or whoever confirmed) on it for everyone; Rename replaces it with family words, “Named by Maureen”; Undo returns it to time. Inside Change, the row says plainly why it is titled by time, without ever showing the withheld title. DAD - MARCH stays stricter: neutral until family renames, because an AI title for a memorial can hurt even as a label."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Silence in selection, not just in words."), " Withholding a guess is not enough if a reel can still surface the tape. Start watching selects only family-confirmed moments or moments AI is fairly sure about, might-be-right moments, including the XMAS dog, stay out, so the count and the “nothing might-be-right” copy agree. DAD - MARCH and LIAM BASEBALL stay out until someone in the family confirms a moment (confirming a description does not promote its might-be-right moments), the moments on MISC stay out until family confirms them, and hidden or left-for-later moments never play by surprise. DAD moment titles stay neutral, “A moment at 2:40,” “A moment at 18:15”, in the list and reel until family renames them, because an AI title for a hymn can hurt. Opening a tape yourself is a deliberate tap, so its moments are still listed inside."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Start watching first, choosing second."), " The library's one dominant action opens a full-frame story reel of safe moments across tapes, with the count on the button, the same for Kate, Maureen, and Liam. Segmented progress sits on top; tap right for next, tap left to go back, swipe either way, hold to pause, and the close button returns to the tapes. The caption stays minimal, moment, tape, and who picked it, with no gesture hint above it. Chevrons at the sides move between moments, and one pill row under the caption carries Pause, Open its tape, and Hide this moment, so every gesture also has a plain labelled button; tapping the caption opens its tape too, and the close button returns to the tapes. Reduced motion turns auto-advance off, so every move is the viewer's own tap."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Words wait below the shelf."), " The “needs family words” queue sits under the library grid, not under Start watching, so the first screen is watching and choosing, on a phone, Start watching and the first tapes, with no homework above the fold. Nothing is hidden: the Needs words tab beside “The tapes” filters the shelf to exactly those tapes, and the queue below keeps the count and a button into each tape's writing box for Kate, Maureen, and Liam alike. Naming a tape drops it from the queue and the tab together, so the count always says what is actually left. The only badge on a card is the tape's length, shown on hover or focus; the byline alone says who did the work, AI or family, because asking is an invitation below the shelf, not a label on the memory. Asking for help is a thing the family can do after watching, never the price of admission."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Hide everywhere, say who, and prove it."), " Hiding a moment removes it from the list and Start watching at once, not greyed in place; the toast says who hid it and carries Undo, and a quiet Hidden moments count at the bottom of the list holds it with Show again for anyone. It also stays under the filter of whoever hid it. Counts that included the moment drop together, the might-be-right dog was never in the reel, so hiding it honestly leaves that count unchanged. A fix that visibly sticks everywhere is how the family learns the system listened."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "One obvious action, plain verbs."), " Watch, More, Hide, Show again, Add moment. Secondary actions are text, never competing pills, on every screen and in every deliverable."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Confidence in plain words, with a floor."), " The family reads Fairly sure / Might be right / Unsure, never a percentage, never a badge on a card or a row. The numbers behind those words are stated once, in the constitution below and in one quiet line under the library, so the rule can be checked without turning the shelf into a dashboard."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Family truth earns the place under the title."), " The actor's avatar and name are always visible, “Described by Kate”, or Maureen, or Liam, whoever wrote it, and their words render once: first line when the box is closed, full text when open, and not at all when the description is the title itself. Everyone can Edit it, and the change shows for all. AI provenance states two facts apart, on the row and in the playing bar in the same words: who picked it, and whether the pick might be wrong. A sure pick reads “Picked by the AI”; a pick under 0.80 or with an unbacked person or occasion title reads “Picked by the AI · Might be wrong”, and its playing bar is dotted and asks. The Start watching caption carries the same “Picked by the AI” credit, because only sure or family-confirmed moments play there. Family-added and family-confirmed moments are credited by name in their row, “Added by Liam”, “Maureen said this is right”, “Named by Kate”. On DAD - MARCH the list stays neutral, moments found by the AI, titles by time until family names them, so provenance never becomes an occasion claim."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Family words become the title."), " The writing flow asks for a Title: what this day was, separate from the description, and saving it makes it the tape's title everywhere: library card, tape screen, the needs-words queue, and the Start watching caption, for Kate, Maureen, and Liam alike, credited to whoever named it. The original marking stays small underneath (“Tape label: …”), anyone can Edit title at any time, and Use tape label undoes the naming without touching the description. An AI draft never titles a tape, and Use this saves description words only, the occasion is named by family, or not at all."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Two voices: family serif, AI plain."), " Words family actually wrote, a tape title, a description, a renamed or added moment, set in an elegant serif, on the library card, the tape, the queue, the playing bar, and the Start watching caption alike. AI summaries, evidence drafts, and AI moment titles stay in the plain sans, and so do the original tape label and every provenance label. Confirming an AI title (“Kate said this is right”) or using an AI description as-is does not re-voice it, because family vouched for those words without writing them; renaming or editing earns the serif. Type is a supporting signal only, never the sole one: “Picked by the AI”, “Picked by the AI · Might be wrong”, “Named by Maureen”, the avatar, and the dashed-versus-solid border keep saying who said it in words, so the distinction survives greyscale, zoom, and screen readers. Sizes and contrast are unchanged, Maureen reads both voices at her sizes."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Add moment, never type a time."), " Mark moment beside the time, or + Add in the Moments header, opens the panel: drag the Start and End handles, each labelled with its time, preview the clip, name it if you like, then Add moment. A one-line hint shows on the first open only. The moment joins the list in time order with its range shown."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Still working is not found-nothing."), " On the unlabeled tape, “Still working” sits prominently above the moments list and says the AI hasn't finished, distinct from TV RECORDINGS, where the AI finished and found no moments. Either way there is no dead end: watch the full tape now."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Undo everywhere; original never changes."), " Hide is scoped and reversible, the AI can be turned off for the whole library, and the recording is labelled unchanged. Undo and Show again always return to the same tape and the state they left, editing the BEACH moment saves on BEACH, discarding the unsure DAD - MARCH draft brings that same draft back, because an action that lands on another tape teaches the family not to trust the fix. Wrong is worse than silent, so silence is always available."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Frames are placeholders, labelled as such."), " The sample library data carries no thumbnails, so the prototype shows illustrative frames matched to each tape's subject, a neutral family gathering for Tape 2, never occasion imagery. In production, every card, poster, and moment thumbnail is a frame extracted from the tape itself at that timestamp; the library says so in one quiet line directly under Start watching, where the frames are first seen, not buried in the footer, because a frame that isn't from the tape must never pretend to be."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Equal rights, defaults differ; width decides layout."), " No role-based controls: Kate, Maureen, and Liam have the same Watch, Hide this moment, Change/Rename, the one description textbox with Rewrite with AI and Save, Add moment, “Show in Start watching” switch, and Show again, on any screen. Switching person only changes who is acting, so credit follows the actor and one person's action reflects to the others, Maureen renames a moment and Kate reads her words; Liam hides one and it leaves Kate's list too, waiting under Hidden moments and the Liam filter. Maureen's large text and targets (20px body, nothing secondary under 16px, 60px+ targets) are her preference default, not a lesser product. The gate is on content, not people: the unsure occasion guess is withheld from everyone, and Rewrite with AI gives evidence only, whoever asks. The “needs family words” queue belongs to the family, visible to all. Layout is the screen's business alone: wide puts moments beside the video, medium stacks, narrow is one column. The prototype chrome keeps person and preview apart, Person (Kate, Maureen, Liam) and Preview (Laptop, iPad, Phone), choosing a person opens their usual preview (Kate/Laptop, Maureen/iPad, Liam/Phone, also how it first opens), and Preview can then change independently. In production this is one link for everyone: sign-in says who you are, and shared, saved family state syncs every fix; this prototype simulates that shared state in one session, so a refresh resets it. Provenance is always in words, never colour alone.")), /* @__PURE__ */ React.createElement("h2", {
-    className: "serif"
-  }, "The confidence constitution"), /* @__PURE__ */ React.createElement("p", null, "One rule set decides what the AI may say, where, and how loudly. It is the same for Kate, Maureen, and Liam, on every tape: confidence sets the band, and a person, an occasion, or a year must clear a second gate before anything is asserted."), /* @__PURE__ */ React.createElement("ul", null, /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "0.80 and up, fairly sure: show it, as a suggestion."), " A summary may appear on its own, marked “Suggested by AI”, and a moment title that claims a person or an occasion may show, but only when the tape label backs that claim and nothing in it is unsupported. A fairly-sure moment may enter Start watching, unless its tape is still waiting for family words. Showing is never settling: More opens one textbox with Rewrite with AI and Save beside every suggestion, family words replace it for everyone, and showing a summary never titles the tape and never confirms the year."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "0.50 to 0.79, might be right: ask, don't assert."), " The moment is listed inside its tape, where opening the tape was a deliberate tap; a plain observation keeps its title (“A dog crosses the room”), but a title claiming a person or an occasion is titled by time, “A moment at 1:12:05”, until family confirms or renames it. Might-be-right never enters Start watching, a summary in this band stays withheld and pull-only, and the family is asked about the moment while it plays on its tape, one quiet dotted bar under the player, “Picked by the AI · Might be wrong. Is this worth keeping?”, with Keep, Hide, Rename, or Not now, rather than told what it is. The same bar asks about a fairly-sure moment whose title is withheld for lack of backing, because a sure time with an unbacked name is still a pick that might be wrong. It never blocks or pauses the video, and it stays open until a verb answers it: switching to another moment and coming back, or replaying, asks again, since watching is not deciding. Not now is an answer too, and the row keeps saying it might be wrong, so Change is still there later. Keep confirms under the actor's name (Start watching stays its own switch), Hide hides everywhere under their name while the tape plays on, and Rename is inline in family serif. On DAD - MARCH the question is the same neutral words, with no hint of an occasion. A year in this band is asked as its own decision, never filled in."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Under 0.50, unsure: fold it away."), " Moments collapse behind a count (“Show 2 unsure moments”) inside the tape and never reach Start watching. An unsure summary or year is withheld, and the occasion guess itself never renders anywhere, not on a card, not in a title, not even in a draft the family asked for. Asking shows the evidence only, naming no occasion until family seed words are in: a warning label is not enough when the guess itself can hurt, so the guess stays out."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Person, occasion, and year need more than confidence."), " FLORIDA's summary is fairly sure and still withheld, because the label doesn't back a theme-park vacation; “Grandpa carves the turkey” is fairly sure and still titled by time, because XMAS says nothing about who carves; GRADUATION doesn't back “high school.” The year is always its own family decision, even a fairly-sure year waits for a Right, and XMAS 94 is cross-checked against the label (“Is the year 1994?”) instead of asserted. DAD - MARCH stays stricter than every band: neutral titles until family names them, because an AI title for a memorial can hurt even as a label."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Family overrules every band."), " Confirming a might-be-right moment restores its title with the confirmer's name on it; it enters Start watching only when someone also turns on “Show in Start watching.” Renaming replaces AI words with family words, in serif. Hiding removes a moment from the list everywhere at once, whoever hid it, with Undo in the toast and Show again under Hidden moments at the bottom of the list. The tape itself never changes.")), /* @__PURE__ */ React.createElement("h2", {
-    className: "serif"
-  }, "Motion"), /* @__PURE__ */ React.createElement("p", null, "Movement carries two things only: provenance, whose words these are, and proof that a fix stuck. State always changes instantly; motion just shows the change, so counts, toasts, and announcements never wait for an animation. Every curve eases out and stops. Nothing bounces, springs, or overshoots, anywhere in the product, this is a memorial, and the motion should sound like it. Opening a tape carries the card frame into the player over 0.42s, the title settles and the moments fade up in a short stagger; going back runs the frame home when the card is on screen. Reduced motion gets a plain fade."), /* @__PURE__ */ React.createElement("ul", null, /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Hide leaves the list at once."), " The moment row is gone, not greyed in place, while the toast rises with Undo and the Start watching count drops at the same instant. A quiet Hidden moments count at the bottom of the list says where it went, so hiding never feels like deleting a memory."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "The status line holds still, 0.45s each, 4px rise."), " When family asks AI to write, the evidence assembles chip by chip inside the 1.6s writing wait, guests, hugs, food, singing, before any draft words arrive. Evidence first, words second, is the whole argument, so the motion makes it in that order."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "The draft fades in over 0.45s."), " Fenced, dashed, and unsure, it arrives quietly with a 4px rise. A pop or a slide would read as confidence; a fade reads as a suggestion family can ignore."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "A family title settles sharp in 0.55s, ease-out, no overshoot."), " Saving a title, “Dad's memorial service”, brings it onto the tape and its library card in family serif, opacity 65% to full with a 2px settle, sharp the whole time, the way a name lands when someone who was there says it. It runs on save only: never on navigation, never when family merely confirms AI words, because confirming doesn't re-voice them and shouldn't re-animate them either."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "The ask bar slides up 0.35s; the toast rises 0.3s."), " The unsure-moment question slides in under the player, never over the video, and can be ignored while the tape plays on, it invites, it doesn't interrupt. The toast rises from the bottom edge carrying the proof and Show again, then dismisses instantly: arrivals are gentle, departures don't need ceremony."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Reduced motion keeps the meaning, drops the movement."), " With prefers-reduced-motion, every slide, fold, and stagger becomes instant or a plain opacity fade; the player poster's slow Ken Burns drift stops; the Motion tab defaults to its static storyboard. The states, the words, and the waits are identical, the 1.6s writing wait included, so nobody gets a different product, only a stiller one. Provenance is in the words, the avatar, and the border, never in the movement alone.")), /* @__PURE__ */ React.createElement("h2", {
-    className: "serif"
-  }, "One I almost made"), /* @__PURE__ */ React.createElement("p", null, "A filmstrip-and-shelf rebuild with a YouTube-clone watch page. It photographed well and buried the product: borrowed identity, competing surfaces, decisions scattered. I restored the cleaner earlier version instead, video, title, Kate's words under the title, moments, and let it stay quiet and type-led rather than platform-familiar. Familiar patterns (expandable description, chapters, pull-draft) stayed; the costume went."), /* @__PURE__ */ React.createElement("h2", {
-    className: "serif"
-  }, "What I'd learn from five real families"), /* @__PURE__ */ React.createElement("ul", null, /* @__PURE__ */ React.createElement("li", null, "Do they correct, or just ignore? Who corrects, and does asking feel like homework, and does equal control ever cause a family argument the design should soften?"), /* @__PURE__ */ React.createElement("li", null, "Does hiding feel like deleting a memory? What words make it feel safe?"), /* @__PURE__ */ React.createElement("li", null, "After the first wrong label, especially a sensitive one, does trust recover, and what restores it?"), /* @__PURE__ */ React.createElement("li", null, "Can Maureen get from opening the app to watching within a minute, unaided, on whatever screen is in front of her?"), /* @__PURE__ */ React.createElement("li", null, "Which moments do families add themselves, and does the range picker match how they remember a clip? Does Start watching ever feel like it chose wrong, even when every moment was safe?")), /* @__PURE__ */ React.createElement("h2", {
-    className: "serif"
-  }, "How the AI work was checked"), /* @__PURE__ */ React.createElement("ul", null, /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Data audit:"), " all twelve tapes checked against the library file, labels, lengths, moment times, and which fields are family truth versus AI guess. No invented tapes, no nicer data."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Leak gate:"), " the Tape 2 occasion guess was specifically hunted, library cards, titles, headers, requested draft, motion, coded card, every person at every width, and is rendered nowhere. The same pass checked that Maureen gets the same Rename and Rewrite with AI as everyone, evidence only, still no guess, that her rename shows for Kate, that Liam's hide shows for Kate as “Hidden by Liam”, that DAD titles stay neutral, and that the reel excludes the might-be-right dog."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Probe verification:"), " flows driven in the built prototype, scrub, mark, sort, fix, hide, undo, person switches at mismatched widths (Kate narrow, Maureen wide, Liam wide), with screenshots at desktop and phone widths, plus the multi-role pass below."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Human rejection kept:"), " when the AI-built surface drifted into clutter, it was discarded and the earlier version restored, rather than polished into acceptance.")), /* @__PURE__ */ React.createElement("h2", {
-    className: "serif"
-  }, "Multi-role check, before handover"), /* @__PURE__ */ React.createElement("ul", null, /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Designer:"), " one key moment per screen; rationale visible here; no gradients or confidence percentages."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "PM:"), " watch within a minute; AI versus family always legible; a fix takes seconds and sticks across person switches; the original never changes; all four deliverables present and labelled."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Engineer:"), " no console errors; one shared state persists across person switches, so actions reflect to everyone with actor credit; layout follows width, controls are the same for all; marked moments sort by start with range logic clamped to the tape; no dead buttons."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Accessibility:"), " keyboard-only path through Tape 2, visible focus, aria labels and live announcements, targets at least 48px (56px+ for Maureen), reduced-motion storyboard, meaning never carried by colour alone.")), /* @__PURE__ */ React.createElement("h2", {
-    className: "serif"
-  }, "The rules, checked"), /* @__PURE__ */ React.createElement("ul", null, /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Design values:"), " recognition over recall, provenance over polish, silence over a confident wrong answer, family words over model words."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "User value per screen:"), " library, Start watching in one tap, or “that's the one”; reel, safe moments back to back, nothing unsure; tape, playing within seconds, a moment tap jumps; description, family decides what family sees; fixed, everyone reads the family's words under the title, credited to whoever wrote them; nothing/working, no dead end, ever."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Rationale:"), " every claim the product makes is labelled with who made it and how sure they are, because the cost of a wrong label is emotional, not informational. Decisions sit where the evidence is, inside the tape, beside the moments, and anyone in the family can make them, because the person who remembers is not always the person who set it up."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Colour, computed:"), " dusty blue-grey (#52677A) on white is 5.9:1, fine for icons and rings, too thin for small text at 78. So text uses darkened slate from the same family: secondary text #46596B is 7.2:1 on white and 6.2:1 on the soft tint; moment times and links #3F5264 are 8.1:1 and 6.9:1; ink is 16.8:1. Colour is never the only signal: border style (dashed guess, solid family), label words, and the actor's avatar change together, so meaning survives greyscale and low vision."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Accessibility:"), " keyboard-only path through Tape 2 including the range handles; visible focus; aria labels, expanded states, and live announcements; targets 48px minimum, 60px+ for Maureen, whose body text is 20px with nothing secondary under 16px; reduced motion gets the storyboard; plain words throughout, “Unsure,” not a percentage."), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("strong", null, "Finish:"), " one type system, one spacing rhythm, restrained colour, tight microcopy, the same components across all four deliverables. Patterns are the shipped industry ones, expandable description, chapters with human override, pull-draft, scoped hide, held to a senior bar: nothing on screen that doesn't serve the key moment.")), /* @__PURE__ */ React.createElement("h2", {
-    className: "serif"
-  }, "An idea outside the brief"), /* @__PURE__ */ React.createElement("p", null, /* @__PURE__ */ React.createElement("strong", null, "Ask Maureen."), " When a tape has no description, don't only ask the person holding the phone. Send Maureen a gentle prompt she can answer with a voice note: “What was this day?” Her spoken answer becomes the description, in her voice, attached to the tape. The person who remembers most is often the least likely to type, and a memorial described by the widow is worth more than any summary. Consent and privacy would need care: she chooses, she can delete, nothing is transcribed into a claim without her hearing it back."), /* @__PURE__ */ React.createElement("h2", {
-    className: "serif"
-  }, "Hours"), /* @__PURE__ */ React.createElement("p", {
-    className: "hours-line"
-  }, "Time spent: ", /* @__PURE__ */ React.createElement("strong", null, "to confirm before sending"), ", counted honestly against the 3 to 4 hour budget, not rounded into a story."), /* @__PURE__ */ React.createElement("h2", {
-    className: "serif"
-  }, "What next"), /* @__PURE__ */ React.createElement("p", null, "Put Tape 2 in front of five families and watch where the fix hesitates. Then the TV surface, the biggest screen in the house, where the family actually watches together, designed with the same rules: moments first, family words under the title, no decisions demanded from the couch.")));
+  var groups = [
+    ["Watch", [
+      ["Watch first, decide inside the tape.",
+       "Recognition is instant on a shelf of frame, title, byline, count; no year claim before anyone asked."],
+      ["Start watching first.",
+       "Watching is the gift; every gesture also has a labelled button, so nobody must learn gestures."],
+      ["Words wait below the shelf.",
+       "Asking is an invitation after watching, never the price of admission or homework above the fold."],
+      ["Still working is not found-nothing.",
+       "Waiting and finding nothing feel different; either way there is no dead end, the tape plays."],
+      ["Frames are placeholders, labelled.",
+       "A frame that is not from the tape must never pretend to be; production extracts it at that timestamp."]
+    ]],
+    ["Trust", [
+      ["Summaries only when earned.",
+       "A summary is a claim; it appears only when fairly sure, label-backed, and unsupported-claim free."],
+      ["The unsure guess never renders.",
+       "Asking for help is not permission to read the guess; evidence only until family seed words exist."],
+      ["Moment titles earn their claim.",
+       "Naming a person or occasion wrong hurts; without fairly sure plus backing, time is the honest title."],
+      ["Silence in selection, not just words.",
+       "Withholding words is not enough if a reel can still surface the moment by surprise."],
+      ["Confidence in plain words.",
+       "Family reads plain words, not a dashboard; percentages stay in these rules where they can be checked."],
+      ["Hide everywhere, say who, prove it.",
+       "A fix that visibly sticks everywhere teaches the family the system listened; Undo keeps it safe."]
+    ]],
+    ["Family words", [
+      ["Family truth under the title.",
+       "The person who remembers is not always who set it up; credit and editing belong to everyone."],
+      ["Family words become the title.",
+       "Family naming replaces the label on card, tape, queue, and caption; the original stays, demoted."],
+      ["Two voices, one size.",
+       "Voice is visible at a glance, but words and borders carry it too, so greyscale still works."],
+      ["Add moment, never type a time.",
+       "Families remember a clip, not a timestamp; handles and preview match how memory works."],
+      ["Undo everywhere; original never changes.",
+       "Reversible fixes on the same tape build trust; the recording itself is never touched."]
+    ]],
+    ["Access", [
+      ["Equal rights, defaults differ.",
+       "No lesser product by role; credit follows whoever acted and every fix reflects to everyone."],
+      ["Width decides layout.",
+       "Who you are and how wide your screen is are different facts; mixing them breaks both."],
+      ["One obvious action, plain verbs.",
+       "One dominant action per screen keeps the key moment obvious; secondary actions stay quiet text."],
+      ["Provenance in words.",
+       "Provenance survives greyscale, zoom, and screen readers because it is stated, not implied."],
+      ["Maureen scale is a preference.",
+       "Maureen scale is her preference default: 20px body, 60px targets, same controls as everyone."]
+    ]]
+  ];
+  var bands = [
+    ["0.80+", "Fairly sure",
+     "May show, marked as a suggestion, if the label backs the claim. Never titles the tape, never confirms the year."],
+    ["0.50 to 0.79", "Might be right",
+     "Listed inside its tape and asked about, never asserted. Never enters Start watching."],
+    ["Under 0.50", "Unsure",
+     "Folded behind a count. The occasion guess never renders, even inside a requested draft."]
+  ];
+  var motionRows = [
+    ["Open a tape", "Card frame becomes the player, 0.42s. Back reverses it."],
+    ["Name the day", "Field opens in place; title settles sharp in 0.55s."],
+    ["Ask AI to write", "Evidence chips assemble during the 1.6s wait; draft fades in."],
+    ["Hide a moment", "Row leaves, toast and counts change at the same instant."],
+    ["Reduced motion", "Instant or plain fade. No auto-advance; same words and waits."]
+  ];
+  function sec(title, body) {
+    return h("section", { className: "compact-sec", key: title },
+      h("h3", { className: "serif" }, title), body);
+  }
+  function list(items) {
+    return h("ul", null, items.map(function (it, i) {
+      return h("li", { key: i }, it);
+    }));
+  }
+  return h("div", { className: "deliv-sheet" },
+    h("p", { className: "eyebrow" }, "DELIVERABLE 4 · NOTES"),
+    h("h1", { className: "serif" }, "Decisions, ",
+      h("em", null, "and what I'd check next")),
+    h("p", { className: "deliv-lead glance-lead notes-lead" },
+      "One rule runs through all of it: a wrong label costs more than " +
+      "silence, so the AI says only what it has earned, and family " +
+      "words always win."),
+    h("p", { className: "scan-line" },
+      h("span", { className: "scan-tag" }, "30 second scan"),
+      h("span", null,
+        h("strong", null, "Watch. Trust. Family words. Access. "),
+        "Each decision carries its why in one line. Bands, motion, " +
+        "checks, and hours below.")),
+    h("div", { className: "decision-groups" },
+      groups.map(function (g) {
+        return h("section", { className: "decision-group", key: g[0] },
+          h("h3", { className: "serif" }, g[0]),
+          h("ul", null, g[1].map(function (d) {
+            return h("li", { key: d[0] },
+              h("strong", null, d[0]),
+              h("span", { className: "decision-why" },
+                h("b", null, "Why it matters: "), d[1]));
+          })));
+      })),
+    h("h2", { className: "serif glance-h" }, "The confidence constitution"),
+    h("p", { className: "glance-sub" },
+      "Same bands for Kate, Maureen, and Liam, on every tape. Person, " +
+      "occasion, and year need label backing as a second gate. " +
+      "DAD - MARCH stays stricter: neutral until family names it."),
+    h("table", { className: "band-table" },
+      h("tbody", null, bands.map(function (b) {
+        return h("tr", { key: b[1] },
+          h("td", { className: "band" }, b[0]),
+          h("td", null, b[1]),
+          h("td", null, b[2]));
+      }))),
+    h("p", { className: "glance-note", style: { marginTop: 14 } },
+      h("strong", null, "Family overrules every band. "),
+      "Confirm restores a title under the confirmer's name, Rename " +
+      "replaces it in serif, Hide removes it everywhere. The tape itself never changes."),
+    h("h2", { className: "serif glance-h" }, "Motion, in brief"),
+    h("p", { className: "glance-sub" },
+      "State changes instantly; motion only shows the change, so counts " +
+      "and announcements never wait. Every curve eases out. Nothing bounces."),
+    h("table", { className: "band-table motion-table" },
+      h("tbody", null, motionRows.map(function (r) {
+        return h("tr", { key: r[0] },
+          h("td", null, r[0]),
+          h("td", { style: { fontWeight: 400, whiteSpace: "normal" } }, r[1]));
+      }))),
+    h("div", { className: "compact-grid" },
+      sec("One I almost made",
+        h("p", null,
+          "A filmstrip rebuild with a YouTube-clone watch page. It " +
+          "photographed well and buried the product: borrowed identity, " +
+          "competing surfaces, decisions scattered. I restored the quieter " +
+          "version instead. Familiar patterns stayed; the costume went.")),
+      sec("What I'd learn from five families", list([
+        "Do they correct, or just ignore? Who corrects?",
+        "Does asking feel like homework? Does equal control cause arguments?",
+        "Does hiding feel like deleting a memory? What words make it safe?",
+        "After a wrong label, does trust recover? What restores it?",
+        "Can Maureen reach watching within a minute, unaided, on any screen?"
+      ])),
+      sec("How the AI work was checked", list([
+        h("span", null, h("strong", null, "Data audit. "),
+          "All twelve tapes checked against the library file. No invented tapes, no nicer data."),
+        h("span", null, h("strong", null, "Guess hunt. "),
+          "The Tape 2 occasion guess was searched for on every surface, person, and width. It renders nowhere."),
+        h("span", null, h("strong", null, "Flows driven. "),
+          "Scrub, mark, sort, fix, hide, undo, and person switches at mismatched widths, desktop and phone."),
+        h("span", null, h("strong", null, "Drift discarded. "),
+          "When the surface cluttered, it was thrown away and the earlier version restored, not polished.")
+      ])),
+      sec("Checks before handover", list([
+        h("span", null, h("strong", null, "Designer. "),
+          "One key moment per screen; no gradients, no confidence percentages."),
+        h("span", null, h("strong", null, "Family. "),
+          "Watch within a minute; AI versus family always legible; a fix sticks for everyone."),
+        h("span", null, h("strong", null, "Engineering. "),
+          "No console errors; one shared state; layout follows width; no dead buttons."),
+        h("span", null, h("strong", null, "Access. "),
+          "Keyboard path through Tape 2, visible focus, live announcements, 48px targets, 60px for Maureen."),
+        h("span", null, h("strong", null, "Colour, computed. "),
+          "Secondary text 7.2:1 on white, times and links 8.1:1, ink 16.8:1. Never the only signal.")
+      ])),
+      sec("An idea outside the brief",
+        h("p", null, h("strong", null, "Ask Maureen. "),
+          "When a tape has no description, send her a gentle prompt she can " +
+          "answer with a voice note: \u201cWhat was this day?\u201d Her spoken answer " +
+          "becomes the description, in her voice. She chooses, she can " +
+          "delete, and nothing is transcribed into a claim without her hearing it back.")),
+      sec("Hours, and what next",
+        h("div", null,
+          h("p", { className: "hours-line" },
+            "Time spent: ",
+            h("strong", null, "to confirm before sending"),
+            ", counted honestly against the 3 to 4 hour budget, not rounded into a story."),
+          h("p", null,
+            "Next: Tape 2 in front of five families, watch where the fix " +
+            "hesitates. Then the TV surface, same rules, no decisions demanded from the couch.")))));
 }
 function parseHash() {
   try {
