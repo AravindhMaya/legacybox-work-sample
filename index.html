@@ -2060,8 +2060,8 @@ body{ background:var(--page); color:var(--ink); font-family:var(--font); letter-
 .mx-0 {
   margin-inline: 0px !important;
 }
-.mt-0\.5 {
-  margin-top: calc(var(--spacing, 0.25rem) * 0.5) !important;
+.mt-1\.5 {
+  margin-top: calc(var(--spacing, 0.25rem) * 1.5) !important;
 }
 .mt-3 {
   margin-top: calc(var(--spacing, 0.25rem) * 3) !important;
@@ -2096,9 +2096,16 @@ body{ background:var(--page); color:var(--ink); font-family:var(--font); letter-
 .aspect-video {
   aspect-ratio: var(--aspect-video, 16 / 9) !important;
 }
+.size-3\.5 {
+  width: calc(var(--spacing, 0.25rem) * 3.5) !important;
+  height: calc(var(--spacing, 0.25rem) * 3.5) !important;
+}
 .size-full {
   width: 100% !important;
   height: 100% !important;
+}
+.h-6 {
+  height: calc(var(--spacing, 0.25rem) * 6) !important;
 }
 .min-h-11 {
   min-height: calc(var(--spacing, 0.25rem) * 11) !important;
@@ -2117,6 +2124,9 @@ body{ background:var(--page); color:var(--ink); font-family:var(--font); letter-
 }
 .min-w-0 {
   min-width: 0px !important;
+}
+.min-w-6 {
+  min-width: calc(var(--spacing, 0.25rem) * 6) !important;
 }
 .flex-1 {
   flex: 1 !important;
@@ -2214,11 +2224,23 @@ body{ background:var(--page); color:var(--ink); font-family:var(--font); letter-
 .bg-transparent {
   background-color: transparent !important;
 }
+.fill-none {
+  fill: none !important;
+}
+.stroke-current {
+  stroke: currentcolor !important;
+}
+.stroke-2 {
+  stroke-width: 2 !important;
+}
 .object-cover {
   object-fit: cover !important;
 }
 .p-4 {
   padding: calc(var(--spacing, 0.25rem) * 4) !important;
+}
+.px-1 {
+  padding-inline: var(--spacing, 0.25rem) !important;
 }
 .px-1\.5 {
   padding-inline: calc(var(--spacing, 0.25rem) * 1.5) !important;
@@ -2241,6 +2263,9 @@ body{ background:var(--page); color:var(--ink); font-family:var(--font); letter-
 .py-px {
   padding-block: 1px !important;
 }
+.pt-0\.5 {
+  padding-top: calc(var(--spacing, 0.25rem) * 0.5) !important;
+}
 .font-family-words {
   font-family: var(--font-family-words) !important;
 }
@@ -2256,6 +2281,10 @@ body{ background:var(--page); color:var(--ink); font-family:var(--font); letter-
 .text-lead {
   font-size: var(--text-lead) !important;
 }
+.leading-none {
+  --tw-leading: 1 !important;
+  line-height: 1 !important;
+}
 .leading-snug {
   --tw-leading: var(--leading-snug, 1.375) !important;
   line-height: var(--leading-snug, 1.375) !important;
@@ -2263,6 +2292,10 @@ body{ background:var(--page); color:var(--ink); font-family:var(--font); letter-
 .font-medium {
   --tw-font-weight: var(--font-weight-medium, 500) !important;
   font-weight: var(--font-weight-medium, 500) !important;
+}
+.font-semibold {
+  --tw-font-weight: var(--font-weight-semibold, 600) !important;
+  font-weight: var(--font-weight-semibold, 600) !important;
 }
 .tracking-normal {
   --tw-tracking: var(--tracking-normal, 0em) !important;
@@ -5333,13 +5366,18 @@ const ACTIONS = {
     hide: { label: "Hide", variant: "text" },
     undo: { label: "Undo", variant: "text" },
 };
-/* To add a state: add it to CardStatus, then add one entry here. */
+/* 16 by 16 line drawings. */
+const CHECK = React.createElement("path", { d: "M3.5 8.5l3 3 6-7" });
+const PENCIL = React.createElement("path", { d: "M3 13l.7-2.9 7-7 2.2 2.2-7 7z" });
+const EYE_OFF = React.createElement("path", { d: "M2 8s2.2-4 6-4 6 4 6 4-2.2 4-6 4-6-4-6-4zM3 13L13 3" });
+/* To add a state: add it to CardStatus, then add one entry here.
+   The mark is an outline while it is AI's word, and solid once the family decides. */
 const VIEWS = {
-    suggested: { credit: () => "Picked by AI", actions: ["keep", "rename", "hide"] },
-    low: { credit: () => "Picked by AI, might be wrong", actions: ["keep", "rename", "hide"] },
-    confirmed: { credit: (by) => `Picked by AI, kept by ${by}`, actions: ["rename", "hide", "undo"] },
-    changed: { credit: (by) => `Named by ${by}`, actions: ["rename", "hide", "undo"] },
-    hidden: { credit: (by) => `Hidden for everyone by ${by}`, actions: ["show"] },
+    suggested: { credit: () => "Picked by AI", mark: "AI", actions: ["keep", "rename", "hide"] },
+    low: { credit: () => "Picked by AI, might be wrong", mark: "?", actions: ["keep", "rename", "hide"] },
+    confirmed: { credit: (by) => `Picked by AI, kept by ${by}`, mark: CHECK, actions: ["rename", "hide", "undo"] },
+    changed: { credit: (by) => `Named by ${by}`, mark: PENCIL, actions: ["rename", "hide", "undo"] },
+    hidden: { credit: (by) => `Hidden for everyone by ${by}`, mark: EYE_OFF, actions: ["show"] },
 };
 const VARIANTS = {
     solid: "border-ink bg-ink px-3.5 text-on-ink enabled:hover:bg-ink-hover",
@@ -5349,6 +5387,9 @@ const VARIANTS = {
 const FOCUS = "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-text-2";
 function CardButton({ variant, ...props }) {
     return (React.createElement("button", { type: "button", ...props, className: `inline-flex min-h-tap cursor-pointer items-center justify-center rounded-control border border-solid py-2 font-sans text-body font-medium transition-colors duration-180 ease-settle disabled:cursor-default disabled:opacity-45 motion-reduce:transition-none ${FOCUS} ${VARIANTS[variant]}` }));
+}
+function Mark({ family, children }) {
+    return (React.createElement("span", { "aria-hidden": "true", className: `inline-flex h-6 min-w-6 flex-none items-center justify-center rounded-chip border border-solid px-1 text-caption leading-none font-semibold ${family ? "border-ink bg-ink text-on-ink" : "border-edge bg-paper text-ink"}` }, typeof children === "string" ? (children) : (React.createElement("svg", { viewBox: "0 0 16 16", className: "block size-3.5 fill-none stroke-current stroke-2", strokeLinecap: "round", strokeLinejoin: "round" }, children))));
 }
 /** What the family decided wins. Otherwise it depends on how sure AI is. */
 function statusOf(suggestion, review) {
@@ -5398,8 +5439,10 @@ function SuggestionCard({ suggestion: s, review, actor, onReview }) {
                     s.at)),
             React.createElement("div", { className: "min-w-0 flex-1" },
                 React.createElement("h2", { className: `m-0 text-lead leading-snug font-medium tracking-normal break-words ${review.words ? "font-family-words" : "font-sans"}` }, title),
-                React.createElement("p", { className: "mx-0 mt-0.5 mb-0 text-caption text-text-2" }, credit),
-                React.createElement("p", { className: "mx-0 mt-0.5 mb-0 text-caption text-text-2" }, status === "changed" && s.title ? `AI called it “${s.title}”` : `${s.tape} · ${s.seconds} seconds`))),
+                React.createElement("p", { className: "mx-0 mt-1.5 mb-0 flex items-start gap-2 text-caption font-medium text-ink" },
+                    React.createElement(Mark, { family: review.status !== undefined }, view.mark),
+                    React.createElement("span", { className: "min-w-0 pt-0.5" }, credit)),
+                React.createElement("p", { className: "mx-0 mt-1.5 mb-0 text-caption text-text-2" }, status === "changed" && s.title ? `AI called it “${s.title}”` : `${s.tape} · ${s.seconds} seconds`))),
         editing ? (React.createElement("form", { className: "mt-4", onSubmit: save },
             React.createElement("label", { htmlFor: fieldId, className: "mb-1.5 block text-caption font-medium text-text-2" }, "New name"),
             React.createElement("input", { id: fieldId, value: draft, autoFocus: true, onChange: (event) => setDraft(event.target.value), onKeyDown: (event) => {
@@ -5489,7 +5532,7 @@ function CardDeliverable({ announce }) {
       h("h2", null, "How it works"),
       h("ul", null,
         h("li", null, "AI's suggestion is never edited. What the family does sits on top. The tape page uses this same card. Undo goes back to AI's suggestion, and Show again brings back what was there before."),
-        h("li", null, "Who said it is always in words. The dashed border and the serif for family words only support that."),
+        h("li", null, "Who said it is always in words. A small mark repeats it: outlined for AI, solid once the family decides."),
         h("li", null, "It works with a keyboard alone. After each action, focus moves to the card and the change is read aloud."))),
     h("div", { className: "code-panel" },
       h("h2", { className: "code-head" }, "The rules in code"),
