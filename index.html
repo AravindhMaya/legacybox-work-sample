@@ -4411,6 +4411,15 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
   .deliv-detail .state-table td, .deliv-detail .state-table th{ vertical-align:top; }
   .deliv-detail .code-panel{ margin:24px 0 36px; }
   .deliv-detail{ max-width:960px; margin-top:44px; font-size:16px; line-height:1.5; color:var(--secondary-strong); }
+  .notes-page{ max-width:760px; font-size:17px; line-height:1.6; }
+  .notes-page > h2 + p{ margin-top:0; }
+  @media (min-width:641px){ .notes-page .state-table th:nth-child(2), .notes-page .state-table td:nth-child(2){ white-space:nowrap; } }
+  @media (max-width:640px){ .deliv-detail .state-table td + td{ margin-top:8px; } }
+  .notes-page > h2:not(:first-child){ margin-top:36px; }
+  .notes-page .state-table{ margin:16px 0 0; }
+  .notes-page strong{ color:var(--ink); font-weight:650; }
+  .notes-page .notes-asks{ list-style:disc; padding-left:22px; }
+  .notes-page blockquote{ margin:0 0 12px; padding:16px 20px; border-radius:14px; background:var(--surface); color:var(--ink); }
   .deliv-detail h2{ font-size:24px; line-height:1.25; margin:0 0 8px; color:var(--ink); }
   .motion-timing > p{ margin:0 0 18px; }
   .motion-timing code{ font-size:.92em; color:var(--ink); overflow-wrap:anywhere; }
@@ -5165,9 +5174,9 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
 }
 [data-text-size="large"] {
   --text-caption: 17px;
-  --text-body: 19px;
-  --text-lead: 22px;
-  --tap: 52px;
+  --text-body: 20px;
+  --text-lead: 21px;
+  --tap: 56px;
 }
 @property --tw-border-style {
   syntax: "*";
@@ -8768,7 +8777,7 @@ function TapeDetail(props) {
     if (kind === "family")
       updateMine(m.id, { hidden: false, hiddenBy: null });
     else
-      onMoment(tape.id, m.at, { status: null, hiddenBy: null, share: null });
+      onMoment(tape.id, m.at, { status: (momentStates[`${tape.id}|${m.at}`] || {}).before || null, before: null, hiddenBy: null });
     clearToast();
     announce("Moment shown again everywhere. It is back in this list.");
   };
@@ -8961,13 +8970,14 @@ function useClip(id) {
 const MOTION_TIMING = [
   { when: "Kate taps the pencil", rows: [
     ["The tape's label", "Moves down and gets smaller", "move", "It goes first, so the eye follows it to its new place."],
-    ["The year question", "Moves down to make room", "move", "It moves with the label, so the page reads as one change."],
+    ["The year and description", "Move down to make room", "move", "They move with the label, so the page reads as one change."],
     ["The name field and buttons", "Fade in", "words", "They wait for the label to pass, so nothing overlaps."]
   ] },
   { when: "Kate saves", rows: [
     ["Kate's words", "Move from the field to the title", "move", "The same words she typed, so it's clear they were kept."],
     ["The label line", "Moves up under the title", "move", "It stays whole, so the label never looks lost."],
-    ["\u201cNamed by Kate\u201d", "Fades in", "words", "Credit comes after the name has nearly landed."],
+    ["The year and description", "Move back up", "move", "They close the space the buttons leave."],
+    ["\u201cNamed by Kate\u201d and AI's line", "Fade in", "words", "Credit comes after the name has nearly landed."],
     ["The pencil", "Fades in", "pencil", "Last, because it's the least important."]
   ] }
 ];
@@ -8977,7 +8987,7 @@ function MotionTiming() {
   const end = Math.max(...Object.values(TRAVEL).map(([start, length]) => start + length));
   return h("section", { className: "deliv-detail motion-timing", "aria-labelledby": "motion-timing-h" },
     h("h2", { id: "motion-timing-h" }, "Timing"),
-    h("p", null, `Each move takes ${ms(1)} ms on one curve, `, h("code", null, easing), ". It starts fast and slows to a stop."),
+    h("p", null, `Each move takes ${ms(1)} ms and each fade ${ms(TRAVEL.words[1])} ms. All use one curve, `, h("code", null, easing), `. It starts fast and slows to a stop. The whole change is done in ${ms(end)} ms.`),
     h("table", null,
       h("thead", null, h("tr", null, ["What changes", "When", "Why"].map((c) => h("th", { key: c, scope: "col" }, c)))),
       MOTION_TIMING.map((group) => h("tbody", { key: group.when },
@@ -8994,7 +9004,9 @@ function MotionTiming() {
         })))),
     h("h2", null, "How it's built"),
     h("ul", null,
-      h("li", null, h("strong", null, "Typing never waits. "), "The field has focus at 0 ms, before it's fully visible."),
+      h("li", null, h("strong", null, "Typing never waits. "), `The field has focus at 0 ms and fades in from ${ms(TRAVEL.words[0])} ms. Anything typed before then is kept.`),
+      h("li", null, h("strong", null, "The layout changes once. "), "The page takes its new layout at 0 ms. Then transforms play each piece in from its old place, and fades use opacity. Only the label also changes color and weight."),
+      h("li", null, h("strong", null, "Nothing fades out. "), "What's no longer needed goes at 0 ms: the pencil when Kate taps it, and the field and buttons when she saves."),
       h("li", null, h("strong", null, "Positions are measured, not fixed. "), "The code reads where the label was and where it is now, then moves it between the two. So it still lands right at Maureen's larger text size."),
       h("li", null, h("strong", null, "It can be skipped. "), "With reduced motion on, or if the label wraps onto two lines, everything changes at 0 ms."),
       h("li", null, h("strong", null, "One source for the numbers. "), "This table reads the same values as the animation in Flow.")));
@@ -9015,11 +9027,10 @@ function MotionReasoning() {
       h("p", null, h("strong", null, f.title), f.says)))),
     h("h2", null, "Why it's designed this way"),
     h("ul", null,
-      point("Motion shows who said what, never how sure AI is.", "How sure AI is always comes in words, so nobody has to read meaning into a movement."),
+      point("Motion shows where the label went, not how sure AI is.", "How sure AI is always comes in words, so nobody has to read meaning into a movement."),
       point("The name is edited in place.", "There's no popup, so the video stays in view while Kate finds the words."),
-      point("Words stay sharp while they move.", "Kate's words don't blur or bounce. They can be read the whole way."),
-      point("Two voices.", "The family's words are in a serif. The tape's label and AI's words are in a plain sans. The credit says it in words too."),
-      point("The same for all three people.", "Maureen gets larger text and buttons. The credit names whoever saved.")));
+      point("Kate's words move, they don't fade.", "A fade would make them vanish for a moment, right after she saved them."),
+      point("Two voices.", "The family's words are in a serif. The tape's label and AI's words are in a plain sans. The credit says it in words too.")));
 }
 function MotionDeliverable({ announce }) {
   const matches = (q) => window.matchMedia(q).matches;
@@ -9073,7 +9084,7 @@ function MotionDeliverable({ announce }) {
     h("div", { className: "card-notes" },
       line("What you see.", "Kate taps the pencil, and the tape's label moves underneath. It stays there when her words become the title."),
       line("Why it moves.", "If the title simply changed, the tape's own label would look erased. The movement shows where it went."),
-      line("How it moves.", "Half a second, slowing to a stop, with no bounce. This is a memorial service. With reduced motion on, nothing moves and the words stay the same.")),
+      line("How it moves.", "Each move takes half a second and slows to a stop, with no bounce. This is a memorial service. With reduced motion on, nothing moves and the words stay the same.")),
     h(MotionReasoning),
     h(MotionTiming));
 }
@@ -9140,7 +9151,7 @@ const ACTIONS = {
 const CHECK = React.createElement("path", { d: "M3.5 8.5l3 3 6-7" });
 const PENCIL = React.createElement("path", { d: "M3 13l.7-2.9 7-7 2.2 2.2-7 7z" });
 const EYE_OFF = React.createElement("path", { d: "M2 8s2.2-4 6-4 6 4 6 4-2.2 4-6 4-6-4-6-4zM3 13L13 3" });
-/* To add a state: add it to CardStatus, then add one entry here.
+/* To add a state: add it to Review, then add one entry here.
    When the family has acted, the person comes right after the credit.
    The mark is an outline while it is AI's word, and solid once the family decides. */
 const VIEWS = {
@@ -9375,207 +9386,83 @@ function CardReasoning() {
     ]),
     h("h2", null, "Why it's designed this way"),
     h("ul", null,
-      point("A score can't tell right from wrong.", "The dog moment isn't a highlight, and AI scored it 0.71. Kate opening a bike is right, and scored 0.69. So the score only decides how careful the words are. The family decides what's right."),
-      point("No percentages.", "\u201cMight be wrong\u201d tells Maureen what to do. \u201c71%\u201d doesn't."),
+      point("The score sets the words, not the truth.", "From 0.80 up, the card says \u201cPicked by the AI\u201d. Below that, it adds \u201cMight be wrong\u201d. The family decides what's right."),
+      point("No percentages.", "Maureen can act on \u201cMight be wrong\u201d. \u201c71%\u201d leaves her to work out what it means."),
       point("Outlined is AI, filled is family.", "The credit always says it in words too, so color and shape are never the only sign."),
       point("Undo instead of \u201cAre you sure?\u201d", "Keep, Rename and Hide work right away, because each one can be taken back.")),
-    h("h2", null, "For handoff"),
+    h("h2", null, "Values for handoff"),
     table(["Part", "Value", "Why"], [
-      ["Buttons", "At least 44 px tall, 52 px for Maureen", "Easy to tap on an iPad or a phone."],
+      ["Buttons", "At least 44 px tall, 56 px for Maureen", "Easy to tap on an iPad or a phone."],
       ["Text", "Title 18 px, buttons 16 px, credit 14 px", "Shared values, so one change reaches every card."],
-      ["Text for Maureen", "Title 22 px, buttons 19 px, credit 17 px", "Only the shared values change. The card's code stays the same."],
+      ["Text for Maureen", "Title 21 px, buttons 20 px, credit 17 px", "Only the shared values change. The card's code stays the same."],
       ["Contrast", "16.8 to 1 for main text, 7.2 to 1 for detail text", "Both are above the 4.5 to 1 that WCAG AA asks for."],
-      ["Movement", "Button color only, 180 ms", "Same curve as the Motion piece. Off with reduced motion."],
+      ["Movement", "Button color only, 180 ms, cubic-bezier(.22,.61,.36,1)", "Quick enough to feel instant. Off with reduced motion."],
       ["Focus", "Moves to the card after each action", "The button that was pressed is gone, so the keyboard needs somewhere to land."]
     ]),
     h("h2", null, "How it's built"),
     h("ul", null,
       point("AI's suggestion is never edited.", "What the family does is a separate review on top, so Undo always has the original."),
-      point("The state is worked out, not stored.", "It comes from the review and the score, so the two can't disagree."),
+      point("The card's state is worked out, not stored separately.", "It comes from the family's review and AI's score, so they can't disagree."),
       point("A new state is one new entry.", "Name it, then give it a credit, a mark and buttons. TypeScript points out anything missing.")),
     h("div", { className: "code-panel" },
       h("p", { className: "code-head" }, "From SuggestionCard.tsx"),
       h("pre", { tabIndex: 0, role: "region", "aria-label": "Code from SuggestionCard.tsx" }, CARD_CODE)));
 }
 function NotesDeliverable() {
-  var groups = [
-    ["Watch", [
-      ["Watch first, decide inside the tape.",
-       "Recognition is instant on a shelf of frame, title, byline, count; no year claim before anyone asked."],
-      ["Start watching first.",
-       "Watching is the gift; every gesture also has a labelled button, so nobody must learn gestures."],
-      ["Words wait below the shelf.",
-       "Asking is an invitation after watching, never the price of admission or homework above the fold."],
-      ["Still working is not found-nothing.",
-       "Waiting and finding nothing feel different; either way there is no dead end, the tape plays."],
-      ["Frames are placeholders, labelled.",
-       "A frame that is not from the tape must never pretend to be; production extracts it at that timestamp."]
-    ]],
-    ["Trust", [
-      ["Summaries only when earned.",
-       "A summary is a claim; it appears only when fairly sure, label-backed, and unsupported-claim free."],
-      ["The unsure guess never renders.",
-       "Asking for help is not permission to read the guess; evidence only until family seed words exist."],
-      ["Moment titles earn their claim.",
-       "Naming a person or occasion wrong hurts; without fairly sure plus backing, time is the honest title."],
-      ["Silence in selection, not just words.",
-       "Withholding words is not enough if a reel can still surface the moment by surprise."],
-      ["Confidence in plain words.",
-       "Family reads plain words, not a dashboard; percentages stay in these rules where they can be checked."],
-      ["Hide everywhere, say who, prove it.",
-       "A fix that visibly sticks everywhere teaches the family the system listened; Undo keeps it safe."]
-    ]],
-    ["Family words", [
-      ["Family truth under the title.",
-       "The person who remembers is not always who set it up; credit and editing belong to everyone."],
-      ["Family words become the title.",
-       "Family naming replaces the label on card, tape, queue, and caption; the original stays, demoted."],
-      ["Two voices, one size.",
-       "Voice is visible at a glance, but words and borders carry it too, so greyscale still works."],
-      ["Add moment, never type a time.",
-       "Families remember a clip, not a timestamp; handles and preview match how memory works."],
-      ["Undo everywhere; original never changes.",
-       "Reversible fixes on the same tape build trust; the recording itself is never touched."]
-    ]],
-    ["Access", [
-      ["Equal rights, defaults differ.",
-       "No lesser product by role; credit follows whoever acted and every fix reflects to everyone."],
-      ["Width decides layout.",
-       "Who you are and how wide your screen is are different facts; mixing them breaks both."],
-      ["One obvious action, plain verbs.",
-       "One dominant action per screen keeps the key moment obvious; secondary actions stay quiet text."],
-      ["Provenance in words.",
-       "Provenance survives greyscale, zoom, and screen readers because it is stated, not implied."],
-      ["Maureen scale is a preference.",
-       "Maureen scale is her preference default: 20px body, 60px targets, same controls as everyone."]
-    ]]
+  const point = (lead, text) => h("li", { key: lead }, h("strong", null, lead + " "), text);
+  const bands = [
+    ["0.80 and up", "\u201cPicked by the AI\u201d", "Can play in Start watching. If the title names a person or an occasion the tape's label doesn't back up, it shows a time and \u201cMight be wrong\u201d instead."],
+    ["0.50 to 0.79", "\u201cMight be wrong\u201d", "Stays inside its tape, and the family is asked. Not in Start watching unless they add it."],
+    ["Under 0.50", "Folded away", "Behind a button, so nobody meets a weak guess by surprise."]
   ];
-  var bands = [
-    ["0.80+", "Fairly sure",
-     "May show, marked as a suggestion, if the label backs the claim. Never titles the tape, never confirms the year."],
-    ["0.50 to 0.79", "Might be right",
-     "Listed inside its tape and asked about, never asserted. Never enters Start watching."],
-    ["Under 0.50", "Unsure",
-     "Folded behind a count. The occasion guess never renders, even inside a requested draft."]
-  ];
-  var motionRows = [
-    ["Open a tape", "Card frame becomes the player, 0.42s. Back reverses it."],
-    ["Name the day", "Field opens in place; title settles sharp in 0.55s."],
-    ["Ask AI to write", "Evidence chips assemble during the 1.6s wait; draft fades in."],
-    ["Hide a moment", "Row leaves, toast and counts change at the same instant."],
-    ["Reduced motion", "Instant or plain fade. No auto-advance; same words and waits."]
-  ];
-  function sec(title, body) {
-    return h("section", { className: "compact-sec", key: title },
-      h("h3", { className: "serif" }, title), body);
-  }
-  function list(items) {
-    return h("ul", null, items.map(function (it, i) {
-      return h("li", { key: i }, it);
-    }));
-  }
+  const head = ["Score for a moment", "The family sees", "The rule"];
   return h("div", { className: "deliv-sheet" },
-    h("p", { className: "eyebrow" }, "DELIVERABLE 4 · NOTES"),
-    h("h1", { className: "serif" }, "Decisions, ",
-      h("em", null, "and what I'd check next")),
+    h("p", { className: "eyebrow" }, "DELIVERABLE 4 \u00b7 NOTES"),
+    h("h1", { className: "serif" }, "What I decided, and why"),
     h("p", { className: "deliv-lead glance-lead notes-lead" },
-      "One rule runs through all of it: a wrong label costs more than " +
-      "silence, so the AI says only what it has earned, and family " +
-      "words always win."),
-    h("p", { className: "scan-line" },
-      h("span", { className: "scan-tag" }, "30 second scan"),
-      h("span", null,
-        h("strong", null, "Watch. Trust. Family words. Access. "),
-        "Each decision carries its why in one line. Bands, motion, " +
-        "checks, and hours below.")),
-    h("div", { className: "decision-groups" },
-      groups.map(function (g) {
-        return h("section", { className: "decision-group", key: g[0] },
-          h("h3", { className: "serif" }, g[0]),
-          h("ul", null, g[1].map(function (d) {
-            return h("li", { key: d[0] },
-              h("strong", null, d[0]),
-              h("span", { className: "decision-why" },
-                h("b", null, "Why it matters: "), d[1]));
-          })));
-      })),
-    h("h2", { className: "serif glance-h" }, "The confidence constitution"),
-    h("p", { className: "glance-sub" },
-      "Same bands for Kate, Maureen, and Liam, on every tape. Person, " +
-      "occasion, and year need label backing as a second gate. " +
-      "DAD - MARCH stays stricter: neutral until family names it."),
-    h("table", { className: "band-table" },
-      h("tbody", null, bands.map(function (b) {
-        return h("tr", { key: b[1] },
-          h("td", { className: "band" }, b[0]),
-          h("td", null, b[1]),
-          h("td", null, b[2]));
-      }))),
-    h("p", { className: "glance-note", style: { marginTop: 14 } },
-      h("strong", null, "Family overrules every band. "),
-      "Confirm restores a title under the confirmer's name, Rename " +
-      "replaces it in serif, Hide removes it everywhere. The tape itself never changes."),
-    h("h2", { className: "serif glance-h" }, "Motion, in brief"),
-    h("p", { className: "glance-sub" },
-      "State changes instantly; motion only shows the change, so counts " +
-      "and announcements never wait. Every curve eases out. Nothing bounces."),
-    h("table", { className: "band-table motion-table" },
-      h("tbody", null, motionRows.map(function (r) {
-        return h("tr", { key: r[0] },
-          h("td", null, r[0]),
-          h("td", { style: { fontWeight: 400, whiteSpace: "normal" } }, r[1]));
-      }))),
-    h("div", { className: "compact-grid" },
-      sec("One I almost made",
-        h("p", null,
-          "A filmstrip rebuild with a YouTube-clone watch page. It " +
-          "photographed well and buried the product: borrowed identity, " +
-          "competing surfaces, decisions scattered. I restored the quieter " +
-          "version instead. Familiar patterns stayed; the costume went.")),
-      sec("What I'd learn from five families", list([
-        "Do they correct, or just ignore? Who corrects?",
-        "Does asking feel like homework? Does equal control cause arguments?",
-        "Does hiding feel like deleting a memory? What words make it safe?",
-        "After a wrong label, does trust recover? What restores it?",
-        "Can Maureen reach watching within a minute, unaided, on any screen?"
-      ])),
-      sec("How the AI work was checked", list([
-        h("span", null, h("strong", null, "Data audit. "),
-          "All twelve tapes checked against the library file. No invented tapes, no nicer data."),
-        h("span", null, h("strong", null, "Guess hunt. "),
-          "The Tape 2 occasion guess was searched for on every surface, person, and width. It renders nowhere."),
-        h("span", null, h("strong", null, "Flows driven. "),
-          "Scrub, mark, sort, fix, hide, undo, and person switches at mismatched widths, desktop and phone."),
-        h("span", null, h("strong", null, "Drift discarded. "),
-          "When the surface cluttered, it was thrown away and the earlier version restored, not polished.")
-      ])),
-      sec("Checks before handover", list([
-        h("span", null, h("strong", null, "Designer. "),
-          "One key moment per screen; no gradients, no confidence percentages."),
-        h("span", null, h("strong", null, "Family. "),
-          "Watch within a minute; AI versus family always legible; a fix sticks for everyone."),
-        h("span", null, h("strong", null, "Engineering. "),
-          "No console errors; one shared state; layout follows width; no dead buttons."),
-        h("span", null, h("strong", null, "Access. "),
-          "Keyboard path through Tape 2, visible focus, live announcements, 48px targets, 60px for Maureen."),
-        h("span", null, h("strong", null, "Colour, computed. "),
-          "Secondary text 7.2:1 on white, times and links 8.1:1, ink 16.8:1. Never the only signal.")
-      ])),
-      sec("An idea outside the brief",
-        h("p", null, h("strong", null, "Ask Maureen. "),
-          "When a tape has no description, send her a gentle prompt she can " +
-          "answer with a voice note: \u201cWhat was this day?\u201d Her spoken answer " +
-          "becomes the description, in her voice. She chooses, she can " +
-          "delete, and nothing is transcribed into a claim without her hearing it back.")),
-      sec("Hours, and what next",
-        h("div", null,
-          h("p", { className: "hours-line" },
-            "Time spent: ",
-            h("strong", null, "to confirm before sending"),
-            ", counted honestly against the 3 to 4 hour budget, not rounded into a story."),
-          h("p", null,
-            "Next: Tape 2 in front of five families, watch where the fix " +
-            "hesitates. Then the TV surface, same rules, no decisions demanded from the couch.")))));
+      "A wrong label hurts more than silence. So AI says only what it has earned, and the family's word always wins."),
+    h("section", { className: "deliv-detail notes-page" },
+      h("h2", null, "Decisions"),
+      h("ul", null,
+        point("On Dad's tape, AI stays quiet.", "It guessed a birthday party for a memorial service. The family never sees that guess. Each moment there shows only its time until someone names it."),
+        point("On XMAS 94, ask instead of guess.", "AI guessed 1987, with a low score. The family never sees 1987. They're asked, \u201cLabel says 94. Is the year 1994?\u201d"),
+        point("When there's nothing, say so.", "AI is still working on one tape and found nothing on another. Both say that plainly, and both can still be watched."),
+        point("Watch first, fix later.", "The library opens with one button that plays moments right away. Questions wait below the tapes, so memories never start as homework."),
+        point("The family's word wins.", "A fix shows for everyone, with a name on it. It's stored on top of AI's suggestion, never over it, so it can be undone."),
+        point("Web, not iPhone.", "Maureen is on an iPad and Liam is on a phone. One link works for both, with nothing to install."),
+        point("Most detail where mistakes hurt.", "That's Dad's tape, the wrong year on XMAS 94, and the card. The other tapes reuse the same parts, and the pictures are samples.")),
+      h("h2", null, "One I almost made"),
+      h("p", null, "A filmstrip with a watch page like YouTube's. It looked good in a screenshot, but too many things competed with the tape, and the family's choices were scattered. I went back to the quieter page: player, title, description, moments."),
+      h("h2", null, "How sure AI has to be"),
+      h("p", null, "The score sets how careful AI is. It doesn't decide what's true: a dog walking past scored 0.71, and Kate opening a bike scored 0.69. These cutoffs are my starting point, to test with families."),
+      h("table", { className: "state-table" },
+        h("thead", null, h("tr", null, head.map((c) => h("th", { key: c, scope: "col" }, c)))),
+        h("tbody", null, bands.map((r) => h("tr", { key: r[0] }, r.map((c, i) => h("td", { key: head[i], "data-label": i ? head[i] : undefined }, c)))))),
+      h("h2", null, "How I checked the AI's work"),
+      h("ul", null,
+        point("The data.", "Every title, time and score on the moments matches library.json."),
+        point("Dad's tape.", "Opened as Kate, Maureen and Liam, and searched for the birthday guess. It never appears."),
+        point("The card.", "Type check, lint and 14 tests pass, including keyboard use and what's read aloud."),
+        point("The pages.", "Opened at laptop, iPad and phone widths, with an accessibility check. Not yet tried with a real screen reader.")),
+      h("h2", null, "One thing it got wrong"),
+      h("blockquote", null, "\u201cTests pin the matrix. Five states by person by device, callback subject on every action, focus return after Save, Hide, and Show again\u2026\u201d"),
+      h("p", null, "AI wrote that on the card page. The repo had no such tests, and the page showed a copy of the card, not the real one. The claim is gone, and the page now runs the card from the repo."),
+      h("h2", null, "What I'd ask five families"),
+      h("ul", { className: "notes-asks" },
+        h("li", null, "Do you fix mistakes or ignore them? Who does the fixing?"),
+        h("li", null, "Does hiding a moment feel like deleting a memory?"),
+        h("li", null, "After you named the tape, did you think the old label was gone?"),
+        h("li", null, "After a bad guess about someone you lost, do you trust the rest?")),
+      h("h2", null, "One idea that isn't in the brief"),
+      h("p", null, h("strong", null, "Ask Maureen. "), "When a tape has no description, send her one question: \u201cWhat was this day?\u201d She answers out loud, and her recording becomes the description, in her own voice. She can listen back or delete it before anyone else hears it."),
+      h("h2", null, "What I'd work out with engineering"),
+      h("ul", null,
+        point("Keeping fixes when AI runs again.", "The prototype finds a moment by its tape and start time, and forgets on refresh. The real product needs a lasting ID for each moment, so a fix stays with it."),
+        point("Does the label agree?", "I marked by hand which guesses the tape's label supports. The real product needs a reliable way to check that."),
+        point("Two people, one moment.", "If Kate and Liam rename it at the same time, whose name shows? I'd keep both, and show the latest.")),
+      h("h2", null, "Time, and what's next"),
+      h("p", null, h("mark", null, "Hours to add before sending."), " I used AI tools throughout."),
+      h("p", null, "Next, I'd put Dad's tape in front of families and watch where they hesitate.")));
 }
 function parseHash() {
   try {
@@ -9658,7 +9545,7 @@ function App() {
     const title = displayTitle(tape, m, st);
     const wasInReel = isReelMoment(tape, m, reelCtx);
     const nextCount = reel.length - (wasInReel ? 1 : 0);
-    setMomentStates((s) => ({ ...s, [`${tape.id}|${m.at}`]: { ...s[`${tape.id}|${m.at}`] || {}, status: "hidden", hiddenBy: actor } }));
+    setMomentStates((s) => ({ ...s, [`${tape.id}|${m.at}`]: { ...st || {}, before: st && st.status || null, status: "hidden", hiddenBy: actor } }));
     setToast({
       tapeId: tape.id,
       at: m.at,
@@ -9697,7 +9584,7 @@ function App() {
     if (toast.kind === "family") {
       setFamilyMoments((s) => ({ ...s, [toast.tapeId]: (s[toast.tapeId] || []).map((x) => x.id === toast.familyId ? { ...x, hidden: false, hiddenBy: null } : x) }));
     } else {
-      setMomentStates((s) => ({ ...s, [`${toast.tapeId}|${toast.at}`]: { ...s[`${toast.tapeId}|${toast.at}`] || {}, status: null, hiddenBy: null, share: null } }));
+      setMomentStates((s) => ({ ...s, [`${toast.tapeId}|${toast.at}`]: { ...s[`${toast.tapeId}|${toast.at}`] || {}, status: (s[`${toast.tapeId}|${toast.at}`] || {}).before || null, before: null, hiddenBy: null } }));
     }
     announce(`Shown again everywhere: ${toast.title}.`);
     setToast(null);
