@@ -6,7 +6,7 @@ export type Suggestion = {
   id: string;
   /** AI's own score, 0 to 1. Used to choose the state, never shown as a number. */
   conf: number;
-  /** null when AI isn't sure enough to name it. */
+  /** null when naming it wrong could hurt. The card then asks instead. */
   title: string | null;
   where: string;
   /** What AI found on the tape. Shown when it can't name the day. */
@@ -37,16 +37,20 @@ const ACTIONS: Record<ActionId, { label: string; variant: Variant }> = {
 };
 
 /* To add a state: add it to CardStatus, then add one entry here. */
-const VIEWS: Record<CardStatus, { credit: (r: Review, s: Suggestion) => string; actions: ActionId[]; border: string }> = {
-  suggested: { credit: () => "Picked by AI", actions: ["keep", "rename", "hide"], border: "border-dashed border-edge" },
-  low: { credit: () => "AI isn't sure what this day was.", actions: ["write", "hide"], border: "border-dashed border-edge" },
-  confirmed: { credit: (r) => `Picked by AI, kept by ${r.by}`, actions: ["rename", "hide", "undo"], border: "border-solid border-line" },
+const VIEWS: Record<CardStatus, { credit: (r: Review, s: Suggestion) => string; actions: (s: Suggestion) => ActionId[]; border: string }> = {
+  suggested: { credit: () => "Picked by AI", actions: () => ["keep", "rename", "hide"], border: "border-dashed border-edge" },
+  low: {
+    credit: (_, s) => (s.title ? "Picked by AI, might be wrong" : "AI isn't sure what this day was."),
+    actions: (s) => (s.title ? ["keep", "rename", "hide"] : ["write", "hide"]),
+    border: "border-dashed border-edge",
+  },
+  confirmed: { credit: (r) => `Picked by AI, kept by ${r.by}`, actions: () => ["rename", "hide", "undo"], border: "border-solid border-line" },
   changed: {
     credit: (r, s) => (s.title ? `Named by ${r.by}` : `Described by ${r.by}`),
-    actions: ["edit", "hide", "undo"],
+    actions: () => ["edit", "hide", "undo"],
     border: "border-solid border-line",
   },
-  hidden: { credit: (r) => `Hidden for everyone by ${r.by}`, actions: ["show"], border: "border-solid border-line" },
+  hidden: { credit: (r) => `Hidden for everyone by ${r.by}`, actions: () => ["show"], border: "border-solid border-line" },
 };
 
 const VARIANTS: Record<Variant, string> = {
@@ -77,13 +81,18 @@ type Props = {
   onReview: (review: Review, message: string) => void;
 };
 
+/** What the family decided wins. Otherwise it depends on how sure AI is. */
+export function statusOf(s: Suggestion, review: Review): CardStatus {
+  return review.status ?? (s.conf >= 0.8 && s.title ? "suggested" : "low");
+}
+
 export function SuggestionCard({ suggestion: s, review, actor, onReview }: Props) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState("");
   const cardRef = useRef<HTMLElement>(null);
   const mounted = useRef(false);
 
-  const status: CardStatus = review.status ?? (s.conf >= 0.8 && s.title ? "suggested" : "low");
+  const status = statusOf(s, review);
   const view = VIEWS[status];
   const credit = view.credit(review, s);
   const title = review.words ?? s.title ?? "What was this day?";
@@ -168,7 +177,7 @@ export function SuggestionCard({ suggestion: s, review, actor, onReview }: Props
           {status === "low" && s.evidence && <p className="mx-0 mt-2.5 mb-0 text-body text-ink">{s.evidence}</p>}
           {status === "changed" && s.title && <p className="mx-0 mt-2.5 mb-0 text-body text-ink">AI called it “{s.title}”.</p>}
           <div className="mt-4 flex flex-wrap gap-2">
-            {view.actions.map((id) => (
+            {view.actions(s).map((id) => (
               <CardButton key={id} variant={ACTIONS[id].variant} aria-label={`${ACTIONS[id].label}: ${title}`} onClick={run[id]}>
                 {ACTIONS[id].label}
               </CardButton>
