@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { ComponentProps, FormEvent } from "react";
+import type { ComponentProps, FormEvent, ReactNode } from "react";
 
 /** One moment AI picked. Never changed by anything the family does. */
 export type Suggestion = {
@@ -37,13 +37,19 @@ const ACTIONS: Record<ActionId, { label: string; variant: Variant }> = {
   undo: { label: "Undo", variant: "text" },
 };
 
-/* To add a state: add it to CardStatus, then add one entry here. */
-const VIEWS: Record<CardStatus, { credit: (by?: string) => string; actions: ActionId[] }> = {
-  suggested: { credit: () => "Picked by AI", actions: ["keep", "rename", "hide"] },
-  low: { credit: () => "Picked by AI, might be wrong", actions: ["keep", "rename", "hide"] },
-  confirmed: { credit: (by) => `Picked by AI, kept by ${by}`, actions: ["rename", "hide", "undo"] },
-  changed: { credit: (by) => `Named by ${by}`, actions: ["rename", "hide", "undo"] },
-  hidden: { credit: (by) => `Hidden for everyone by ${by}`, actions: ["show"] },
+/* 16 by 16 line drawings. */
+const CHECK = <path d="M3.5 8.5l3 3 6-7" />;
+const PENCIL = <path d="M3 13l.7-2.9 7-7 2.2 2.2-7 7z" />;
+const EYE_OFF = <path d="M2 8s2.2-4 6-4 6 4 6 4-2.2 4-6 4-6-4-6-4zM3 13L13 3" />;
+
+/* To add a state: add it to CardStatus, then add one entry here.
+   The mark is an outline while it is AI's word, and solid once the family decides. */
+const VIEWS: Record<CardStatus, { credit: (by?: string) => string; mark: ReactNode; actions: ActionId[] }> = {
+  suggested: { credit: () => "Picked by AI", mark: "AI", actions: ["keep", "rename", "hide"] },
+  low: { credit: () => "Picked by AI, might be wrong", mark: "?", actions: ["keep", "rename", "hide"] },
+  confirmed: { credit: (by) => `Picked by AI, kept by ${by}`, mark: CHECK, actions: ["rename", "hide", "undo"] },
+  changed: { credit: (by) => `Named by ${by}`, mark: PENCIL, actions: ["rename", "hide", "undo"] },
+  hidden: { credit: (by) => `Hidden for everyone by ${by}`, mark: EYE_OFF, actions: ["show"] },
 };
 
 const VARIANTS: Record<Variant, string> = {
@@ -61,6 +67,23 @@ function CardButton({ variant, ...props }: { variant: Variant } & ComponentProps
       {...props}
       className={`inline-flex min-h-tap cursor-pointer items-center justify-center rounded-control border border-solid py-2 font-sans text-body font-medium transition-colors duration-180 ease-settle disabled:cursor-default disabled:opacity-45 motion-reduce:transition-none ${FOCUS} ${VARIANTS[variant]}`}
     />
+  );
+}
+
+function Mark({ family, children }: { family: boolean; children: ReactNode }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`inline-flex h-6 min-w-6 flex-none items-center justify-center rounded-chip border border-solid px-1 text-caption leading-none font-semibold ${family ? "border-ink bg-ink text-on-ink" : "border-edge bg-paper text-ink"}`}
+    >
+      {typeof children === "string" ? (
+        children
+      ) : (
+        <svg viewBox="0 0 16 16" className="block size-3.5 fill-none stroke-current stroke-2" strokeLinecap="round" strokeLinejoin="round">
+          {children}
+        </svg>
+      )}
+    </span>
   );
 }
 
@@ -137,8 +160,11 @@ export function SuggestionCard({ suggestion: s, review, actor, onReview }: Props
         </div>
         <div className="min-w-0 flex-1">
           <h2 className={`m-0 text-lead leading-snug font-medium tracking-normal break-words ${review.words ? "font-family-words" : "font-sans"}`}>{title}</h2>
-          <p className="mx-0 mt-0.5 mb-0 text-caption text-text-2">{credit}</p>
-          <p className="mx-0 mt-0.5 mb-0 text-caption text-text-2">
+          <p className="mx-0 mt-1.5 mb-0 flex items-start gap-2 text-caption font-medium text-ink">
+            <Mark family={review.status !== undefined}>{view.mark}</Mark>
+            <span className="min-w-0 pt-0.5">{credit}</span>
+          </p>
+          <p className="mx-0 mt-1.5 mb-0 text-caption text-text-2">
             {status === "changed" && s.title ? `AI called it “${s.title}”` : `${s.tape} · ${s.seconds} seconds`}
           </p>
         </div>
