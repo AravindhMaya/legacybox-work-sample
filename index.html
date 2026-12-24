@@ -4416,11 +4416,10 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
   @media (max-width:640px){ .deliv-detail .state-table td + td{ margin-top:8px; } }
   .deliv-detail.notes-page > h2:not(:first-child){ margin-top:64px; }
   .deliv-detail.notes-page h2{ font-size:28px; margin-bottom:16px; }
-  .notes-page h3{ margin:0 0 10px; color:var(--ink); font-size:18px; font-weight:650; }
   .notes-page .state-table{ margin:16px 0 0; }
   .notes-page .state-table td:first-child{ white-space:normal; }
   .notes-page strong{ color:var(--ink); font-weight:650; }
-  .notes-open{ display:grid; grid-template-columns:1fr 1fr; gap:32px; }
+  .notes-page .notes-asks{ list-style:disc; padding-left:22px; }
   .notes-page figure{ margin:0; }
   .notes-page img{ display:block; width:100%; height:auto; }
   .notes-reasons{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; margin:0 0 24px; font-size:16px; line-height:1.45; }
@@ -4457,7 +4456,7 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
   .notes-checks .is-open::before{ content:"\25CB"; }
   @media (max-width:640px){
     .notes-reasons{ grid-template-columns:1fr 1fr; }
-    .notes-pair, .notes-open, .notes-examples li{ grid-template-columns:1fr; }
+    .notes-pair, .notes-examples li{ grid-template-columns:1fr; }
     .notes-pair{ padding:14px; }
     .notes-examples li{ gap:14px; }
     .deliv-detail.notes-page > h2:not(:first-child){ margin-top:52px; }
@@ -9564,29 +9563,26 @@ function NotesDeliverable() {
         point("Card:", "type check, lint and 14 tests pass, including keyboard use."),
         point("Pages:", "laptop, iPad and phone widths, with an accessibility check."),
         h("li", { className: "is-open" }, h("strong", null, "Not done yet: "), "trying it with a real screen reader.")),
-      h("h2", null, "What's still open"),
-      h("div", { className: "notes-open" },
-        h("div", null,
-          h("h3", null, "What I'd learn from five families"),
-          h("ul", null,
-            h("li", null, "After a bad guess about someone you lost, do you trust the rest?"),
-            h("li", null, "Is a blank description kind, or does it look broken?"),
-            h("li", null, "After you named the tape, did you think the old label was gone?"),
-            h("li", null, "Does hiding a moment feel like deleting a memory?"))),
-        h("div", null,
-          h("h3", null, "What I'd work out with engineering"),
-          h("ul", null,
-            point("Keeping fixes when AI runs again.", "A moment is found by its tape and start time, and forgotten on refresh. It needs a lasting ID."),
-            point("Checking the label.", "I marked by hand which guesses it supports."),
-            point("Two people, one moment.", "If Kate and Liam both rename it, I'd keep both names and show the latest.")))),
+      h("h2", null, "What I'd ask five families"),
+      h("ul", { className: "notes-asks" },
+        h("li", null, "After a bad guess about someone you lost, do you trust the rest?"),
+        h("li", null, "Is a blank description kind, or does it look broken?"),
+        h("li", null, "After you named the tape, did you think the old label was gone?"),
+        h("li", null, "Does hiding a moment feel like deleting a memory?")),
+      h("h2", null, "What I'd solve with engineering"),
+      h("ul", null,
+        point("Kate's fix has to last.", "If AI scans a tape again and the times shift, Kate's name should stay on the right moment. Each moment needs a permanent ID."),
+        point("Does the guess fit the label?", "I matched these by hand. The real product needs to do it automatically."),
+        point("Two people, one moment.", "If Kate and Liam both rename it, I'd keep both names and show the latest.")),
       h("h2", null, "My idea: Maureen tells it out loud"),
-      h("p", null, "When a tape has no description, ask her one question: \u201cWhat was this day?\u201d Her spoken answer becomes the description, once she says it's ready to share."),
+      h("p", null, "When a tape has no description, ask Maureen one question: \u201cWhat was this day?\u201d Talking is easier than typing, and Maureen may remember what no one else does. The spoken answer becomes the description, once Maureen says it's ready to share."),
       h("h2", null, "Scope and time"),
       h("ul", null,
         point("Web, not iPhone.", "Maureen is on an iPad and Liam is on a phone. One link works for both."),
         point("Most detail:", "Dad's tape, the year on XMAS 94, and the card, because that's where a mistake hurts or gets fixed."),
         point("Less detail:", "the tape AI is still working on and the one where it found nothing. Both say so plainly. The pictures are samples."),
-        h("li", null, h("strong", null, "Time: "), h("mark", null, "hours to add before sending"), ", with AI tools throughout."))));
+        h("li", null, h("strong", null, "Time: "), "about 6 hours, with AI tools throughout. The limit was 4, so I went over by about 2. The extra went into checking the work against the brief and fixing what was wrong, mostly in the motion, the card and these notes."),
+        point("Next:", "put Dad's tape in front of families and watch where they hesitate."))));
 }
 function parseHash() {
   try {
