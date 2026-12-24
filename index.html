@@ -4616,6 +4616,29 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
     background:var(--surface);
   }
   .card-sample{ margin:16px 0 0; font-size:14.5px; color:var(--secondary); }
+  .card-lines{
+    list-style:none; margin:14px 0 32px; padding:0; max-width:760px;
+    border:1px solid var(--line-soft); border-radius:14px;
+  }
+  .card-lines li{
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);
+    gap:8px 28px; align-items:center; padding:16px 20px;
+  }
+  .card-lines li + li{ border-top:1px solid var(--line-soft); }
+  .card-lines p{ margin:0; font-size:15.5px; line-height:1.5; color:var(--secondary-strong); }
+  .card-lines strong{ display:block; color:var(--ink); font-weight:650; }
+  .line-title{ font-size:18px; font-weight:500; color:var(--ink); }
+  .line-credit{ display:flex; align-items:center; gap:8px; font-size:14px; font-weight:500; color:var(--ink); }
+  .line-mark{
+    min-width:24px; height:24px; display:inline-flex; align-items:center; justify-content:center;
+    border:1px solid var(--dash); border-radius:6px; font-weight:600;
+  }
+  .line-detail{ font-size:14px; color:var(--secondary); }
+  .line-buttons{ display:flex; gap:8px; font-size:16px; font-weight:500; }
+  .line-buttons > *{ padding:7px 14px; border:1px solid transparent; border-radius:10px; font-style:normal; font-weight:500; color:var(--secondary); }
+  .line-buttons b{ background:var(--ink); color:var(--on-ink); }
+  .line-buttons i{ border-color:var(--line); color:var(--ink); }
+  @media (max-width:640px){ .card-lines li{ grid-template-columns:minmax(0,1fr); padding:16px; } }
   .card-notes{ max-width:640px; }
   .card-notes p{ margin:0 0 14px; font-size:17px; line-height:1.55; color:var(--secondary-strong); }
   .card-notes strong{ color:var(--ink); font-weight:650; }
@@ -4888,6 +4911,9 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
 .mx-0 {
   margin-inline: 0px !important;
 }
+.-my-1 {
+  margin-block: calc(var(--spacing, 0.25rem) * -1) !important;
+}
 .mt-1\.5 {
   margin-top: calc(var(--spacing, 0.25rem) * 1.5) !important;
 }
@@ -4896,6 +4922,9 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
 }
 .mt-4 {
   margin-top: calc(var(--spacing, 0.25rem) * 4) !important;
+}
+.mr-1\.5 {
+  margin-right: calc(var(--spacing, 0.25rem) * 1.5) !important;
 }
 .mb-0 {
   margin-bottom: 0px !important;
@@ -4931,9 +4960,9 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
   width: calc(var(--spacing, 0.25rem) * 3.5) !important;
   height: calc(var(--spacing, 0.25rem) * 3.5) !important;
 }
-.size-7 {
-  width: calc(var(--spacing, 0.25rem) * 7) !important;
-  height: calc(var(--spacing, 0.25rem) * 7) !important;
+.size-6 {
+  width: calc(var(--spacing, 0.25rem) * 6) !important;
+  height: calc(var(--spacing, 0.25rem) * 6) !important;
 }
 .size-full {
   width: 100% !important;
@@ -5207,6 +5236,15 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
   background-color: var(--surface-2) !important;
 }
 .aria-checked\:text-ink[aria-checked="true"] {
+  color: var(--ink) !important;
+}
+.aria-pressed\:border-edge[aria-pressed="true"] {
+  border-color: var(--edge) !important;
+}
+.aria-pressed\:bg-surface-2[aria-pressed="true"] {
+  background-color: var(--surface-2) !important;
+}
+.aria-pressed\:text-ink[aria-pressed="true"] {
   color: var(--ink) !important;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -5921,7 +5959,7 @@ function Reel({ person, reel, familyTitles = {}, exit, openTape, onHide, onHideF
   const item = finished ? null : reel[idx];
   const familyTitle = item ? familyTitles[item.tape.id] : null;
   const tapeTitle = familyTitle || (item ? item.tape.label : "");
-  const provenance = !item ? null : item.family ? `Added by ${item.by || "Kate"}` : item.by ? item.named ? `Named by ${item.by}` : `${item.by} said this is right` : "Picked by the AI";
+  const provenance = !item ? null : item.family ? `Added by ${item.by || "Kate"}` : item.by ? item.named ? `Named by ${item.by}` : `Picked by the AI, kept by ${item.by}` : "Picked by the AI";
   const holdSecs = item ? Math.max(6, Math.min(10, item.dur / 4)) : 8;
   const auto = !!item && !reduced && !paused && !held;
 
@@ -5972,7 +6010,7 @@ function Reel({ person, reel, familyTitles = {}, exit, openTape, onHide, onHideF
         reel.length === 0 ? "No moments ready yet." : "That's everything."),
       e("p", { className: "quiet-line", style: { marginTop: 10 } },
         reel.length === 0
-          ? "When family says a moment is right and turns on “Show in Start watching”, it plays here."
+          ? "When family keeps a moment and turns on “Show in Start watching”, it plays here."
           : `${reel.length} moment${reel.length === 1 ? "" : "s"}. Nothing unsure played.`),
       e("div", { className: "actions" },
         reel.length > 0 && e(Button, {
@@ -6418,7 +6456,7 @@ function ShareSwitch({ title, on, onToggle, sub, disabled }) {
     disabled: !!disabled,
     className: "share-switch",
     title: explain,
-    "aria-label": `Show “${title}” in Start watching. ${explain}${disabled ? " Say this moment is right first." : ""}`,
+    "aria-label": `Show “${title}” in Start watching. ${explain}${disabled ? " Keep this moment first." : ""}`,
     onClick: onToggle
   }, h("span", {
     className: "switch-track",
@@ -6644,13 +6682,13 @@ function MomentRow({ tape, m, state, onAction, playMoment, current, person, defa
   const at = fmt(toSec(m.at));
   const close = () => { setOpen(false); setFixing(false); };
   const meta = confirmed
-      ? `${familyNamed ? `Named by ${by} ✓` : `${by} said this is right ✓`}`
+      ? `${familyNamed ? `Named by ${by} ✓` : `Picked by the AI, kept by ${by} ✓`}`
       : later
         ? `Left for later${state.by ? ` by ${state.by}` : ""}`
         : aiPickProvenance(m);
   const info = confirmed
       ? h(SheetInfo, null,
-          familyNamed ? `Named by ${by}.` : `${by} said this is right.`)
+          familyNamed ? `Named by ${by}.` : `Picked by the AI, kept by ${by}.`)
       : later
         ? h(SheetInfo, null,
             "The AI picked this moment. It is left for later.")
@@ -6673,10 +6711,10 @@ function MomentRow({ tape, m, state, onAction, playMoment, current, person, defa
     });
     close();
     announce(withheld && tape.id !== "dad"
-      ? `Saved as right by ${actor}. Its title now shows: “${m.title}”. ${defaultShare ? "It shows in Start watching; use the moment's More actions to change that." : "It does not show in Start watching yet; use the moment's More actions to add it."}`
+      ? `Kept by ${actor}. Its title now shows: “${m.title}”. ${defaultShare ? "It shows in Start watching; use the moment's More actions to change that." : "It does not show in Start watching yet; use the moment's More actions to add it."}`
       : defaultShare
-        ? "Saved as right. It shows in Start watching; use the moment's More actions to change that."
-        : "Saved as right. It does not show in Start watching yet; use the moment's More actions to add it.");
+        ? "Kept. It shows in Start watching; use the moment's More actions to change that."
+        : "Kept. It does not show in Start watching yet; use the moment's More actions to add it.");
   };
   const sheet = open && h(MomentSheet, {
     label: `Moment actions: ${title}`,
@@ -6686,7 +6724,7 @@ function MomentRow({ tape, m, state, onAction, playMoment, current, person, defa
     thumb: { src: frameSrc(tape.id), pos: thumbPos(toSec(m.at), tape.id) },
     info,
     primary: !confirmed
-        ? { label: "This is right", icon: "check", onClick: sayRight }
+        ? { label: "Keep", icon: "check", onClick: sayRight }
         : null,
     actions: [
       h(SheetAction, {
@@ -6719,8 +6757,8 @@ function MomentRow({ tape, m, state, onAction, playMoment, current, person, defa
       }),
       confirmed && h(SheetAction, {
         key: "undo", icon: "undo",
-        label: "Undo confirmation", sub: "Back to an AI suggestion, out of Start watching",
-        ariaLabel: `Undo confirmation of moment: ${title}`,
+        label: "Undo Keep", sub: "Back to an AI suggestion, out of Start watching",
+        ariaLabel: `Undo Keep for moment: ${title}`,
         onClick: () => {
           onAction({ status: null, title: null, named: false, by: null, share: null });
           close();
@@ -6732,7 +6770,7 @@ function MomentRow({ tape, m, state, onAction, playMoment, current, person, defa
       title,
       on: confirmed && state.share === true,
       disabled: !confirmed,
-      sub: confirmed ? "Plays in the family reel for everyone" : "Tap This is right first",
+      sub: confirmed ? "Plays in the family reel for everyone" : "Tap Keep first",
       onToggle: () => {
         onAction({ share: state.share !== true });
         announce(state.share === true ? "Taken out of Start watching. It is still on this tape." : "Now showing in Start watching. It plays in the family reel.");
@@ -8241,7 +8279,7 @@ function TapeDetail(props) {
        until then. Only an explicit answer marks it answered. */
     const asking = askWhilePlaying(tape, m, st) && !answeredMoments[key];
     setAskKey(asking ? key : null);
-    const prov = st && st.status === "confirmed" ? st.named ? `Named by ${st.by || "Kate"}` : `${st.by || "Kate"} said this is right` : aiPickProvenance(m);
+    const prov = st && st.status === "confirmed" ? st.named ? `Named by ${st.by || "Kate"}` : `Picked by the AI, kept by ${st.by || "Kate"}` : aiPickProvenance(m);
     announce(`Watching ${title || m.title}. ${prov}.${asking ? " Is this worth keeping?" : ""}`);
     showPlayer();
   };
@@ -8358,7 +8396,7 @@ function TapeDetail(props) {
     if (player.momentAt) {
       const st = momentStates[`${tape.id}|${player.momentAt}`];
       if (st && st.status === "confirmed") {
-        return st.named ? `Named by ${st.by || "Kate"}` : `${st.by || "Kate"} said this is right`;
+        return st.named ? `Named by ${st.by || "Kate"}` : `Picked by the AI, kept by ${st.by || "Kate"}`;
       }
       const pm = tape.moments.find((m) => m.at === player.momentAt);
       return pm ? aiPickProvenance(pm) : "Picked by the AI";
@@ -8469,7 +8507,7 @@ function TapeDetail(props) {
       title: askState && askState.title ? askState.title : tape.id === "dad" ? `A moment at ${fmt(toSec(m.at))}` : null
     });
     answerAsk();
-    announce(!momentTitleEarned(m) && tape.id !== "dad" ? `Kept. Saved as right by ${actor}. Its title now shows: “${m.title}”. ${askShare ? "It shows in Start watching; turn “Show in Start watching” off to take it out." : "It does not show in Start watching yet; turn “Show in Start watching” on when ready."}` : tape.id === "dad" ? `Kept. Saved as right by ${actor}, still titled by time until family names it. It does not show in Start watching yet; turn “Show in Start watching” on when ready.` : askShare ? `Kept. Saved as right by ${actor}. It shows in Start watching; turn “Show in Start watching” off to take it out.` : `Kept. Saved as right by ${actor}. It does not show in Start watching yet; turn “Show in Start watching” on when ready.`);
+    announce(!momentTitleEarned(m) && tape.id !== "dad" ? `Kept by ${actor}. Its title now shows: “${m.title}”. ${askShare ? "It shows in Start watching; turn “Show in Start watching” off to take it out." : "It does not show in Start watching yet; turn “Show in Start watching” on when ready."}` : tape.id === "dad" ? `Kept by ${actor}, still titled by time until family names it. It does not show in Start watching yet; turn “Show in Start watching” on when ready.` : askShare ? `Kept by ${actor}. It shows in Start watching; turn “Show in Start watching” off to take it out.` : `Kept by ${actor}. It does not show in Start watching yet; turn “Show in Start watching” on when ready.`);
   };
   const hideAsk = () => {
     const m = playerMoment;
@@ -9479,13 +9517,14 @@ const CHECK = React.createElement("path", { d: "M3.5 8.5l3 3 6-7" });
 const PENCIL = React.createElement("path", { d: "M3 13l.7-2.9 7-7 2.2 2.2-7 7z" });
 const EYE_OFF = React.createElement("path", { d: "M2 8s2.2-4 6-4 6 4 6 4-2.2 4-6 4-6-4-6-4zM3 13L13 3" });
 /* To add a state: add it to CardStatus, then add one entry here.
+   When the family has acted, the person comes right after the credit.
    The mark is an outline while it is AI's word, and solid once the family decides. */
 const VIEWS = {
-    suggested: { credit: () => "Picked by the AI", mark: "AI", actions: ["keep", "rename", "hide"] },
-    low: { credit: () => "Picked by the AI · Might be wrong", mark: "?", actions: ["keep", "rename", "hide"] },
-    confirmed: { credit: (by) => `Picked by the AI, kept by ${by?.name}`, mark: CHECK, actions: ["rename", "hide", "undo"] },
-    changed: { credit: (by) => `Named by ${by?.name}`, mark: PENCIL, actions: ["rename", "hide", "undo"] },
-    hidden: { credit: (by) => `Hidden for everyone by ${by?.name}`, mark: EYE_OFF, actions: ["show"] },
+    suggested: { credit: "Picked by the AI", mark: "AI", actions: ["keep", "rename", "hide"] },
+    low: { credit: "Picked by the AI · Might be wrong", mark: "?", actions: ["keep", "rename", "hide"] },
+    confirmed: { credit: "Picked by the AI, kept by", mark: CHECK, actions: ["rename", "hide", "undo"] },
+    changed: { credit: "Named by", mark: PENCIL, actions: ["rename", "hide", "undo"] },
+    hidden: { credit: "Hidden for everyone by", mark: EYE_OFF, actions: ["show"] },
 };
 const VARIANTS = {
     solid: "border-ink bg-ink px-3.5 text-on-ink enabled:hover:bg-ink-hover",
@@ -9503,14 +9542,14 @@ function Mark({ family, children }) {
 function statusOf(suggestion, review) {
     return review.status ?? (suggestion.conf >= 0.8 ? "suggested" : "low");
 }
-function SuggestionCard({ suggestion: s, review, actor, onReview }) {
+function SuggestionCard({ suggestion: s, review, actor, personAs = "name", onReview }) {
     const [editing, setEditing] = useState(false);
     const [draft, setDraft] = useState("");
     const cardRef = useRef(null);
     const status = statusOf(s, review);
     const before = useRef({ status, editing });
     const view = VIEWS[status];
-    const credit = view.credit(review.by);
+    const credit = review.by ? `${view.credit} ${review.by.name}` : view.credit;
     const title = review.words ?? s.title ?? `A moment at ${s.at}`;
     const fieldId = `card-${s.id}`;
     /* After an action the pressed button is gone, so focus moves to the card. */
@@ -9551,10 +9590,10 @@ function SuggestionCard({ suggestion: s, review, actor, onReview }) {
                 React.createElement("h2", { className: `m-0 text-lead leading-snug font-medium tracking-normal break-words ${review.words ? "font-family-words" : "font-sans"}` }, title),
                 React.createElement("p", { className: "mx-0 mt-1.5 mb-0 flex items-start gap-2 text-caption font-medium text-ink" },
                     React.createElement(Mark, { family: review.status !== undefined }, view.mark),
-                    React.createElement("span", { className: "min-w-0 pt-0.5" }, review.by ? (React.createElement(React.Fragment, null,
-                        credit.replace(review.by.name, ""),
-                        React.createElement("img", { src: review.by.avatar, alt: "", "aria-hidden": "true", className: "inline-block size-7 rounded-full object-cover align-middle" }),
-                        React.createElement("span", { className: "sr-only" }, review.by.name))) : (credit))),
+                    React.createElement("span", { className: "min-w-0 pt-0.5" }, review.by && personAs === "picture" ? (React.createElement(React.Fragment, null,
+                        view.credit,
+                        " ",
+                        React.createElement("img", { src: review.by.avatar, alt: review.by.name, className: "-my-1 inline-block size-6 rounded-full object-cover align-middle" }))) : (credit))),
                 React.createElement("p", { className: "mx-0 mt-1.5 mb-0 text-caption text-text-2" }, status === "changed" && s.title ? `AI called it “${s.title}”` : `${s.tape} · ${s.seconds} seconds`))),
         editing ? (React.createElement("form", { className: "mt-4", onSubmit: save },
             React.createElement("label", { htmlFor: fieldId, className: "mb-1.5 block text-caption font-medium text-text-2" }, "New name"),
@@ -9596,10 +9635,11 @@ const STATES = [
     },
     { id: "hidden", label: "Hidden", examples: [{ suggestion: sandcastle, review: { status: "hidden", by: KATE, before: {} } }] },
 ];
+const CHOICE = "min-h-11 cursor-pointer rounded-control border border-solid border-line bg-paper px-2.5 py-2 font-sans text-caption font-medium text-text-2 hover:bg-surface-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-text-2";
 /** One card that remembers what the family did to it. */
-function LiveCard({ suggestion, start, onChange }) {
+function LiveCard({ suggestion, start, personAs, onChange }) {
     const [review, setReview] = useState(start);
-    return (React.createElement(SuggestionCard, { suggestion: suggestion, review: review, actor: KATE, onReview: (next, message) => {
+    return (React.createElement(SuggestionCard, { suggestion: suggestion, review: review, actor: KATE, personAs: personAs, onReview: (next, message) => {
             setReview(next);
             onChange(statusOf(suggestion, next), message);
         } }));
@@ -9608,6 +9648,7 @@ function LiveCard({ suggestion, start, onChange }) {
 function CardDemo({ announce }) {
     const [picked, setPicked] = useState(STATES[0]);
     const [current, setCurrent] = useState("suggested");
+    const [personAs, setPersonAs] = useState("name");
     const [round, setRound] = useState(0);
     const buttons = useRef([]);
     const pick = (index) => {
@@ -9628,13 +9669,16 @@ function CardDemo({ announce }) {
     return (React.createElement("div", null,
         React.createElement("div", { role: "radiogroup", "aria-label": "Card state", className: "mb-5 flex flex-wrap gap-1.5" }, STATES.map((state, index) => (React.createElement("button", { key: state.id, type: "button", role: "radio", "aria-checked": current === state.id, tabIndex: current === state.id ? 0 : -1, ref: (el) => {
                 buttons.current[index] = el;
-            }, onClick: () => pick(index), onKeyDown: (event) => onKeyDown(event, index), className: "min-h-11 cursor-pointer rounded-control border border-solid border-line bg-paper px-2.5 py-2 font-sans text-caption font-medium text-text-2 hover:bg-surface-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-text-2 aria-checked:border-edge aria-checked:bg-surface-2 aria-checked:text-ink" }, state.label)))),
-        React.createElement("div", { className: "flex max-w-120 flex-col gap-4" }, picked.examples.map(({ suggestion, review }) => (React.createElement(LiveCard, { key: `${round}-${suggestion.id}`, suggestion: suggestion, start: review, onChange: (status, message) => {
+            }, onClick: () => pick(index), onKeyDown: (event) => onKeyDown(event, index), className: `${CHOICE} aria-checked:border-edge aria-checked:bg-surface-2 aria-checked:text-ink` }, state.label)))),
+        React.createElement("div", { className: "flex max-w-120 flex-col gap-4" }, picked.examples.map(({ suggestion, review }) => (React.createElement(LiveCard, { key: `${round}-${suggestion.id}`, suggestion: suggestion, start: review, personAs: personAs, onChange: (status, message) => {
                 /* With two cards on show, one change does not move the switch. */
                 if (picked.examples.length === 1)
                     setCurrent(status);
                 announce(message);
-            } }))))));
+            } })))),
+        current !== "suggested" && current !== "low" && (React.createElement("div", { role: "group", "aria-label": "Show the person as", className: "mt-4 flex flex-wrap items-center gap-1.5" },
+            React.createElement("span", { "aria-hidden": "true", className: "mr-1.5 text-caption font-medium text-text-2" }, "Show the person as"),
+            ["name", "picture"].map((option) => (React.createElement("button", { key: option, type: "button", "aria-pressed": personAs === option, onClick: () => setPersonAs(option), className: `${CHOICE} aria-pressed:border-edge aria-pressed:bg-surface-2 aria-pressed:text-ink` }, option === "name" ? "Name" : "Picture")))))));
 }
   return { CardDemo, SuggestionCard };
 })();
@@ -9647,11 +9691,22 @@ function CardDeliverable({ announce }) {
       "Pick a state, or use the card's own buttons."),
     h("div", { className: "card-demo" }, h(CardDemo, { announce: announce }),
       h("p", { className: "card-sample" }, "Pictures are samples, not frames from the tapes.")),
+    h("h2", { className: "serif glance-h" }, "Four lines, always in the same order"),
+    h("ol", { className: "card-lines" }, [
+      ["Title", h("span", { className: "line-title" }, "Building the sandcastle"),
+        "What the moment is. It comes from AI or the family. When a wrong name could hurt, it's a time."],
+      ["Credit", h("span", { className: "line-credit" }, h("span", { className: "line-mark" }, "AI"), "Picked by the AI"),
+        "Who said it, and how sure AI is. It changes with the state."],
+      ["Detail", h("span", { className: "line-detail" }, "BEACH · 40 seconds"),
+        "Which tape and how long. After a rename, it's what AI called it."],
+      ["Buttons", h("span", { className: "line-buttons" }, h("b", null, "Keep"), h("i", null, "Rename"), h("span", null, "Hide")),
+        "What the family can do. They change with the state."]
+    ].map(function (l) {
+      return h("li", { key: l[0] },
+        h("div", { className: "line-look", "aria-hidden": "true" }, l[1]),
+        h("p", null, h("strong", null, l[0]), l[2]));
+    })),
     h("div", { className: "card-notes" },
-      h("p", null, h("strong", null, "AI's suggestion is never edited. "),
-        "The family's change sits on top, and Undo brings AI's version back."),
-      h("p", null, h("strong", null, "Words say where it came from. "),
-        "Color and icons only repeat it."),
       h("p", null, h("strong", null, "On Dad's tape, the card shows a time. "),
         "AI isn't sure what the day was, and a wrong name there could hurt."),
       h("p", null, h("strong", null, "It works without a mouse. "),
