@@ -11,7 +11,7 @@ npx tsc -p tsconfig.site.json --outDir "$OUT/js"
   echo '  const { useEffect, useRef, useState } = React;'
   printf '  const library = %s;\n' "$(cat src/library-excerpt.json)"
   echo '  const PICTURES = window.__FRAMES;'
-  for f in SuggestionCard examples CardDemo; do
+  for f in avatars SuggestionCard examples CardDemo; do
     sed -E '/^import /d; s/^export (const|function)/\1/; /^export \{/d' "$OUT/js/$f.js"
   done
   echo '  return { CardDemo, SuggestionCard };'

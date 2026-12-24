@@ -40,9 +40,9 @@ describe("the five states", () => {
 
   it("says in words who picked it and how sure AI is", async () => {
     render(<Page />);
-    expect(card().textContent).toContain("Picked by AI");
+    expect(card().textContent).toContain("Picked by the AI");
     await show("Low confidence");
-    expect(card(0).textContent).toContain("Picked by AI, might be wrong");
+    expect(card(0).textContent).toContain("Picked by the AI · Might be wrong");
     expect(card(0).textContent).toContain("A dog crosses the room");
   });
 
@@ -69,13 +69,13 @@ describe("with the keyboard only", () => {
   it("keeps, hides, shows again and undoes, saying each one aloud", async () => {
     render(<Page />);
     await press(/^Keep/);
-    expect(card().textContent).toContain("Picked by AI, kept by Kate");
+    expect(card().textContent).toContain("Picked by the AI, kept by Kate");
     expect(said()).toBe("Kept by Kate.");
     expect(document.activeElement).toBe(card());
     await press(/^Hide/);
     expect(card().textContent).toContain("Hidden for everyone by Kate");
     await press(/^Show again/);
-    expect(card().textContent).toContain("Picked by AI, kept by Kate");
+    expect(card().textContent).toContain("Picked by the AI, kept by Kate");
     await press(/^Undo/);
     expect(card().textContent).not.toContain("Kate");
     expect(said()).toBe("Undone. Back to AI's suggestion.");

@@ -46,9 +46,9 @@ const EYE_OFF = <path d="M2 8s2.2-4 6-4 6 4 6 4-2.2 4-6 4-6-4-6-4zM3 13L13 3" />
 /* To add a state: add it to CardStatus, then add one entry here.
    The mark is an outline while it is AI's word, and solid once the family decides. */
 const VIEWS: Record<CardStatus, { credit: (by?: Person) => string; mark: ReactNode; actions: ActionId[] }> = {
-  suggested: { credit: () => "Picked by AI", mark: "AI", actions: ["keep", "rename", "hide"] },
-  low: { credit: () => "Picked by AI, might be wrong", mark: "?", actions: ["keep", "rename", "hide"] },
-  confirmed: { credit: (by) => `Picked by AI, kept by ${by?.name}`, mark: CHECK, actions: ["rename", "hide", "undo"] },
+  suggested: { credit: () => "Picked by the AI", mark: "AI", actions: ["keep", "rename", "hide"] },
+  low: { credit: () => "Picked by the AI · Might be wrong", mark: "?", actions: ["keep", "rename", "hide"] },
+  confirmed: { credit: (by) => `Picked by the AI, kept by ${by?.name}`, mark: CHECK, actions: ["rename", "hide", "undo"] },
   changed: { credit: (by) => `Named by ${by?.name}`, mark: PENCIL, actions: ["rename", "hide", "undo"] },
   hidden: { credit: (by) => `Hidden for everyone by ${by?.name}`, mark: EYE_OFF, actions: ["show"] },
 };
@@ -144,10 +144,10 @@ export function SuggestionCard({ suggestion: s, review, actor, onReview }: Props
       ref={cardRef}
       tabIndex={-1}
       aria-label={`${title}. ${credit}`}
-      className={`box-border w-full rounded-card border bg-paper p-4 font-sans text-ink ${status === "low" ? "border-dashed border-edge" : "border-solid border-line"} ${FOCUS}`}
+      className={`@container box-border w-full rounded-card border bg-paper p-4 font-sans text-ink ${status === "low" ? "border-dashed border-edge" : "border-solid border-line"} ${FOCUS}`}
     >
       <div className="flex items-start gap-3.5">
-        <div className="relative aspect-video w-30 flex-none overflow-hidden rounded-control bg-surface">
+        <div className="relative aspect-video w-30 flex-none @max-sm:w-22 overflow-hidden rounded-control bg-surface">
           <img
             src={s.picture.src}
             alt=""

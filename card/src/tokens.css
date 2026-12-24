@@ -1,8 +1,8 @@
 :root{
   /* colour */
-  --paper:#ffffff; --page:#f3f5f6; --surface:#f6f8f9; --surface-2:#ebeff1; --surface-3:#dde3e7;
-  --ink:#20262c; --ink-hover:#38424b; --on-ink:#ffffff; --text-2:#4a5763;
-  --line:#dde4e8; --edge:#7c8a96;
+  --paper:#ffffff; --page:#ffffff; --surface:#f2f5f8; --surface-2:#eaeef2; --surface-3:#d7e0e8;
+  --ink:#1d1d1f; --ink-hover:#000000; --on-ink:#ffffff; --text-2:#46596b;
+  --line:#d7e0e8; --edge:#7a8b99;
   --family:#7d4331; --family-tint:#f6ede8; --danger:#a3352a; --film:#1b1d20;
   /* type: one sans for the product and AI, one serif for the family's own words */
   --font:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
