@@ -1,4 +1,4 @@
-# What the AI found — Legacybox work sample
+# What the AI found: Legacybox work sample
 
 Product Designer work sample by Aravindh Nagarajan.
 
@@ -9,7 +9,7 @@ Thesis: The AI suggests. The family decides. The tape never changes.
 
 Kate, Maureen (78), and Liam share one library of 12 digitized tapes.
 Equal controls for everyone; person sets credit and text size, preview
-sets layout width. Unsure occasion guesses are withheld from everyone —
+sets layout width. Unsure occasion guesses are withheld from everyone:
 Ask AI shows evidence only. Start watching plays only family-safe moments.
 
 Frames are illustrative placeholders; production pulls frames from the
@@ -20,3 +20,6 @@ saved state syncing every fix to everyone.
 The suggestion card's source is in `card/` (React, TypeScript and Tailwind).
 Run `npm install`, then `npm run dev` inside that folder to see all five
 states.
+
+Final version: Flow, Motion, Coded card, and Notes in `index.html`; the
+suggestion card source, tests, and examples in `card/`.

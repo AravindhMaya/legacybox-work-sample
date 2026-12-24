@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { ComponentProps, FormEvent, ReactNode } from "react";
+import type { Person } from "./avatars";
 
 /** One moment AI picked. Never changed by anything the family does. */
 export type Suggestion = {
@@ -19,7 +20,7 @@ export type Suggestion = {
 /** What the family did. Sits on top of the suggestion. */
 export type Review = {
   status?: "confirmed" | "changed" | "hidden";
-  by?: string;
+  by?: Person;
   words?: string;
   /** The review to go back to when a hidden card is shown again. */
   before?: Review;
@@ -44,12 +45,12 @@ const EYE_OFF = <path d="M2 8s2.2-4 6-4 6 4 6 4-2.2 4-6 4-6-4-6-4zM3 13L13 3" />
 
 /* To add a state: add it to CardStatus, then add one entry here.
    The mark is an outline while it is AI's word, and solid once the family decides. */
-const VIEWS: Record<CardStatus, { credit: (by?: string) => string; mark: ReactNode; actions: ActionId[] }> = {
+const VIEWS: Record<CardStatus, { credit: (by?: Person) => string; mark: ReactNode; actions: ActionId[] }> = {
   suggested: { credit: () => "Picked by AI", mark: "AI", actions: ["keep", "rename", "hide"] },
   low: { credit: () => "Picked by AI, might be wrong", mark: "?", actions: ["keep", "rename", "hide"] },
-  confirmed: { credit: (by) => `Picked by AI, kept by ${by}`, mark: CHECK, actions: ["rename", "hide", "undo"] },
-  changed: { credit: (by) => `Named by ${by}`, mark: PENCIL, actions: ["rename", "hide", "undo"] },
-  hidden: { credit: (by) => `Hidden for everyone by ${by}`, mark: EYE_OFF, actions: ["show"] },
+  confirmed: { credit: (by) => `Picked by AI, kept by ${by?.name}`, mark: CHECK, actions: ["rename", "hide", "undo"] },
+  changed: { credit: (by) => `Named by ${by?.name}`, mark: PENCIL, actions: ["rename", "hide", "undo"] },
+  hidden: { credit: (by) => `Hidden for everyone by ${by?.name}`, mark: EYE_OFF, actions: ["show"] },
 };
 
 const VARIANTS: Record<Variant, string> = {
@@ -96,7 +97,7 @@ type Props = {
   suggestion: Suggestion;
   review: Review;
   /** The family member using the card. */
-  actor: string;
+  actor: Person;
   /** Save the review, and read `message` aloud in the page's live region. */
   onReview: (review: Review, message: string) => void;
 };
@@ -124,11 +125,11 @@ export function SuggestionCard({ suggestion: s, review, actor, onReview }: Props
     event.preventDefault();
     const words = draft.trim();
     if (!words) return;
-    onReview({ status: "changed", words, by: actor }, `Saved. Named by ${actor}.`);
+    onReview({ status: "changed", words, by: actor }, `Saved. Named by ${actor.name}.`);
     setEditing(false);
   };
   const run: Record<ActionId, () => void> = {
-    keep: () => onReview({ status: "confirmed", by: actor }, `Kept by ${actor}.`),
+    keep: () => onReview({ status: "confirmed", by: actor }, `Kept by ${actor.name}.`),
     rename: () => {
       setDraft(review.words ?? s.title ?? "");
       setEditing(true);
@@ -162,7 +163,17 @@ export function SuggestionCard({ suggestion: s, review, actor, onReview }: Props
           <h2 className={`m-0 text-lead leading-snug font-medium tracking-normal break-words ${review.words ? "font-family-words" : "font-sans"}`}>{title}</h2>
           <p className="mx-0 mt-1.5 mb-0 flex items-start gap-2 text-caption font-medium text-ink">
             <Mark family={review.status !== undefined}>{view.mark}</Mark>
-            <span className="min-w-0 pt-0.5">{credit}</span>
+            <span className="min-w-0 pt-0.5">
+              {review.by ? (
+                <>
+                  {credit.replace(review.by.name, "")}
+                  <img src={review.by.avatar} alt="" aria-hidden="true" className="inline-block size-7 rounded-full object-cover align-middle" />
+                  <span className="sr-only">{review.by.name}</span>
+                </>
+              ) : (
+                credit
+              )}
+            </span>
           </p>
           <p className="mx-0 mt-1.5 mb-0 text-caption text-text-2">
             {status === "changed" && s.title ? `AI called it “${s.title}”` : `${s.tape} · ${s.seconds} seconds`}
