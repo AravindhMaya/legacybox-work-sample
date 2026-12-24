@@ -4615,6 +4615,7 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
     margin:0 0 32px; padding:28px; border-radius:24px;
     background:var(--surface);
   }
+  .card-sample{ margin:16px 0 0; font-size:14.5px; color:var(--secondary); }
   .card-notes{ max-width:640px; }
   .card-notes p{ margin:0 0 14px; font-size:17px; line-height:1.55; color:var(--secondary-strong); }
   .card-notes strong{ color:var(--ink); font-weight:650; }
@@ -4968,12 +4969,6 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
 .flex-none {
   flex: none !important;
 }
-.scale-190 {
-  --tw-scale-x: 190% !important;
-  --tw-scale-y: 190% !important;
-  --tw-scale-z: 190% !important;
-  scale: var(--tw-scale-x) var(--tw-scale-y) !important;
-}
 .cursor-pointer {
   cursor: pointer !important;
 }
@@ -5224,21 +5219,6 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
     width: calc(var(--spacing, 0.25rem) * 22) !important;
   }
 }
-@property --tw-scale-x {
-  syntax: "*";
-  inherits: false;
-  initial-value: 1;
-}
-@property --tw-scale-y {
-  syntax: "*";
-  inherits: false;
-  initial-value: 1;
-}
-@property --tw-scale-z {
-  syntax: "*";
-  inherits: false;
-  initial-value: 1;
-}
 @property --tw-border-style {
   syntax: "*";
   inherits: false;
@@ -5272,9 +5252,6 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
 @layer properties {
   @supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
     *, ::before, ::after, ::backdrop {
-      --tw-scale-x: 1;
-      --tw-scale-y: 1;
-      --tw-scale-z: 1;
       --tw-border-style: solid;
       --tw-leading: initial;
       --tw-font-weight: initial;
@@ -9548,8 +9525,10 @@ function SuggestionCard({ suggestion: s, review, actor, onReview }) {
         const words = draft.trim();
         if (!words)
             return;
-        onReview({ status: "changed", words, by: actor }, `Saved. Named by ${actor.name}.`);
         setEditing(false);
+        if (words === (review.words ?? s.title))
+            return; /* same name, so nothing to credit */
+        onReview({ status: "changed", words, by: actor }, `Saved. Named by ${actor.name}.`);
     };
     const run = {
         keep: () => onReview({ status: "confirmed", by: actor }, `Kept by ${actor.name}.`),
@@ -9564,7 +9543,7 @@ function SuggestionCard({ suggestion: s, review, actor, onReview }) {
     return (React.createElement("article", { ref: cardRef, tabIndex: -1, "aria-label": `${title}. ${credit}`, className: `@container box-border w-full rounded-card border bg-paper p-4 font-sans text-ink ${status === "low" ? "border-dashed border-edge" : "border-solid border-line"} ${FOCUS}` },
         React.createElement("div", { className: "flex items-start gap-3.5" },
             React.createElement("div", { className: "relative aspect-video w-30 flex-none @max-sm:w-22 overflow-hidden rounded-control bg-surface" },
-                React.createElement("img", { src: s.picture.src, alt: "", className: `block size-full scale-190 object-cover ${status === "hidden" ? "opacity-40" : ""}`, style: { objectPosition: s.picture.focus, transformOrigin: s.picture.focus } }),
+                React.createElement("img", { src: s.picture.src, alt: "", className: `block size-full object-cover ${status === "hidden" ? "opacity-40" : ""}`, style: { objectPosition: s.picture.focus } }),
                 React.createElement("span", { className: "absolute right-1.5 bottom-1.5 rounded-chip bg-film/80 px-1.5 py-px text-caption font-medium text-on-ink" },
                     React.createElement("span", { className: "sr-only" }, "Starts at "),
                     s.at)),
@@ -9595,10 +9574,10 @@ const fromTape = (tape, picture) => {
     const [m] = tape.moments;
     return { id: `tape-${tape.tape}`, conf: m.confidence, title: m.title, tape: tape.label, at: time(m.at), seconds: m.length_s, picture };
 };
-const sandcastle = fromTape(beach, { src: PICTURES.beach, focus: "50% 25%" });
-const dog = fromTape(xmas, { src: PICTURES.xmas, focus: "62% 62%" });
+const sandcastle = fromTape(beach, { src: PICTURES.beach, focus: "50% 50%" });
+const dog = fromTape(xmas, { src: PICTURES.xmas, focus: "50% 50%" });
 /* AI isn't sure what Dad's tape is, so nothing on it gets AI's name. */
-const onDadsTape = { ...fromTape(dad, { src: PICTURES.dad, focus: "62% 62%" }), title: null };
+const onDadsTape = { ...fromTape(dad, { src: PICTURES.dad, focus: "50% 50%" }), title: null };
 const STATES = [
     { id: "suggested", label: "Suggested by AI", examples: [{ suggestion: sandcastle, review: {} }] },
     {
@@ -9651,7 +9630,9 @@ function CardDemo({ announce }) {
                 buttons.current[index] = el;
             }, onClick: () => pick(index), onKeyDown: (event) => onKeyDown(event, index), className: "min-h-11 cursor-pointer rounded-control border border-solid border-line bg-paper px-2.5 py-2 font-sans text-caption font-medium text-text-2 hover:bg-surface-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-text-2 aria-checked:border-edge aria-checked:bg-surface-2 aria-checked:text-ink" }, state.label)))),
         React.createElement("div", { className: "flex max-w-120 flex-col gap-4" }, picked.examples.map(({ suggestion, review }) => (React.createElement(LiveCard, { key: `${round}-${suggestion.id}`, suggestion: suggestion, start: review, onChange: (status, message) => {
-                setCurrent(status);
+                /* With two cards on show, one change does not move the switch. */
+                if (picked.examples.length === 1)
+                    setCurrent(status);
                 announce(message);
             } }))))));
 }
@@ -9664,12 +9645,15 @@ function CardDeliverable({ announce }) {
     h("p", { className: "deliv-lead glance-lead" },
       "Who said this, how sure are they, and what can the family do about it? " +
       "Pick a state, or use the card's own buttons."),
-    h("div", { className: "card-demo" }, h(CardDemo, { announce: announce })),
+    h("div", { className: "card-demo" }, h(CardDemo, { announce: announce }),
+      h("p", { className: "card-sample" }, "Pictures are samples, not frames from the tapes.")),
     h("div", { className: "card-notes" },
       h("p", null, h("strong", null, "AI's suggestion is never edited. "),
         "The family's change sits on top, and Undo brings AI's version back."),
-      h("p", null, h("strong", null, "Words carry the meaning. "),
+      h("p", null, h("strong", null, "Words say where it came from. "),
         "Color and icons only repeat it."),
+      h("p", null, h("strong", null, "On Dad's tape, the card shows a time. "),
+        "AI isn't sure what the day was, and a wrong name there could hurt."),
       h("p", null, h("strong", null, "It works without a mouse. "),
         "Every button can be reached by keyboard, and each change is read aloud."),
       h("a", { href: "https://github.com/AravindhMaya/legacybox-work-sample/tree/main/card" },
